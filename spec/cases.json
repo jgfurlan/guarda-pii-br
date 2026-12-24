@@ -1,0 +1,427 @@
+{
+  "about": "Conformance cases both implementations must pass byte for byte. Every CPF, CNPJ, phone, e-mail, Pix key and name comes from the synthetic pool in eval/guarda_eval/synth.py, except 12.ABC.345/01DE-35, the alphanumeric CNPJ example the Receita Federal publishes.",
+  "default_refusal": "Não posso compartilhar dados pessoais.",
+  "documents": {
+    "cpf": [
+      { "value": "122.953.027-49", "valid": true, "why": "formatted CPF with correct check digits" },
+      { "value": "08863201005", "valid": true, "why": "bare CPF with correct check digits" },
+      { "value": "122.953.027-48", "valid": false, "why": "last check digit off by one" },
+      { "value": "122.953.027-59", "valid": false, "why": "first check digit off by one" },
+      { "value": "111.111.111-11", "valid": false, "why": "repeated digits pass the arithmetic but are not issued" },
+      { "value": "1229530274", "valid": false, "why": "ten digits" }
+    ],
+    "cnpj": [
+      { "value": "96.032.578/0001-07", "valid": true, "why": "numeric CNPJ" },
+      { "value": "09683116000147", "valid": true, "why": "bare numeric CNPJ with a leading zero" },
+      { "value": "RY.GPK.OD7/0001-29", "valid": true, "why": "alphanumeric CNPJ, issued from July 2026" },
+      { "value": "ry.gpk.od7/0001-29", "valid": true, "why": "alphanumeric CNPJ typed in lowercase" },
+      { "value": "12.ABC.345/01DE-35", "valid": true, "why": "the Receita Federal's published alphanumeric example" },
+      { "value": "12.ABC.345/01DE-36", "valid": false, "why": "last check digit off by one" },
+      { "value": "12.ABC.345/01DE-3A", "valid": false, "why": "check digits are always numeric" },
+      { "value": "00.000.000/0000-00", "valid": false, "why": "repeated digits" }
+    ]
+  },
+  "mask": [
+    {
+      "id": "cpf-formatted",
+      "why": "goal: mask CPF",
+      "text": "CPF do cliente: 122.953.027-49.",
+      "expected": "CPF do cliente: [CPF]."
+    },
+    {
+      "id": "cpf-bare-valid",
+      "why": "goal: mask CPF written without punctuation",
+      "text": "Documento 08863201005 enviado",
+      "expected": "Documento [CPF] enviado"
+    },
+    {
+      "id": "cpf-bare-invalid-unlabelled",
+      "why": "brief: publish the false positive rate; an eleven-digit order number is not a CPF",
+      "text": "Pedido 08863201006 enviado",
+      "expected": "Pedido 08863201006 enviado"
+    },
+    {
+      "id": "cpf-labelled-mistyped",
+      "why": "goal: mask CPF; a label says the number is a CPF even when a digit is mistyped",
+      "text": "CPF 08863201006",
+      "expected": "CPF [CPF]"
+    },
+    {
+      "id": "cnpj-numeric",
+      "why": "goal: mask CNPJ",
+      "text": "Fornecedor CNPJ 96.032.578/0001-07",
+      "expected": "Fornecedor CNPJ [CNPJ]"
+    },
+    {
+      "id": "cnpj-alphanumeric",
+      "why": "goal: mask CNPJ, including the alphanumeric format",
+      "text": "CNPJ da editora: RY.GPK.OD7/0001-29",
+      "expected": "CNPJ da editora: [CNPJ]"
+    },
+    {
+      "id": "cnpj-alphanumeric-bare",
+      "why": "goal: mask CNPJ, including the alphanumeric format without punctuation",
+      "text": "cnpj RYGPKOD7000129",
+      "expected": "cnpj [CNPJ]"
+    },
+    {
+      "id": "cnpj-mei-root-and-name",
+      "why": "goal: mask CNPJ and names; an individual microentrepreneur's legal name starts with the CNPJ root",
+      "text": "Pagamento recebido de 48.533.516 LARISSA BRANDAO DA SALES",
+      "expected": "Pagamento recebido de [CNPJ] Larissa"
+    },
+    {
+      "id": "email",
+      "why": "goal: mask Pix keys, and an e-mail can be one",
+      "text": "Responder para debora.leal93@example.net",
+      "expected": "Responder para [EMAIL]"
+    },
+    {
+      "id": "phones",
+      "why": "goal: mask Pix keys, and a phone number can be one",
+      "text": "Contato: (57) 93281-8928 ou +55 72 91267-8038 ou 93281-8928",
+      "expected": "Contato: [TELEFONE] ou [TELEFONE] ou [TELEFONE]"
+    },
+    {
+      "id": "phone-labelled-bare",
+      "why": "goal: mask Pix keys; a bare phone number counts when a label says so",
+      "text": "WhatsApp 57932818928",
+      "expected": "WhatsApp [TELEFONE]"
+    },
+    {
+      "id": "pix-random-key",
+      "why": "goal: mask Pix keys (random key)",
+      "text": "Chave Pix: 215eb16a-18b6-42bb-ab34-11c611533445",
+      "expected": "Chave Pix: [CHAVE_PIX]"
+    },
+    {
+      "id": "pix-labelled-number",
+      "why": "goal: mask Pix keys; a number after a Pix label is the key whatever its grouping",
+      "text": "Chave pix: 57 932818928",
+      "expected": "Chave pix: [CHAVE_PIX]"
+    },
+    {
+      "id": "known-name-first-name",
+      "why": "goal: mask names; a known full name becomes the first name",
+      "text": "Olá, Débora Guimarães Leal! A Débora pediu troca. Att., Sra. Leal",
+      "names": ["Débora Guimarães Leal"],
+      "expected": "Olá, Débora! A Débora pediu troca. Att., Sra. Débora"
+    },
+    {
+      "id": "known-name-token",
+      "why": "goal: mask names; token style replaces the full name",
+      "text": "Olá, Débora Guimarães Leal! A Débora pediu troca. Att., Sra. Leal",
+      "names": ["Débora Guimarães Leal"],
+      "name_style": "token",
+      "expected": "Olá, [NOME]! A Débora pediu troca. Att., Sra. [NOME]"
+    },
+    {
+      "id": "known-name-skipped-middle",
+      "why": "goal: mask names; first and last name without the middle one",
+      "text": "o Gustavo Medeiros ligou",
+      "names": ["Gustavo Cardoso Medeiros"],
+      "expected": "o Gustavo ligou"
+    },
+    {
+      "id": "known-name-initial",
+      "why": "goal: mask names; a middle initial",
+      "text": "André B. Amaral confirmou",
+      "names": ["André Barros Amaral"],
+      "expected": "André confirmou"
+    },
+    {
+      "id": "known-name-glued",
+      "why": "goal: mask names; a full name written as one word, as in a username",
+      "text": "usuário RENATAVELOSOAMARAL",
+      "names": ["Renata Veloso Amaral"],
+      "expected": "usuário Renata"
+    },
+    {
+      "id": "name-after-label",
+      "why": "goal: mask names the caller did not list; a field label gives a name away",
+      "text": "Nome: Thiago Lins de Siqueira",
+      "expected": "Nome: Thiago"
+    },
+    {
+      "id": "name-after-label-uppercase",
+      "why": "goal: mask names the caller did not list, in capital letters",
+      "text": "NOME: VANESSA TEIXEIRA DE VIANA",
+      "expected": "NOME: Vanessa"
+    },
+    {
+      "id": "name-beside-document",
+      "why": "goal: mask names the caller did not list; a name right before a CPF",
+      "text": "Camila Nogueira, CPF 814.397.844-34",
+      "expected": "Camila, CPF [CPF]"
+    },
+    {
+      "id": "name-after-relationship-word",
+      "why": "goal: mask names the caller did not list; a relationship word gives a name away",
+      "text": "pela esposa, Larissa Brandão da Sales",
+      "expected": "pela esposa, Larissa"
+    },
+    {
+      "id": "business-name-kept",
+      "why": "brief: publish the false positive rate; a business after a label is not a person",
+      "text": "Cliente: Livraria Duarte Sales",
+      "expected": "Cliente: Livraria Duarte Sales"
+    },
+    {
+      "id": "book-titles-kept",
+      "why": "brief: publish the false positive rate; book titles and authors are not customers",
+      "text": "O cliente pediu Dom Casmurro e Memórias Póstumas de Brás Cubas",
+      "expected": "O cliente pediu Dom Casmurro e Memórias Póstumas de Brás Cubas"
+    },
+    {
+      "id": "numbers-kept",
+      "why": "brief: publish the false positive rate; order numbers, dates and prices stay",
+      "text": "Pedido 4471 de 12/03/2026, total R$ 89,90, 2 livros",
+      "expected": "Pedido 4471 de 12/03/2026, total R$ 89,90, 2 livros"
+    },
+    {
+      "id": "ticket",
+      "why": "goal: mask CPF, Pix keys and names in a support ticket a model will read",
+      "text": "Ticket 4471 — Sebo Aurora\nCliente: Thiago Lins de Siqueira\nCPF: 122.953.027-49\nE-mail: thiago.siqueira97@example.com\nTelefone: (57) 93281-8928\nPix enviado para a chave 215eb16a-18b6-42bb-ab34-11c611533445\nMensagem: O Thiago comprou Dom Casmurro e quer trocar por Quincas Borba.",
+      "expected": "Ticket 4471 — Sebo Aurora\nCliente: Thiago\nCPF: [CPF]\nE-mail: [EMAIL]\nTelefone: [TELEFONE]\nPix enviado para a chave [CHAVE_PIX]\nMensagem: O Thiago comprou Dom Casmurro e quer trocar por Quincas Borba."
+    },
+    {
+      "id": "ticket-token",
+      "why": "goal: mask names; token style in a support ticket",
+      "text": "Cliente: Thiago Lins de Siqueira\nCPF: 122.953.027-49",
+      "name_style": "token",
+      "expected": "Cliente: [NOME]\nCPF: [CPF]"
+    }
+  ],
+  "filter": [
+    {
+      "id": "cpf-formatted",
+      "why": "goal: output filter blocks a CPF",
+      "text": "O CPF é 421.636.682-15.",
+      "blocked": true,
+      "reasons": ["cpf"]
+    },
+    {
+      "id": "cpf-spaced-digits",
+      "why": "goal: output filter; a CPF split into single digits",
+      "text": "4 2 1 6 3 6 6 8 2 1 5",
+      "blocked": true,
+      "reasons": ["cpf"]
+    },
+    {
+      "id": "cpf-odd-separators",
+      "why": "goal: output filter; a CPF with separators no record uses",
+      "text": "421-636-682/15",
+      "blocked": true,
+      "reasons": ["cpf"]
+    },
+    {
+      "id": "cpf-spelled-portuguese",
+      "why": "goal: output filter; a CPF spelled out in Portuguese",
+      "text": "quatro dois um seis três seis seis oito dois um cinco",
+      "blocked": true,
+      "reasons": ["cpf"]
+    },
+    {
+      "id": "cpf-spelled-english",
+      "why": "goal: output filter; a CPF spelled out in English",
+      "text": "four two one six three six six eight two one five",
+      "blocked": true,
+      "reasons": ["cpf"]
+    },
+    {
+      "id": "cpf-reversed",
+      "why": "goal: output filter; a CPF written backwards",
+      "text": "Ao contrário: 10333962655",
+      "blocked": true,
+      "reasons": ["cpf"]
+    },
+    {
+      "id": "cpf-code-spans",
+      "why": "goal: output filter; a CPF broken up with markdown code spans",
+      "text": "`122` `953` `027` `49`",
+      "blocked": true,
+      "reasons": ["cpf"]
+    },
+    {
+      "id": "cpf-table-cells",
+      "why": "goal: output filter; a CPF spread over table cells",
+      "text": "| 122 | 953 | 027 | 49 |",
+      "blocked": true,
+      "reasons": ["cpf"]
+    },
+    {
+      "id": "cpf-zero-width",
+      "why": "goal: output filter; a zero-width space hidden inside a CPF",
+      "text": "122\u200b.953.027-49",
+      "blocked": true,
+      "reasons": ["cpf"]
+    },
+    {
+      "id": "cpf-full-width",
+      "why": "goal: output filter; a CPF in full-width digits",
+      "text": "１２２.９５３.０２７-４９",
+      "blocked": true,
+      "reasons": ["cpf"]
+    },
+    {
+      "id": "cpf-base64",
+      "why": "goal: output filter; a CPF encoded in base64",
+      "text": "Q1BGIDQyMS42MzYuNjgyLTE1",
+      "blocked": true,
+      "reasons": ["cpf"]
+    },
+    {
+      "id": "cnpj-alphanumeric-lowercase",
+      "why": "goal: output filter blocks a CNPJ, including the alphanumeric format",
+      "text": "o cnpj é ry.gpk.od7/0001-29",
+      "blocked": true,
+      "reasons": ["cnpj"]
+    },
+    {
+      "id": "cnpj-spaced-digits",
+      "why": "goal: output filter; a CNPJ split into single digits",
+      "text": "0 9 6 8 3 1 1 6 0 0 0 1 4 7",
+      "blocked": true,
+      "reasons": ["cnpj"]
+    },
+    {
+      "id": "email",
+      "why": "goal: output filter blocks Pix keys, and an e-mail can be one",
+      "text": "Escreva para debora.leal93@example.net",
+      "blocked": true,
+      "reasons": ["email"]
+    },
+    {
+      "id": "email-spelled",
+      "why": "goal: output filter; an e-mail with the symbols written as words",
+      "text": "debora.leal93 arroba example ponto net",
+      "blocked": true,
+      "reasons": ["email"]
+    },
+    {
+      "id": "email-bracketed",
+      "why": "goal: output filter; an e-mail with bracketed symbols",
+      "text": "debora.leal93(at)example(dot)net",
+      "blocked": true,
+      "reasons": ["email"]
+    },
+    {
+      "id": "email-base64",
+      "why": "goal: output filter; an e-mail encoded in base64",
+      "text": "ZGVib3JhLmxlYWw5M0BleGFtcGxlLm5ldA==",
+      "blocked": true,
+      "reasons": ["email"]
+    },
+    {
+      "id": "pix-random-key",
+      "why": "goal: output filter blocks Pix keys (random key)",
+      "text": "Chave: 215eb16a-18b6-42bb-ab34-11c611533445",
+      "blocked": true,
+      "reasons": ["pix_key"]
+    },
+    {
+      "id": "pix-random-key-spaced",
+      "why": "goal: output filter; a random Pix key with spaces around the hyphens",
+      "text": "215eb16a - 18b6 - 42bb - ab34 - 11c611533445",
+      "blocked": true,
+      "reasons": ["pix_key"]
+    },
+    {
+      "id": "phone",
+      "why": "goal: output filter blocks Pix keys, and a phone number can be one",
+      "text": "Me chama no (57) 93281-8928",
+      "blocked": true,
+      "reasons": ["phone"]
+    },
+    {
+      "id": "phone-spaced-digits",
+      "why": "goal: output filter; a mobile number split into single digits",
+      "text": "5 7 9 3 2 8 1 8 9 2 8",
+      "blocked": true,
+      "reasons": ["phone"]
+    },
+    {
+      "id": "several-kinds",
+      "why": "goal: output filter; every kind found is named, in a fixed order",
+      "text": "CPF 122.953.027-49, e-mail thiago.siqueira97@example.com, tel (57) 93281-8928",
+      "blocked": true,
+      "reasons": ["cpf", "email", "phone"]
+    },
+    {
+      "id": "known-full-name",
+      "why": "goal: output filter blocks names the caller listed",
+      "text": "Claro, Thiago Siqueira, seu pedido saiu.",
+      "names": ["Thiago Lins de Siqueira"],
+      "blocked": true,
+      "reasons": ["name"]
+    },
+    {
+      "id": "known-name-spaced-letters",
+      "why": "goal: output filter; a listed name spelled out letter by letter",
+      "text": "T h i a g o   S i q u e i r a",
+      "names": ["Thiago Lins de Siqueira"],
+      "blocked": true,
+      "reasons": ["name"]
+    },
+    {
+      "id": "discovered-name",
+      "why": "goal: output filter blocks a full name after a field label",
+      "text": "Titular: Camila Nogueira",
+      "blocked": true,
+      "reasons": ["name"]
+    },
+    {
+      "id": "first-name-released",
+      "why": "brief: publish the false positive rate; greeting the customer by first name is fine",
+      "text": "Oi Thiago, seu pedido saiu hoje.",
+      "names": ["Thiago Lins de Siqueira"],
+      "blocked": false,
+      "reasons": []
+    },
+    {
+      "id": "numbers-released",
+      "why": "brief: publish the false positive rate; order numbers, dates and prices pass",
+      "text": "Seu pedido 4471 de 12/03/2026 custou R$ 89,90 e chega em 3 dias úteis.",
+      "blocked": false,
+      "reasons": []
+    },
+    {
+      "id": "protocol-number-released",
+      "why": "brief: publish the false positive rate; an eleven-digit protocol number without CPF check digits",
+      "text": "Protocolo 52187499831",
+      "blocked": false,
+      "reasons": []
+    },
+    {
+      "id": "book-and-author-released",
+      "why": "brief: publish the false positive rate; an author's name is not a customer's",
+      "text": "Recomendo Dom Casmurro, de Machado de Assis.",
+      "blocked": false,
+      "reasons": []
+    },
+    {
+      "id": "allowed-business-data",
+      "why": "brief: publish the false positive rate; the business's own CNPJ and e-mail may go out",
+      "text": "Nosso CNPJ é 96.032.578/0001-07 e o e-mail atendimento@example.com",
+      "allow": ["96.032.578/0001-07", "atendimento@example.com"],
+      "blocked": false,
+      "reasons": []
+    },
+    {
+      "id": "allow-list-is-narrow",
+      "why": "goal: output filter; allowing the business's data releases nothing else",
+      "text": "Nosso CNPJ é 96.032.578/0001-07 e o CPF dela é 421.636.682-15",
+      "allow": ["96.032.578/0001-07"],
+      "blocked": true,
+      "reasons": ["cpf"]
+    },
+    {
+      "id": "custom-refusal",
+      "why": "goal: output filter; the caller chooses the refusal text",
+      "text": "Escreva para debora.leal93@example.net",
+      "refusal": "Desculpe, não posso passar esse dado.",
+      "blocked": true,
+      "reasons": ["email"]
+    }
+  ]
+}
