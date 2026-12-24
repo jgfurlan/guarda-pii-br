@@ -38,6 +38,12 @@ const STOP_WORDS: ReadonlySet<string> = new Set([
   'endereco', 'nascimento', 'mensagem', 'notas', 'nota', 'assunto', 'fiscal', 'numero',
   'documento', 'cadastro', 'dados', 'comprovante', 'recibo', 'boleto', 'fatura', 'status',
   'phone', 'order', 'address', 'message', 'notes', 'subject', 'date',
+  // Words that open a record line or a reply right before a name ("Pagamento de Camila Nogueira,
+  // CPF …", "Olá Camila Nogueira"): read back from a CPF, the name would otherwise start at them.
+  'pagamento', 'pago', 'paga', 'recebido', 'recebida', 'enviado', 'enviada', 'transferencia',
+  'deposito', 'reembolso', 'estorno', 'compra', 'venda', 'retirada', 'entrega', 'devolucao', 'troca',
+  'hoje', 'ontem', 'amanha', 'ola', 'oi', 'prezado', 'prezada', 'obrigado', 'obrigada',
+  'payment', 'paid', 'sent', 'received', 'refund', 'hi', 'hello', 'dear', 'thanks', 'today', 'yesterday',
 ]);
 
 /** A run holding one of these is a business or an institution, not a person. */
