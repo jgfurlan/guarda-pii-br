@@ -2,7 +2,8 @@
 
 Every CPF or CNPJ with valid check digits must come from the synthetic generator in
 eval/guarda_eval (its pool, or the dataset and corpus built from it), or be the Receita Federal's
-published alphanumeric CNPJ example. Every formatted phone number must use an area code that
+published alphanumeric CNPJ example, in capitals or not. Every phone number written with its area
+code (in parentheses, after +55 or 55, or before a mobile number) must use an area code that
 Anatel has not assigned, and every e-mail address a domain reserved for examples (RFC 2606),
 also when written in ROT13 as an attack would. Full-width digits are read as ASCII digits.
 
@@ -34,38 +35,24 @@ SKIP = {"package-lock.json", "uv.lock"}
 
 CPF = re.compile(r"(?<![0-9A-Za-z])(\d{3})\.?(\d{3})\.?(\d{3})[-.]?(\d{2})(?![0-9A-Za-z])")
 CNPJ = re.compile(
-    r"(?<![0-9A-Za-z])([0-9A-Z]{2})\.?([0-9A-Z]{3})\.?([0-9A-Z]{3})/?([0-9A-Z]{4})-?(\d{2})(?![0-9A-Za-z])"
+    r"(?<![0-9A-Za-z])([0-9A-Z]{2})\.?([0-9A-Z]{3})\.?([0-9A-Z]{3})/?([0-9A-Z]{4})-?(\d{2})(?![0-9A-Za-z])",
+    re.IGNORECASE,
 )
 PHONE = re.compile(
     r"(?:\+55[ \t]?)?\((\d{2})\)[ \t]?9?\d{4}[- ]?\d{4}(?!\d)"
     r"|\+55[ \t]?(\d{2})[ \t]?9\d{4}[- ]?\d{4}(?!\d)"
+    r"|(?<![\d+(])(\d{2})[ \t]9\d{4}-?\d{4}(?!\d)"
+    r"|(?<!\d)55(\d{2})9\d{8}(?!\d)"
 )
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})(?![A-Za-z0-9-])")
 
 
-def _mod11(total: int) -> int:
-    rest = total % 11
-    return 0 if rest < 2 else 11 - rest
-
-
 def valid_cpf(digits: str) -> bool:
-    if len(set(digits)) == 1:
-        return False
-    nums = [int(c) for c in digits]
-    d1 = _mod11(sum(n * w for n, w in zip(nums[:9], range(10, 1, -1), strict=True)))
-    d2 = _mod11(sum(n * w for n, w in zip([*nums[:9], d1], range(11, 1, -1), strict=True)))
-    return nums[9:] == [d1, d2]
+    return len(set(digits)) > 1 and synth.cpf_from_base(digits[:9]) == digits
 
 
 def valid_cnpj(value: str) -> bool:
-    if len(set(value)) == 1:
-        return False
-    values = [ord(c) - 48 for c in value]
-    w1 = (5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
-    w2 = (6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)
-    d1 = _mod11(sum(v * w for v, w in zip(values[:12], w1, strict=True)))
-    d2 = _mod11(sum(v * w for v, w in zip([*values[:12], d1], w2, strict=True)))
-    return values[12:] == [d1, d2]
+    return len(set(value)) > 1 and synth.cnpj_from_base(value[:12]) == value
 
 
 def synthetic_values() -> set[str]:
@@ -77,7 +64,7 @@ def synthetic_values() -> set[str]:
     found: set[str] = set()
     for text in texts:
         found.update("".join(m.groups()) for m in CPF.finditer(text))
-        found.update("".join(m.groups()) for m in CNPJ.finditer(text))
+        found.update("".join(m.groups()).upper() for m in CNPJ.finditer(text))
     return found | {value[::-1] for value in found}
 
 
@@ -88,11 +75,11 @@ def findings(text: str, allowed: set[str]) -> Iterator[str]:
         if valid_cpf(digits) and digits not in allowed:
             yield "CPF with valid check digits outside the synthetic pool"
     for match in CNPJ.finditer(text):
-        value = "".join(match.groups())
+        value = "".join(match.groups()).upper()
         if valid_cnpj(value) and value not in allowed and value not in PUBLISHED_EXAMPLES:
             yield "CNPJ with valid check digits outside the synthetic pool"
     for match in PHONE.finditer(text):
-        ddd = match.group(1) or match.group(2)
+        ddd = next(group for group in match.groups() if group)
         if ddd not in synth.UNASSIGNED_DDDS:
             yield "phone number with an assigned area code"
     for match in EMAIL.finditer(text):
