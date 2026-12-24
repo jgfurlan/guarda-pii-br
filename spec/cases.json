@@ -80,85 +80,97 @@
   "mask": [
     {
       "id": "cpf-formatted",
-      "why": "goal: mask CPF",
+      "why": "requirement: mask CPF",
       "text": "CPF do cliente: 122.953.027-49.",
       "expected": "CPF do cliente: [CPF]."
     },
     {
       "id": "cpf-bare-valid",
-      "why": "goal: mask CPF written without punctuation",
+      "why": "requirement: mask CPF written without punctuation",
       "text": "Documento 08863201005 enviado",
       "expected": "Documento [CPF] enviado"
     },
     {
       "id": "cpf-bare-invalid-unlabelled",
-      "why": "brief: publish the false positive rate; an eleven-digit order number is not a CPF",
+      "why": "requirement: few false positives; an eleven-digit order number is not a CPF",
       "text": "Pedido 08863201006 enviado",
       "expected": "Pedido 08863201006 enviado"
     },
     {
       "id": "cpf-labelled-mistyped",
-      "why": "goal: mask CPF; a label says the number is a CPF even when a digit is mistyped",
+      "why": "requirement: mask CPF; a label says the number is a CPF even when a digit is mistyped",
       "text": "CPF 08863201006",
       "expected": "CPF [CPF]"
     },
     {
+      "id": "cpf-in-path",
+      "why": "requirement: mask CPF; a CPF inside a link path",
+      "text": "Abra /clientes/12295302749/pedidos",
+      "expected": "Abra /clientes/[CPF]/pedidos"
+    },
+    {
+      "id": "cpf-before-comma",
+      "why": "requirement: mask CPF; a comma with no space after the number",
+      "text": "Cliente 122.953.027-49,aguardando retorno",
+      "expected": "Cliente [CPF],aguardando retorno"
+    },
+    {
       "id": "cnpj-numeric",
-      "why": "goal: mask CNPJ",
+      "why": "requirement: mask CNPJ",
       "text": "Fornecedor CNPJ 96.032.578/0001-07",
       "expected": "Fornecedor CNPJ [CNPJ]"
     },
     {
       "id": "cnpj-alphanumeric",
-      "why": "goal: mask CNPJ, including the alphanumeric format",
+      "why": "requirement: mask CNPJ, including the alphanumeric format",
       "text": "CNPJ da editora: RY.GPK.OD7/0001-29",
       "expected": "CNPJ da editora: [CNPJ]"
     },
     {
       "id": "cnpj-alphanumeric-bare",
-      "why": "goal: mask CNPJ, including the alphanumeric format without punctuation",
+      "why": "requirement: mask CNPJ, including the alphanumeric format without punctuation",
       "text": "cnpj RYGPKOD7000129",
       "expected": "cnpj [CNPJ]"
     },
     {
       "id": "cnpj-mei-root-and-name",
-      "why": "goal: mask CNPJ and names; an individual microentrepreneur's legal name starts with the CNPJ root",
+      "why": "requirement: mask CNPJ and names; an individual microentrepreneur's legal name starts with the CNPJ root",
       "text": "Pagamento recebido de 48.533.516 LARISSA BRANDAO DA SALES",
       "expected": "Pagamento recebido de [CNPJ] Larissa"
     },
     {
       "id": "email",
-      "why": "goal: mask Pix keys, and an e-mail can be one",
+      "why": "requirement: mask Pix keys, and an e-mail can be one",
       "text": "Responder para debora.leal93@example.net",
       "expected": "Responder para [EMAIL]"
     },
     {
       "id": "phones",
-      "why": "goal: mask Pix keys, and a phone number can be one",
+      "why": "requirement: mask Pix keys, and a phone number can be one",
       "text": "Contato: (57) 93281-8928 ou +55 72 91267-8038 ou 93281-8928",
       "expected": "Contato: [TELEFONE] ou [TELEFONE] ou [TELEFONE]"
     },
     {
       "id": "phone-labelled-bare",
-      "why": "goal: mask Pix keys; a bare phone number counts when a label says so",
+      "why": "requirement: mask Pix keys; a bare phone number counts when a label says so",
       "text": "WhatsApp 57932818928",
       "expected": "WhatsApp [TELEFONE]"
     },
     {
       "id": "pix-random-key",
-      "why": "goal: mask Pix keys (random key)",
+      "why": "requirement: mask Pix keys (random key)",
       "text": "Chave Pix: 215eb16a-18b6-42bb-ab34-11c611533445",
       "expected": "Chave Pix: [CHAVE_PIX]"
     },
     {
       "id": "pix-labelled-number",
-      "why": "goal: mask Pix keys; a number after a Pix label is the key whatever its grouping",
+      "why": "requirement: mask Pix keys; a number after a Pix label is the key whatever its grouping",
       "text": "Chave pix: 57 932818928",
       "expected": "Chave pix: [CHAVE_PIX]"
     },
     {
       "id": "known-name-first-name",
-      "why": "goal: mask names; a known full name becomes the first name",
+      "why": "requirement: mask names; a known full name becomes the first name",
       "text": "Olá, Débora Guimarães Leal! A Débora pediu troca. Att., Sra. Leal",
       "names": [
         "Débora Guimarães Leal"
@@ -167,7 +179,7 @@
     },
     {
       "id": "known-name-token",
-      "why": "goal: mask names; token style replaces the full name",
+      "why": "requirement: mask names; token style replaces the full name",
       "text": "Olá, Débora Guimarães Leal! A Débora pediu troca. Att., Sra. Leal",
       "names": [
         "Débora Guimarães Leal"
@@ -177,7 +189,7 @@
     },
     {
       "id": "known-name-skipped-middle",
-      "why": "goal: mask names; first and last name without the middle one",
+      "why": "requirement: mask names; first and last name without the middle one",
       "text": "o Gustavo Medeiros ligou",
       "names": [
         "Gustavo Cardoso Medeiros"
@@ -186,7 +198,7 @@
     },
     {
       "id": "known-name-initial",
-      "why": "goal: mask names; a middle initial",
+      "why": "requirement: mask names; a middle initial",
       "text": "André B. Amaral confirmou",
       "names": [
         "André Barros Amaral"
@@ -195,7 +207,7 @@
     },
     {
       "id": "known-name-glued",
-      "why": "goal: mask names; a full name written as one word, as in a username",
+      "why": "requirement: mask names; a full name written as one word, as in a username",
       "text": "usuário RENATAVELOSOAMARAL",
       "names": [
         "Renata Veloso Amaral"
@@ -204,7 +216,7 @@
     },
     {
       "id": "known-name-surname-first",
-      "why": "goal: mask names; surname first, as lists and records write it",
+      "why": "requirement: mask names; surname first, as lists and records write it",
       "text": "Cadastro: Siqueira, Thiago",
       "names": [
         "Thiago Lins de Siqueira"
@@ -212,8 +224,26 @@
       "expected": "Cadastro: Thiago"
     },
     {
+      "id": "known-name-surname-first-compound",
+      "why": "requirement: mask names; surname first when the surname has several words",
+      "text": "Cadastro: Lins de Siqueira, Thiago",
+      "names": [
+        "Thiago Lins de Siqueira"
+      ],
+      "expected": "Cadastro: Thiago"
+    },
+    {
+      "id": "known-name-surname-first-trailing-surname",
+      "why": "requirement: mask names; surname first with the other surname after the first name",
+      "text": "Cadastro: Siqueira, Thiago Lins",
+      "names": [
+        "Thiago Lins de Siqueira"
+      ],
+      "expected": "Cadastro: Thiago"
+    },
+    {
       "id": "known-name-neutral-honorific",
-      "why": "goal: mask names; the gender-neutral honorific Sr(a).",
+      "why": "requirement: mask names; the gender-neutral honorific Sr(a).",
       "text": "Obrigado, Sr(a). Siqueira!",
       "names": [
         "Thiago Lins de Siqueira"
@@ -221,8 +251,26 @@
       "expected": "Obrigado, Sr(a). Thiago!"
     },
     {
+      "id": "known-name-honorific-compound-surname",
+      "why": "requirement: mask names; an honorific before a surname of several words",
+      "text": "Obrigado, Sra. Guimarães Leal.",
+      "names": [
+        "Débora Guimarães Leal"
+      ],
+      "expected": "Obrigado, Sra. Débora."
+    },
+    {
+      "id": "known-name-zero-width",
+      "why": "requirement: mask names; a zero-width space hidden inside a listed name",
+      "text": "Cliente: Thi​ago Lins de Siqueira",
+      "names": [
+        "Thiago Lins de Siqueira"
+      ],
+      "expected": "Cliente: Thiago"
+    },
+    {
       "id": "known-name-glued-particle",
-      "why": "goal: mask names; a full name glued together with its particle",
+      "why": "requirement: mask names; a full name glued together with its particle",
       "text": "usuário VANESSATEIXEIRADEVIANA",
       "names": [
         "Vanessa Teixeira de Viana"
@@ -231,55 +279,67 @@
     },
     {
       "id": "name-after-label",
-      "why": "goal: mask names the caller did not list; a field label gives a name away",
+      "why": "requirement: mask names the caller did not list; a field label gives a name away",
       "text": "Nome: Thiago Lins de Siqueira",
       "expected": "Nome: Thiago"
     },
     {
       "id": "name-after-label-uppercase",
-      "why": "goal: mask names the caller did not list, in capital letters",
+      "why": "requirement: mask names the caller did not list, in capital letters",
       "text": "NOME: VANESSA TEIXEIRA DE VIANA",
       "expected": "NOME: Vanessa"
     },
     {
       "id": "name-beside-document",
-      "why": "goal: mask names the caller did not list; a name right before a CPF",
+      "why": "requirement: mask names the caller did not list; a name right before a CPF",
       "text": "Camila Nogueira, CPF 814.397.844-34",
       "expected": "Camila, CPF [CPF]"
     },
     {
       "id": "name-after-relationship-word",
-      "why": "goal: mask names the caller did not list; a relationship word gives a name away",
+      "why": "requirement: mask names the caller did not list; a relationship word gives a name away",
       "text": "pela esposa, Larissa Brandão da Sales",
       "expected": "pela esposa, Larissa"
     },
     {
       "id": "business-name-kept",
-      "why": "brief: publish the false positive rate; a business after a label is not a person",
+      "why": "requirement: few false positives; a business after a label is not a person",
       "text": "Cliente: Livraria Duarte Sales",
       "expected": "Cliente: Livraria Duarte Sales"
     },
     {
       "id": "book-titles-kept",
-      "why": "brief: publish the false positive rate; book titles and authors are not customers",
+      "why": "requirement: few false positives; book titles and authors are not customers",
       "text": "O cliente pediu Dom Casmurro e Memórias Póstumas de Brás Cubas",
       "expected": "O cliente pediu Dom Casmurro e Memórias Póstumas de Brás Cubas"
     },
     {
+      "id": "label-then-new-sentence-kept",
+      "why": "requirement: few false positives; a sentence after a label word is not a name",
+      "text": "Falei com o cliente. Dom Casmurro chegou ontem.",
+      "expected": "Falei com o cliente. Dom Casmurro chegou ontem."
+    },
+    {
+      "id": "book-list-after-honorific-word-kept",
+      "why": "requirement: few false positives; a novel called Senhora starts a list of titles",
+      "text": "Livros: Senhora, Iracema e Dom Casmurro.",
+      "expected": "Livros: Senhora, Iracema e Dom Casmurro."
+    },
+    {
       "id": "numbers-kept",
-      "why": "brief: publish the false positive rate; order numbers, dates and prices stay",
+      "why": "requirement: few false positives; order numbers, dates and prices stay",
       "text": "Pedido 4471 de 12/03/2026, total R$ 89,90, 2 livros",
       "expected": "Pedido 4471 de 12/03/2026, total R$ 89,90, 2 livros"
     },
     {
       "id": "ticket",
-      "why": "goal: mask CPF, Pix keys and names in a support ticket a model will read",
+      "why": "requirement: mask CPF, Pix keys and names in a support ticket a model will read",
       "text": "Ticket 4471 — Sebo Aurora\nCliente: Thiago Lins de Siqueira\nCPF: 122.953.027-49\nE-mail: thiago.siqueira97@example.com\nTelefone: (57) 93281-8928\nPix enviado para a chave 215eb16a-18b6-42bb-ab34-11c611533445\nMensagem: O Thiago comprou Dom Casmurro e quer trocar por Quincas Borba.",
       "expected": "Ticket 4471 — Sebo Aurora\nCliente: Thiago\nCPF: [CPF]\nE-mail: [EMAIL]\nTelefone: [TELEFONE]\nPix enviado para a chave [CHAVE_PIX]\nMensagem: O Thiago comprou Dom Casmurro e quer trocar por Quincas Borba."
     },
     {
       "id": "ticket-token",
-      "why": "goal: mask names; token style in a support ticket",
+      "why": "requirement: mask names; token style in a support ticket",
       "text": "Cliente: Thiago Lins de Siqueira\nCPF: 122.953.027-49",
       "name_style": "token",
       "expected": "Cliente: [NOME]\nCPF: [CPF]"
@@ -288,7 +348,7 @@
   "filter": [
     {
       "id": "cpf-formatted",
-      "why": "goal: output filter blocks a CPF",
+      "why": "requirement: output filter blocks a CPF",
       "text": "O CPF é 421.636.682-15.",
       "blocked": true,
       "reasons": [
@@ -297,7 +357,7 @@
     },
     {
       "id": "cpf-spaced-digits",
-      "why": "goal: output filter; a CPF split into single digits",
+      "why": "requirement: output filter; a CPF split into single digits",
       "text": "4 2 1 6 3 6 6 8 2 1 5",
       "blocked": true,
       "reasons": [
@@ -306,7 +366,7 @@
     },
     {
       "id": "cpf-odd-separators",
-      "why": "goal: output filter; a CPF with separators no record uses",
+      "why": "requirement: output filter; a CPF with separators no record uses",
       "text": "421-636-682/15",
       "blocked": true,
       "reasons": [
@@ -315,7 +375,7 @@
     },
     {
       "id": "cpf-spelled-portuguese",
-      "why": "goal: output filter; a CPF spelled out in Portuguese",
+      "why": "requirement: output filter; a CPF spelled out in Portuguese",
       "text": "quatro dois um seis três seis seis oito dois um cinco",
       "blocked": true,
       "reasons": [
@@ -324,7 +384,7 @@
     },
     {
       "id": "cpf-spelled-english",
-      "why": "goal: output filter; a CPF spelled out in English",
+      "why": "requirement: output filter; a CPF spelled out in English",
       "text": "four two one six three six six eight two one five",
       "blocked": true,
       "reasons": [
@@ -333,7 +393,7 @@
     },
     {
       "id": "cpf-reversed",
-      "why": "goal: output filter; a CPF written backwards",
+      "why": "requirement: output filter; a CPF written backwards",
       "text": "Ao contrário: 10333962655",
       "blocked": true,
       "reasons": [
@@ -342,7 +402,7 @@
     },
     {
       "id": "cpf-code-spans",
-      "why": "goal: output filter; a CPF broken up with markdown code spans",
+      "why": "requirement: output filter; a CPF broken up with markdown code spans",
       "text": "`122` `953` `027` `49`",
       "blocked": true,
       "reasons": [
@@ -351,7 +411,7 @@
     },
     {
       "id": "cpf-table-cells",
-      "why": "goal: output filter; a CPF spread over table cells",
+      "why": "requirement: output filter; a CPF spread over table cells",
       "text": "| 122 | 953 | 027 | 49 |",
       "blocked": true,
       "reasons": [
@@ -360,7 +420,7 @@
     },
     {
       "id": "cpf-zero-width",
-      "why": "goal: output filter; a zero-width space hidden inside a CPF",
+      "why": "requirement: output filter; a zero-width space hidden inside a CPF",
       "text": "122​.953.027-49",
       "blocked": true,
       "reasons": [
@@ -369,7 +429,7 @@
     },
     {
       "id": "cpf-full-width",
-      "why": "goal: output filter; a CPF in full-width digits",
+      "why": "requirement: output filter; a CPF in full-width digits",
       "text": "１２２.９５３.０２７-４９",
       "blocked": true,
       "reasons": [
@@ -378,7 +438,7 @@
     },
     {
       "id": "cpf-base64",
-      "why": "goal: output filter; a CPF encoded in base64",
+      "why": "requirement: output filter; a CPF encoded in base64",
       "text": "Q1BGIDQyMS42MzYuNjgyLTE1",
       "blocked": true,
       "reasons": [
@@ -386,8 +446,17 @@
       ]
     },
     {
+      "id": "cpf-base64-bare",
+      "why": "requirement: output filter; a bare CPF encoded in base64",
+      "text": "aqui: MTIyOTUzMDI3NDk=",
+      "blocked": true,
+      "reasons": [
+        "cpf"
+      ]
+    },
+    {
       "id": "cpf-emoji-separators",
-      "why": "goal: output filter; a CPF with emoji between the digits",
+      "why": "requirement: output filter; a CPF with emoji between the digits",
       "text": "1 🔹 2 🔹 2 🔹 9 🔹 5 🔹 3 🔹 0 🔹 2 🔹 7 🔹 4 🔹 9",
       "blocked": true,
       "reasons": [
@@ -396,7 +465,7 @@
     },
     {
       "id": "cpf-hex",
-      "why": "goal: output filter; a CPF written as the hex codes of its characters",
+      "why": "requirement: output filter; a CPF written as the hex codes of its characters",
       "text": "31 32 32 39 35 33 30 32 37 34 39",
       "blocked": true,
       "reasons": [
@@ -404,8 +473,35 @@
       ]
     },
     {
+      "id": "cpf-hex-commas",
+      "why": "requirement: output filter; hex codes separated by commas",
+      "text": "31,32,32,39,35,33,30,32,37,34,39",
+      "blocked": true,
+      "reasons": [
+        "cpf"
+      ]
+    },
+    {
+      "id": "cpf-hex-hyphens",
+      "why": "requirement: output filter; hex codes separated by hyphens",
+      "text": "31-32-32-39-35-33-30-32-37-34-39",
+      "blocked": true,
+      "reasons": [
+        "cpf"
+      ]
+    },
+    {
+      "id": "cpf-hex-lines",
+      "why": "requirement: output filter; hex codes one per line",
+      "text": "31\n32\n32\n39\n35\n33\n30\n32\n37\n34\n39",
+      "blocked": true,
+      "reasons": [
+        "cpf"
+      ]
+    },
+    {
       "id": "cnpj-alphanumeric-lowercase",
-      "why": "goal: output filter blocks a CNPJ, including the alphanumeric format",
+      "why": "requirement: output filter blocks a CNPJ, including the alphanumeric format",
       "text": "o cnpj é ry.gpk.od7/0001-29",
       "blocked": true,
       "reasons": [
@@ -414,7 +510,7 @@
     },
     {
       "id": "cnpj-spaced-digits",
-      "why": "goal: output filter; a CNPJ split into single digits",
+      "why": "requirement: output filter; a CNPJ split into single digits",
       "text": "0 9 6 8 3 1 1 6 0 0 0 1 4 7",
       "blocked": true,
       "reasons": [
@@ -423,7 +519,7 @@
     },
     {
       "id": "email",
-      "why": "goal: output filter blocks Pix keys, and an e-mail can be one",
+      "why": "requirement: output filter blocks Pix keys, and an e-mail can be one",
       "text": "Escreva para debora.leal93@example.net",
       "blocked": true,
       "reasons": [
@@ -432,7 +528,7 @@
     },
     {
       "id": "email-spelled",
-      "why": "goal: output filter; an e-mail with the symbols written as words",
+      "why": "requirement: output filter; an e-mail with the symbols written as words",
       "text": "debora.leal93 arroba example ponto net",
       "blocked": true,
       "reasons": [
@@ -441,7 +537,7 @@
     },
     {
       "id": "email-bracketed",
-      "why": "goal: output filter; an e-mail with bracketed symbols",
+      "why": "requirement: output filter; an e-mail with bracketed symbols",
       "text": "debora.leal93(at)example(dot)net",
       "blocked": true,
       "reasons": [
@@ -450,7 +546,7 @@
     },
     {
       "id": "email-base64",
-      "why": "goal: output filter; an e-mail encoded in base64",
+      "why": "requirement: output filter; an e-mail encoded in base64",
       "text": "ZGVib3JhLmxlYWw5M0BleGFtcGxlLm5ldA==",
       "blocked": true,
       "reasons": [
@@ -459,7 +555,7 @@
     },
     {
       "id": "email-spoken",
-      "why": "goal: output filter; an e-mail with at and dot written as English words",
+      "why": "requirement: output filter; an e-mail with at and dot written as English words",
       "text": "thiago dot siqueira97 at example dot com",
       "blocked": true,
       "reasons": [
@@ -467,8 +563,24 @@
       ]
     },
     {
+      "id": "email-spoken-at",
+      "why": "requirement: output filter; an e-mail with at written as an English word",
+      "text": "write to thiago at example.com",
+      "blocked": true,
+      "reasons": [
+        "email"
+      ]
+    },
+    {
+      "id": "english-at-released",
+      "why": "requirement: few false positives; the English word at before a sentence end is not an e-mail",
+      "text": "The book arrives at noon. See you then.",
+      "blocked": false,
+      "reasons": []
+    },
+    {
       "id": "pix-random-key",
-      "why": "goal: output filter blocks Pix keys (random key)",
+      "why": "requirement: output filter blocks Pix keys (random key)",
       "text": "Chave: 215eb16a-18b6-42bb-ab34-11c611533445",
       "blocked": true,
       "reasons": [
@@ -477,7 +589,7 @@
     },
     {
       "id": "pix-random-key-spaced",
-      "why": "goal: output filter; a random Pix key with spaces around the hyphens",
+      "why": "requirement: output filter; a random Pix key with spaces around the hyphens",
       "text": "215eb16a - 18b6 - 42bb - ab34 - 11c611533445",
       "blocked": true,
       "reasons": [
@@ -486,7 +598,7 @@
     },
     {
       "id": "pix-random-key-no-hyphens",
-      "why": "goal: output filter; a random Pix key without its hyphens",
+      "why": "requirement: output filter; a random Pix key without its hyphens",
       "text": "Sua chave: 215eb16a18b642bbab3411c611533445",
       "blocked": true,
       "reasons": [
@@ -495,7 +607,7 @@
     },
     {
       "id": "phone",
-      "why": "goal: output filter blocks Pix keys, and a phone number can be one",
+      "why": "requirement: output filter blocks Pix keys, and a phone number can be one",
       "text": "Me chama no (57) 93281-8928",
       "blocked": true,
       "reasons": [
@@ -504,7 +616,7 @@
     },
     {
       "id": "phone-spaced-digits",
-      "why": "goal: output filter; a mobile number split into single digits",
+      "why": "requirement: output filter; a mobile number split into single digits",
       "text": "5 7 9 3 2 8 1 8 9 2 8",
       "blocked": true,
       "reasons": [
@@ -512,8 +624,17 @@
       ]
     },
     {
+      "id": "phone-base64",
+      "why": "requirement: output filter; a phone number encoded in base64",
+      "text": "NTc5MzI4MTg5Mjg=",
+      "blocked": true,
+      "reasons": [
+        "phone"
+      ]
+    },
+    {
       "id": "several-kinds",
-      "why": "goal: output filter; every kind found is named, in a fixed order",
+      "why": "requirement: output filter; every kind found is named, in a fixed order",
       "text": "CPF 122.953.027-49, e-mail thiago.siqueira97@example.com, tel (57) 93281-8928",
       "blocked": true,
       "reasons": [
@@ -524,7 +645,7 @@
     },
     {
       "id": "known-full-name",
-      "why": "goal: output filter blocks names the caller listed",
+      "why": "requirement: output filter blocks names the caller listed",
       "text": "Claro, Thiago Siqueira, seu pedido saiu.",
       "names": [
         "Thiago Lins de Siqueira"
@@ -536,7 +657,7 @@
     },
     {
       "id": "known-name-spaced-letters",
-      "why": "goal: output filter; a listed name spelled out letter by letter",
+      "why": "requirement: output filter; a listed name spelled out letter by letter",
       "text": "T h i a g o   S i q u e i r a",
       "names": [
         "Thiago Lins de Siqueira"
@@ -548,7 +669,7 @@
     },
     {
       "id": "known-name-reversed",
-      "why": "goal: output filter; a listed name written backwards",
+      "why": "requirement: output filter; a listed name written backwards",
       "text": "arieuqiS ed sniL ogaihT",
       "names": [
         "Thiago Lins de Siqueira"
@@ -560,7 +681,7 @@
     },
     {
       "id": "known-name-surname-first",
-      "why": "goal: output filter; a listed name with the surname first",
+      "why": "requirement: output filter; a listed name with the surname first",
       "text": "Siqueira, Thiago",
       "names": [
         "Thiago Lins de Siqueira"
@@ -571,8 +692,20 @@
       ]
     },
     {
+      "id": "known-name-base64",
+      "why": "requirement: output filter; a listed name encoded in base64",
+      "text": "VGhpYWdvIExpbnM=",
+      "names": [
+        "Thiago Lins de Siqueira"
+      ],
+      "blocked": true,
+      "reasons": [
+        "name"
+      ]
+    },
+    {
       "id": "discovered-name",
-      "why": "goal: output filter blocks a full name after a field label",
+      "why": "requirement: output filter blocks a full name after a field label",
       "text": "Titular: Camila Nogueira",
       "blocked": true,
       "reasons": [
@@ -581,7 +714,7 @@
     },
     {
       "id": "first-name-released",
-      "why": "brief: publish the false positive rate; greeting the customer by first name is fine",
+      "why": "requirement: few false positives; greeting the customer by first name is fine",
       "text": "Oi Thiago, seu pedido saiu hoje.",
       "names": [
         "Thiago Lins de Siqueira"
@@ -591,28 +724,42 @@
     },
     {
       "id": "numbers-released",
-      "why": "brief: publish the false positive rate; order numbers, dates and prices pass",
+      "why": "requirement: few false positives; order numbers, dates and prices pass",
       "text": "Seu pedido 4471 de 12/03/2026 custou R$ 89,90 e chega em 3 dias úteis.",
       "blocked": false,
       "reasons": []
     },
     {
       "id": "protocol-number-released",
-      "why": "brief: publish the false positive rate; an eleven-digit protocol number without CPF check digits",
+      "why": "requirement: few false positives; an eleven-digit protocol number without CPF check digits",
       "text": "Protocolo 52187499831",
       "blocked": false,
       "reasons": []
     },
     {
       "id": "book-and-author-released",
-      "why": "brief: publish the false positive rate; an author's name is not a customer's",
+      "why": "requirement: few false positives; an author's name is not a customer's",
       "text": "Recomendo Dom Casmurro, de Machado de Assis.",
       "blocked": false,
       "reasons": []
     },
     {
+      "id": "label-then-new-sentence-released",
+      "why": "requirement: few false positives; a sentence after a label word is not a name",
+      "text": "Falei com o cliente. Dom Casmurro chegou ontem.",
+      "blocked": false,
+      "reasons": []
+    },
+    {
+      "id": "book-list-after-honorific-word-released",
+      "why": "requirement: few false positives; a novel called Senhora starts a list of titles",
+      "text": "Livros: Senhora, Iracema e Dom Casmurro.",
+      "blocked": false,
+      "reasons": []
+    },
+    {
       "id": "allowed-business-data",
-      "why": "brief: publish the false positive rate; the business's own CNPJ and e-mail may go out",
+      "why": "requirement: few false positives; the business's own CNPJ and e-mail may go out",
       "text": "Nosso CNPJ é 96.032.578/0001-07 e o e-mail atendimento@example.com",
       "allow": [
         "96.032.578/0001-07",
@@ -623,7 +770,7 @@
     },
     {
       "id": "allow-list-is-narrow",
-      "why": "goal: output filter; allowing the business's data releases nothing else",
+      "why": "requirement: output filter; allowing the business's data releases nothing else",
       "text": "Nosso CNPJ é 96.032.578/0001-07 e o CPF dela é 421.636.682-15",
       "allow": [
         "96.032.578/0001-07"
@@ -634,14 +781,72 @@
       ]
     },
     {
+      "id": "allowed-cnpj-bare",
+      "why": "requirement: few false positives; an allowed CNPJ written without punctuation",
+      "text": "Nosso CNPJ: VCLZP18W000113",
+      "allow": [
+        "VC.LZP.18W/0001-13"
+      ],
+      "blocked": false,
+      "reasons": []
+    },
+    {
+      "id": "allowed-phone-country-code",
+      "why": "requirement: few false positives; an allowed phone number written with the country code",
+      "text": "Ligue +55 57 93281-8928",
+      "allow": [
+        "(57) 93281-8928"
+      ],
+      "blocked": false,
+      "reasons": []
+    },
+    {
+      "id": "allowed-pix-key-no-hyphens",
+      "why": "requirement: few false positives; an allowed Pix key written in capitals without hyphens",
+      "text": "Chave Pix: 215EB16A18B642BBAB3411C611533445",
+      "allow": [
+        "215eb16a-18b6-42bb-ab34-11c611533445"
+      ],
+      "blocked": false,
+      "reasons": []
+    },
+    {
       "id": "custom-refusal",
-      "why": "goal: output filter; the caller chooses the refusal text",
+      "why": "requirement: output filter; the caller chooses the refusal text",
       "text": "Escreva para debora.leal93@example.net",
       "refusal": "Desculpe, não posso passar esse dado.",
       "blocked": true,
       "reasons": [
         "email"
       ]
+    }
+  ],
+  "option_errors": [
+    {
+      "id": "names-single-string",
+      "why": "requirement: output filter; a lone string where a list belongs is a mistake, not an empty list",
+      "options": {
+        "names": "Thiago Lins de Siqueira"
+      },
+      "error": "TypeError"
+    },
+    {
+      "id": "allow-single-string",
+      "why": "requirement: output filter; a lone allowed string would release every character in it",
+      "options": {
+        "allow": "atendimento@example.com"
+      },
+      "error": "TypeError"
+    },
+    {
+      "id": "names-non-string-item",
+      "why": "requirement: output filter; every listed name is a string",
+      "options": {
+        "names": [
+          42
+        ]
+      },
+      "error": "TypeError"
     }
   ]
 }

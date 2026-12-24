@@ -4,7 +4,16 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 
-import { DEFAULT_REFUSAL, filterOutput, isValidCnpj, isValidCpf, mask, type NameStyle } from '../src/index.ts';
+import {
+  DEFAULT_REFUSAL,
+  Guard,
+  type GuardOptions,
+  filterOutput,
+  isValidCnpj,
+  isValidCpf,
+  mask,
+  type NameStyle,
+} from '../src/index.ts';
 
 interface DocumentCase {
   value: string;
@@ -29,12 +38,21 @@ interface FilterCase {
   blocked: boolean;
   reasons: string[];
 }
+interface OptionErrorCase {
+  id: string;
+  why: string;
+  options: Record<string, unknown>;
+  error: 'TypeError';
+}
 interface Cases {
   default_refusal: string;
   documents: { cpf: DocumentCase[]; cnpj: DocumentCase[] };
   mask: MaskCase[];
   filter: FilterCase[];
+  option_errors: OptionErrorCase[];
 }
+
+const ERRORS = { TypeError };
 
 const cases = JSON.parse(readFileSync(new URL('../../spec/cases.json', import.meta.url), 'utf8')) as Cases;
 
@@ -76,6 +94,14 @@ describe('filterOutput', () => {
         { blocked: result.blocked, reasons: [...result.reasons], text: result.text },
         { blocked: c.blocked, reasons: c.reasons, text: c.blocked ? refusal : c.text },
       );
+    });
+  }
+});
+
+describe('option errors', () => {
+  for (const c of cases.option_errors) {
+    test(`${c.id} (${c.why})`, () => {
+      assert.throws(() => new Guard(c.options as GuardOptions), ERRORS[c.error]);
     });
   }
 });

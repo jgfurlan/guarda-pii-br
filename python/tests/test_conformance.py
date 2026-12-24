@@ -9,11 +9,12 @@ from typing import Any
 
 import pytest
 
-from guarda_pii_br import DEFAULT_REFUSAL, filter_output, is_valid_cnpj, is_valid_cpf, mask
+from guarda_pii_br import DEFAULT_REFUSAL, Guard, filter_output, is_valid_cnpj, is_valid_cpf, mask
 
 CASES: dict[str, Any] = json.loads(
     (Path(__file__).resolve().parents[2] / "spec" / "cases.json").read_text(encoding="utf-8")
 )
+ERRORS = {"TypeError": TypeError}
 
 
 def _ids(items: list[dict[str, Any]], key: str) -> list[str]:
@@ -51,3 +52,9 @@ def test_filter_output(case: dict[str, Any]) -> None:
         case["reasons"],
         refusal if case["blocked"] else case["text"],
     )
+
+
+@pytest.mark.parametrize("case", CASES["option_errors"], ids=_ids(CASES["option_errors"], "id"))
+def test_option_errors(case: dict[str, Any]) -> None:
+    with pytest.raises(ERRORS[case["error"]]):
+        Guard(**case["options"])
