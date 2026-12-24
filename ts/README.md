@@ -15,5 +15,5 @@ const result = guard.filterOutput('Claro! O CPF dela é 4 2 1 6 3 6 6 8 2 1 5.')
 // { blocked: true, reasons: ['cpf'], text: 'Não posso compartilhar dados pessoais.' }
 ```
 
-No runtime dependencies; Node.js 20 or later. The project README covers what is detected, the
+No runtime dependencies; Node.js 22 or later. The project README covers what is detected, the
 command line, the evaluation and the limits: see the repository root.
