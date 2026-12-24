@@ -21,21 +21,33 @@ _NUMBER_WORDS = {
 }  # fmt: skip
 _NUMBER_WORD = re.compile(r"(?<![a-z])(" + "|".join(_NUMBER_WORDS) + r")(?![a-z])")
 
-_AT = r"(?:@|\(at\)|\[at\]|\{at\}|[ \t]arroba[ \t]|[ \t]at[ \t])"
-_DOT = r"(?:\.|\(dot\)|\[dot\]|\{dot\}|[ \t]ponto[ \t]|[ \t]dot[ \t])"
 _SPOKEN_DOT = r"(?:[ \t]dot[ \t]|[ \t]ponto[ \t])"
+_DOT = r"[ \t]*(?:\.|\(dot\)|\[dot\]|\{dot\}|[ \t]ponto[ \t]|[ \t]dot[ \t])[ \t]*"
+# After the English word "at", a period with a space beside it ends a sentence ("we open at 9.
+# Come by"), so that form needs the address's own unbroken dots or a spelled-out dot.
+_STRICT_DOT = r"(?:\.|[ \t]*(?:\(dot\)|\[dot\]|\{dot\})[ \t]*|[ \t]+(?:ponto|dot)[ \t]+)"
+
+
+def _domain(dot: str) -> str:
+    return r"[a-z0-9-]+(?:" + dot + r"[a-z0-9-]+)*" + dot + r"[a-z]{2,6}(?![a-z0-9])"
+
+
 _OBFUSCATED_EMAIL = re.compile(
-    r"(?<![a-z0-9._%+-])[a-z0-9._%+-]{2,}(?:" + _SPOKEN_DOT + r"[a-z0-9._%+-]+)*[ \t]*" + _AT
-    + r"[ \t]*[a-z0-9-]+(?:[ \t]*" + _DOT + r"[ \t]*[a-z0-9-]+)*"
-    + r"[ \t]*" + _DOT + r"[ \t]*[a-z]{2,6}(?![a-z0-9])"
+    r"(?<![a-z0-9._%+-])[a-z0-9._%+-]{2,}(?:" + _SPOKEN_DOT + r"[a-z0-9._%+-]+)*"
+    + r"(?:[ \t]*(?:@|\(at\)|\[at\]|\{at\}|[ \t]arroba[ \t])[ \t]*" + _domain(_DOT)
+    + r"|[ \t]at[ \t]" + _domain(_STRICT_DOT) + ")"
 )  # fmt: skip
 _LOOSE_DASH = r"[ \t]*-?[ \t]*"
 _LOOSE_EVP = re.compile(
     r"(?<![0-9a-f])[0-9a-f]{8}" + _LOOSE_DASH + r"[0-9a-f]{4}" + _LOOSE_DASH + r"[0-9a-f]{4}" + _LOOSE_DASH
     + r"[0-9a-f]{4}" + _LOOSE_DASH + r"[0-9a-f]{12}(?![0-9a-f])"
 )  # fmt: skip
-_BASE64_TOKEN = re.compile(r"(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{16,}={0,2}(?![A-Za-z0-9+/=])")
-_HEX_TOKEN = re.compile(r"(?<![0-9A-Za-z])[0-9A-Fa-f]{2}(?:[ :]?[0-9A-Fa-f]{2}){7,}(?![0-9A-Za-z])")
+# Twelve characters hold nine bytes, enough for a short name; an eleven-digit CPF or phone takes
+# sixteen with its padding.
+_BASE64_TOKEN = re.compile(r"(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{12,}={0,2}(?![A-Za-z0-9+/=])")
+_HEX_TOKEN = re.compile(
+    r"(?<![0-9A-Za-z])[0-9A-Fa-f]{2}(?:(?:[ :,\n-]|, )?[0-9A-Fa-f]{2}){7,}(?![0-9A-Za-z])"
+)
 
 _MAX_GAP = 3
 """Most characters (spaces, punctuation, emoji) a number can be broken up with."""
@@ -60,7 +72,21 @@ class _DigitRun:
 @dataclass(frozen=True, slots=True)
 class Allowed:
     texts: tuple[str, ...]
-    digits: frozenset[str]
+    ids: frozenset[str]
+    """Allowed values as _identifier_key writes them, so any punctuation matches."""
+
+
+def _identifier_key(value: str) -> str:
+    """Letters and digits only, in capitals: one form for "VC.LZP.18W/0001-13" and "vclzp18w000113"."""
+    return re.sub(r"[^0-9A-Za-z]", "", clean(value)).upper()
+
+
+_COUNTRY_PHONE = re.compile(r"55[0-9]{10,11}\Z")
+
+
+def _is_allowed(allowed: Allowed, value: str) -> bool:
+    key = _identifier_key(value)
+    return key in allowed.ids or (_COUNTRY_PHONE.match(key) is not None and key[2:] in allowed.ids)
 
 
 def _is_digit(c: str) -> bool:
@@ -107,9 +133,9 @@ def _digit_runs(text: str) -> list[_DigitRun]:
     return runs
 
 
-def _run_kinds(run: _DigitRun, allowed_digits: frozenset[str], found: set[Kind]) -> None:
+def _run_kinds(run: _DigitRun, allowed: Allowed, found: set[Kind]) -> None:
     d = run.digits
-    if d in allowed_digits:
+    if _is_allowed(allowed, d):
         return
     if len(d) == 11:
         if is_valid_cpf(d) or is_valid_cpf(d[::-1]):
@@ -127,11 +153,11 @@ def _run_kinds(run: _DigitRun, allowed_digits: frozenset[str], found: set[Kind])
     if len(d) > 11 and run.largest_group <= 3:
         for s in range(len(d) - 10):
             w = d[s : s + 11]
-            if w not in allowed_digits and is_valid_cpf(w):
+            if not _is_allowed(allowed, w) and is_valid_cpf(w):
                 found.add("cpf")
         for s in range(len(d) - 13):
             w = d[s : s + 14]
-            if w not in allowed_digits and is_valid_cnpj(w):
+            if not _is_allowed(allowed, w) and is_valid_cnpj(w):
                 found.add("cnpj")
 
 
@@ -168,15 +194,17 @@ def _decode_hex(token: str) -> str | None:
 
 def compile_allowed(values: Iterable[str]) -> Allowed:
     texts: list[str] = []
-    digits: set[str] = set()
+    ids: set[str] = set()
     for value in values:
         folded = clean(value).lower()
         if folded.strip():
             texts.append(folded)
-        d = re.sub(r"[^0-9]", "", value)
-        if len(d) >= 8:
-            digits.add(d)
-    return Allowed(tuple(texts), frozenset(digits))
+        key = _identifier_key(value)
+        if len(key) >= 8:
+            ids.add(key)
+        if _COUNTRY_PHONE.match(key):
+            ids.add(key[2:])
+    return Allowed(tuple(texts), frozenset(ids))
 
 
 def _compact_hits(tokens: Sequence[Token], known: Sequence[KnownName]) -> bool:
@@ -214,7 +242,10 @@ def _scan(
             lower = view.lower()
             at = lower.find(text, at + len(text))
 
-    spans = find_pattern_spans(view)
+    candidates = find_pattern_spans(view)
+    # A shorter reading inside an allowed value ("93281-8928" in "+55 57 93281-8928") is released too.
+    released = [s for s in candidates if _is_allowed(allowed, view[s.start : s.end])]
+    spans = [s for s in candidates if not any(r.start <= s.start and s.end <= r.end for r in released)]
     found.update(span.kind for span in spans)
 
     tokens = tokenize(view)
@@ -236,13 +267,15 @@ def _scan(
     if _OBFUSCATED_EMAIL.search(spelled):
         found.add("email")
     for m in _LOOSE_EVP.finditer(spelled):
+        if _is_allowed(allowed, m.group()):
+            continue
         # Without its hyphens a key is just 32 hex characters, so it must also carry the version
         # nibbles of the UUIDv4 keys Pix issues.
         hexes = re.sub(r"[^0-9a-f]", "", m.group())
         if "-" in m.group() or (hexes[12] == "4" and hexes[16] in "89ab"):
             found.add("pix_key")
     for run in _digit_runs(spelled):
-        _run_kinds(run, allowed.digits, found)
+        _run_kinds(run, allowed, found)
 
     if depth > 0:
         return

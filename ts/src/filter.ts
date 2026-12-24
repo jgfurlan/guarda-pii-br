@@ -12,12 +12,15 @@ const NUMBER_WORDS: Readonly<Record<string, string>> = {
 };
 const NUMBER_WORD = new RegExp(`(?<![a-z])(${Object.keys(NUMBER_WORDS).join('|')})(?![a-z])`, 'g');
 
-const AT = '(?:@|\\(at\\)|\\[at\\]|\\{at\\}|[ \\t]arroba[ \\t]|[ \\t]at[ \\t])';
-const DOT = '(?:\\.|\\(dot\\)|\\[dot\\]|\\{dot\\}|[ \\t]ponto[ \\t]|[ \\t]dot[ \\t])';
 const SPOKEN_DOT = '(?:[ \\t]dot[ \\t]|[ \\t]ponto[ \\t])';
+const DOT = '[ \\t]*(?:\\.|\\(dot\\)|\\[dot\\]|\\{dot\\}|[ \\t]ponto[ \\t]|[ \\t]dot[ \\t])[ \\t]*';
+// After the English word "at", a period with a space beside it ends a sentence ("we open at 9.
+// Come by"), so that form needs the address's own unbroken dots or a spelled-out dot.
+const STRICT_DOT = '(?:\\.|[ \\t]*(?:\\(dot\\)|\\[dot\\]|\\{dot\\})[ \\t]*|[ \\t]+(?:ponto|dot)[ \\t]+)';
+const domain = (dot: string) => `[a-z0-9-]+(?:${dot}[a-z0-9-]+)*${dot}[a-z]{2,6}(?![a-z0-9])`;
 const OBFUSCATED_EMAIL = new RegExp(
-  `(?<![a-z0-9._%+-])[a-z0-9._%+-]{2,}(?:${SPOKEN_DOT}[a-z0-9._%+-]+)*[ \\t]*${AT}[ \\t]*[a-z0-9-]+` +
-    `(?:[ \\t]*${DOT}[ \\t]*[a-z0-9-]+)*[ \\t]*${DOT}[ \\t]*[a-z]{2,6}(?![a-z0-9])`,
+  `(?<![a-z0-9._%+-])[a-z0-9._%+-]{2,}(?:${SPOKEN_DOT}[a-z0-9._%+-]+)*` +
+    `(?:[ \\t]*(?:@|\\(at\\)|\\[at\\]|\\{at\\}|[ \\t]arroba[ \\t])[ \\t]*${domain(DOT)}|[ \\t]at[ \\t]${domain(STRICT_DOT)})`,
 );
 const LOOSE_DASH = '[ \\t]*-?[ \\t]*';
 const LOOSE_EVP = new RegExp(
@@ -25,8 +28,10 @@ const LOOSE_EVP = new RegExp(
     `${LOOSE_DASH}[0-9a-f]{12}(?![0-9a-f])`,
   'g',
 );
-const BASE64_TOKEN = /(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{16,}={0,2}(?![A-Za-z0-9+/=])/g;
-const HEX_TOKEN = /(?<![0-9A-Za-z])[0-9A-Fa-f]{2}(?:[ :]?[0-9A-Fa-f]{2}){7,}(?![0-9A-Za-z])/g;
+// Twelve characters hold nine bytes, enough for a short name; an eleven-digit CPF or phone takes
+// sixteen with its padding.
+const BASE64_TOKEN = /(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{12,}={0,2}(?![A-Za-z0-9+/=])/g;
+const HEX_TOKEN = /(?<![0-9A-Za-z])[0-9A-Fa-f]{2}(?:(?:[ :,\n-]|, )?[0-9A-Fa-f]{2}){7,}(?![0-9A-Za-z])/g;
 
 /** Most characters (spaces, punctuation, emoji) a number can be broken up with, counted in code points. */
 const MAX_GAP = 3;
@@ -98,9 +103,9 @@ function reversed(value: string): string {
   return Array.from(value).reverse().join('');
 }
 
-function runKinds(run: DigitRun, allowedDigits: ReadonlySet<string>, found: Set<Kind>): void {
+function runKinds(run: DigitRun, allowed: Allowed, found: Set<Kind>): void {
   const d = run.digits;
-  if (allowedDigits.has(d)) return;
+  if (isAllowed(allowed, d)) return;
   if (d.length === 11) {
     if (isValidCpf(d) || isValidCpf(reversed(d))) found.add('cpf');
     else if (d[2] === '9') found.add('phone');
@@ -112,11 +117,11 @@ function runKinds(run: DigitRun, allowedDigits: ReadonlySet<string>, found: Set<
   if (d.length > 11 && run.largestGroup <= 3) {
     for (let s = 0; s + 11 <= d.length; s++) {
       const w = d.slice(s, s + 11);
-      if (!allowedDigits.has(w) && isValidCpf(w)) found.add('cpf');
+      if (!isAllowed(allowed, w) && isValidCpf(w)) found.add('cpf');
     }
     for (let s = 0; s + 14 <= d.length; s++) {
       const w = d.slice(s, s + 14);
-      if (!allowedDigits.has(w) && isValidCnpj(w)) found.add('cnpj');
+      if (!isAllowed(allowed, w) && isValidCnpj(w)) found.add('cnpj');
     }
   }
 }
@@ -159,19 +164,31 @@ function decodeHex(token: string): string | null {
 
 interface Allowed {
   readonly texts: readonly string[];
-  readonly digits: ReadonlySet<string>;
+  /** Allowed values as identifierKey writes them, so any punctuation matches. */
+  readonly ids: ReadonlySet<string>;
+}
+
+/** Letters and digits only, in capitals: one form for "VC.LZP.18W/0001-13" and "vclzp18w000113". */
+function identifierKey(value: string): string {
+  return clean(value).replace(/[^0-9A-Za-z]/g, '').toUpperCase();
 }
 
 export function compileAllowed(values: Iterable<string>): Allowed {
   const texts: string[] = [];
-  const digits = new Set<string>();
+  const ids = new Set<string>();
   for (const value of values) {
     const folded = clean(value).toLowerCase();
     if (folded.trim()) texts.push(folded);
-    const d = value.replace(/[^0-9]/g, '');
-    if (d.length >= 8) digits.add(d);
+    const id = identifierKey(value);
+    if (id.length >= 8) ids.add(id);
+    if (/^55[0-9]{10,11}$/.test(id)) ids.add(id.slice(2));
   }
-  return { texts, digits };
+  return { texts, ids };
+}
+
+function isAllowed(allowed: Allowed, value: string): boolean {
+  const id = identifierKey(value);
+  return allowed.ids.has(id) || (/^55[0-9]{10,11}$/.test(id) && allowed.ids.has(id.slice(2)));
 }
 
 function compactHits(tokens: readonly { norm: string }[], known: readonly KnownName[]): boolean {
@@ -209,7 +226,10 @@ function scan(cleaned: string, configured: readonly KnownName[], allowed: Allowe
     }
   }
 
-  const spans = findPatternSpans(view);
+  const candidates = findPatternSpans(view);
+  // A shorter reading inside an allowed value ("93281-8928" in "+55 57 93281-8928") is released too.
+  const released = candidates.filter((s) => isAllowed(allowed, view.slice(s.start, s.end)));
+  const spans = candidates.filter((s) => !released.some((r) => r.start <= s.start && s.end <= r.end));
   for (const span of spans) found.add(span.kind);
 
   const tokens = tokenize(view);
@@ -235,12 +255,13 @@ function scan(cleaned: string, configured: readonly KnownName[], allowed: Allowe
   const spelled = lower.replace(NUMBER_WORD, (w) => NUMBER_WORDS[w]!);
   if (OBFUSCATED_EMAIL.test(spelled)) found.add('email');
   for (const m of spelled.matchAll(LOOSE_EVP)) {
+    if (isAllowed(allowed, m[0])) continue;
     // Without its hyphens a key is just 32 hex characters, so it must also carry the version
     // nibbles of the UUIDv4 keys Pix issues.
     const hex = m[0].replace(/[^0-9a-f]/g, '');
     if (m[0].includes('-') || (hex[12] === '4' && '89ab'.includes(hex[16]!))) found.add('pix_key');
   }
-  for (const run of digitRuns(spelled)) runKinds(run, allowed.digits, found);
+  for (const run of digitRuns(spelled)) runKinds(run, allowed, found);
 
   if (depth > 0) return;
   for (const m of view.matchAll(BASE64_TOKEN)) {
