@@ -1,0 +1,46 @@
+{
+  "name": "guarda-pii-br",
+  "version": "0.1.0",
+  "description": "Mask Brazilian personal data (CPF, CNPJ, Pix keys, names) before an LLM agent reads it, and block model output that leaks it.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "guarda-pii-br": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "pii",
+    "lgpd",
+    "cpf",
+    "cnpj",
+    "pix",
+    "llm",
+    "guardrails",
+    "agents"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test --test-concurrency=1 test/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

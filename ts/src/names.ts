@@ -1,0 +1,269 @@
+import { CNPJ_ROOT, type Span } from './patterns.ts';
+import { capitalize, isUpperInitial, tokenize, type Token } from './text.ts';
+
+export interface KnownName {
+  readonly first: string;
+  readonly later: readonly string[];
+  /** What a full-name occurrence becomes in first-name style. */
+  readonly display: string;
+}
+
+export const PARTICLES: ReadonlySet<string> = new Set(['de', 'da', 'do', 'das', 'dos', 'e']);
+
+export const HONORIFICS: ReadonlySet<string> = new Set([
+  'sr', 'sra', 'srta', 'senhor', 'senhora', 'dr', 'dra', 'doutor', 'doutora', 'dona',
+  'mr', 'mrs', 'ms', 'miss',
+]);
+
+/** Words that, right before a run of capitalised words, say the run is a person's name. */
+const TRIGGER_WORDS: ReadonlySet<string> = new Set([
+  'nome', 'cliente', 'titular', 'favorecido', 'favorecida', 'pagador', 'pagadora',
+  'recebedor', 'recebedora', 'destinatario', 'destinataria', 'beneficiario', 'beneficiaria',
+  'remetente', 'comprador', 'compradora', 'responsavel',
+  'marido', 'esposa', 'esposo', 'filho', 'filha', 'mae', 'pai', 'irmao', 'irma',
+  'name', 'customer', 'payee', 'payer', 'holder', 'recipient', 'sender', 'buyer',
+  'husband', 'wife', 'son', 'daughter', 'mother', 'father', 'brother', 'sister',
+  ...HONORIFICS,
+]);
+
+const TRIGGER_PAIRS: ReadonlySet<string> = new Set([
+  'nome completo', 'full name', 'pix para', 'pix de', 'transferencia para', 'transferencia de',
+  'ted para', 'ted de', 'enviado para', 'recebido de', 'pago para', 'paid to', 'sent to',
+]);
+
+/** Words that end a name: field labels and document words that follow names in records. */
+const STOP_WORDS: ReadonlySet<string> = new Set([
+  'cpf', 'cnpj', 'rg', 'pix', 'chave', 'email', 'e-mail', 'tel', 'telefone', 'celular', 'cel',
+  'fone', 'whatsapp', 'conta', 'agencia', 'banco', 'pedido', 'ticket', 'data', 'valor', 'cep',
+  'endereco', 'nascimento', 'mensagem', 'notas', 'nota', 'assunto', 'fiscal', 'numero',
+  'documento', 'cadastro', 'dados', 'comprovante', 'recibo', 'boleto', 'fatura', 'status',
+  'phone', 'order', 'address', 'message', 'notes', 'subject', 'date',
+]);
+
+/** A run holding one of these is a business or an institution, not a person. */
+const BUSINESS_WORDS: ReadonlySet<string> = new Set([
+  'ltda', 'me', 'sa', 'eireli', 'epp', 'cia', 'mei', 'inc', 'llc', 'ltd', 'co',
+  'livraria', 'editora', 'sebo', 'loja', 'lojas', 'comercio', 'comercial', 'distribuidora',
+  'pagamentos', 'payments', 'servicos', 'solucoes', 'tecnologia', 'transportes', 'correios',
+  'mercado', 'supermercado', 'farmacia', 'drogaria', 'restaurante', 'padaria', 'posto', 'hotel',
+  'escola', 'colegio', 'universidade', 'faculdade', 'instituto', 'associacao', 'fundacao',
+  'governo', 'prefeitura', 'secretaria', 'ministerio', 'receita', 'federal', 'nacional', 'brasil',
+  'store', 'shop', 'books', 'press', 'company', 'group', 'grupo', 'holding', 'participacoes',
+  'empreendimentos', 'industria', 'sistemas', 'digital', 'online', 'express', 'center', 'centro',
+  'atendimento', 'suporte', 'support', 'team', 'equipe', 'bank',
+]);
+
+const WORD_GAP = /^[ \t]{1,2}$/;
+const SEQUENCE_GAP = /^(?:[ \t]{1,2}|\.[ \t])$/;
+const TRIGGER_GAP = /^[ \t]*[:,.\-–—]?[ \t]*$/;
+const DOC_BEFORE_GAP = /^[ \t]*[,(\-–—:]?[ \t]*$/;
+const DOC_AFTER_GAP = /^[ \t]*[,)\-–—:]?[ \t]*$/;
+const MAX_CORE = 5;
+
+export function compileName(full: string): KnownName | null {
+  const tokens = tokenize(full);
+  const first = tokens[0];
+  if (!first || PARTICLES.has(first.norm)) return null;
+  const core = tokens.map((t) => t.norm).filter((w) => !PARTICLES.has(w));
+  if (core.length < 2) return null;
+  return { first: core[0]!, later: core.slice(1), display: capitalize(first.text) };
+}
+
+export function compileNames(names: Iterable<string>): KnownName[] {
+  const seen = new Set<string>();
+  const out: KnownName[] = [];
+  for (const name of names) {
+    const known = compileName(name);
+    if (!known) continue;
+    const key = [known.first, ...known.later].join(' ');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(known);
+  }
+  return out;
+}
+
+function nameWord(t: Token): boolean {
+  return isUpperInitial(t.text) && t.norm.length >= 2 && !STOP_WORDS.has(t.norm) && !TRIGGER_WORDS.has(t.norm);
+}
+
+function accept(tokens: readonly Token[], from: number, to: number, text: string): string | null {
+  const core = tokens.slice(from, to + 1).filter((t) => !PARTICLES.has(t.norm));
+  if (core.length < 2 || core.some((t) => BUSINESS_WORDS.has(t.norm))) return null;
+  return text.slice(tokens[from]!.start, tokens[to]!.end);
+}
+
+function captureForward(text: string, tokens: readonly Token[], k: number): string | null {
+  const head = tokens[k];
+  if (!head || !nameWord(head)) return null;
+  let core = 0;
+  let last = k;
+  for (let i = k; i < tokens.length; i++) {
+    const t = tokens[i]!;
+    if (i > k && !WORD_GAP.test(text.slice(tokens[i - 1]!.end, t.start))) break;
+    if (PARTICLES.has(t.norm)) continue;
+    if (!nameWord(t)) break;
+    core++;
+    last = i;
+    if (core === MAX_CORE) break;
+  }
+  return accept(tokens, k, last, text);
+}
+
+function captureBackward(text: string, tokens: readonly Token[], k: number): string | null {
+  const tail = tokens[k];
+  if (!tail || !nameWord(tail)) return null;
+  let core = 0;
+  let first = k;
+  for (let i = k; i >= 0; i--) {
+    const t = tokens[i]!;
+    if (i < k && !WORD_GAP.test(text.slice(t.end, tokens[i + 1]!.start))) break;
+    if (PARTICLES.has(t.norm)) continue;
+    if (!nameWord(t)) break;
+    core++;
+    first = i;
+    if (core === MAX_CORE) break;
+  }
+  return accept(tokens, first, k, text);
+}
+
+function firstTokenAtOrAfter(tokens: readonly Token[], offset: number): number {
+  return tokens.findIndex((t) => t.start >= offset);
+}
+
+function lastTokenBefore(tokens: readonly Token[], offset: number): number {
+  let found = -1;
+  for (let i = 0; i < tokens.length && tokens[i]!.end <= offset; i++) found = i;
+  return found;
+}
+
+export interface Discovery {
+  readonly names: string[];
+  /** CNPJ roots confirmed by the MEI name that follows them. */
+  readonly roots: Span[];
+}
+
+/**
+ * Full names the shape of the text gives away: a run of capitalised words after a field
+ * label, a relationship word or an honorific, or right before or after a CPF or CNPJ.
+ */
+export function discoverNames(text: string, tokens: readonly Token[], documents: readonly Span[]): Discovery {
+  const names: string[] = [];
+  const roots: Span[] = [];
+  const push = (name: string | null) => {
+    if (name) names.push(name);
+  };
+
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i]!;
+    let end = i;
+    const next = tokens[i + 1];
+    if (next && WORD_GAP.test(text.slice(t.end, next.start)) && TRIGGER_PAIRS.has(`${t.norm} ${next.norm}`)) {
+      end = i + 1;
+    } else if (!TRIGGER_WORDS.has(t.norm)) {
+      continue;
+    }
+    const after = tokens[end + 1];
+    if (!after) continue;
+    const gap = text.slice(tokens[end]!.end, after.start);
+    if (gap.length > 4 || !TRIGGER_GAP.test(gap)) continue;
+    push(captureForward(text, tokens, end + 1));
+  }
+
+  const anchors: { start: number; end: number }[] = [...documents];
+  for (const t of tokens) if (t.norm === 'cpf' || t.norm === 'cnpj') anchors.push(t);
+  for (const anchor of anchors) {
+    const before = lastTokenBefore(tokens, anchor.start);
+    if (before >= 0) {
+      const gap = text.slice(tokens[before]!.end, anchor.start);
+      if (gap.length >= 1 && gap.length <= 4 && DOC_BEFORE_GAP.test(gap)) push(captureBackward(text, tokens, before));
+    }
+    const after = firstTokenAtOrAfter(tokens, anchor.end);
+    if (after >= 0) {
+      const gap = text.slice(anchor.end, tokens[after]!.start);
+      if (gap.length >= 1 && gap.length <= 4 && DOC_AFTER_GAP.test(gap)) push(captureForward(text, tokens, after));
+    }
+  }
+
+  for (const m of text.matchAll(CNPJ_ROOT)) {
+    const end = m.index + m[0].length;
+    const after = firstTokenAtOrAfter(tokens, end);
+    if (after < 0) continue;
+    const gap = text.slice(end, tokens[after]!.start);
+    if (!/^[ \t]{1,2}$/.test(gap)) continue;
+    const name = captureForward(text, tokens, after);
+    if (!name) continue;
+    names.push(name);
+    roots.push({ start: m.index, end, kind: 'cnpj', priority: 9 });
+  }
+  return { names, roots };
+}
+
+function splitsInto(rest: string, later: readonly string[], from: number): boolean {
+  if (rest === '') return true;
+  for (let m = from; m < later.length; m++) {
+    const word = later[m]!;
+    if (rest.startsWith(word) && splitsInto(rest.slice(word.length), later, m + 1)) return true;
+  }
+  return false;
+}
+
+/**
+ * Where a known name shows more than its first name: the first name followed by any of its
+ * later words in order (middle words and particles may be skipped, initials allowed), the
+ * words glued together ("MARIANADUARTELINS"), or an honorific before a later word ("Sra. Lins").
+ */
+export function matchNames(
+  text: string,
+  tokens: readonly Token[],
+  known: readonly KnownName[],
+  replacement: (name: KnownName) => string,
+): Span[] {
+  const spans: Span[] = [];
+  const add = (start: number, end: number, name: KnownName) =>
+    spans.push({ start, end, kind: 'name', priority: 10, replacement: replacement(name) });
+
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i]!;
+    const next = tokens[i + 1];
+    for (const name of known) {
+      if (HONORIFICS.has(t.norm) && next && /^\.?[ \t]{1,2}$/.test(text.slice(t.end, next.start))) {
+        if (name.later.includes(next.norm)) add(next.start, next.end, name);
+      }
+      if (t.norm.length > name.first.length && t.norm.startsWith(name.first)) {
+        const rest = t.norm.slice(name.first.length);
+        if (splitsInto(rest, name.later, 0)) add(t.start, t.end, name);
+      }
+      if (t.norm !== name.first) continue;
+      let pointer = 0;
+      let lastMatched = -1;
+      for (let j = i + 1; j < tokens.length; j++) {
+        const tj = tokens[j]!;
+        if (!SEQUENCE_GAP.test(text.slice(tokens[j - 1]!.end, tj.start))) break;
+        if (PARTICLES.has(tj.norm)) continue;
+        const word = name.later.indexOf(tj.norm, pointer);
+        if (word >= 0) {
+          pointer = word + 1;
+          lastMatched = j;
+          continue;
+        }
+        if (tj.norm.length === 1) {
+          let initial = -1;
+          for (let m = pointer; m < name.later.length; m++) {
+            if (name.later[m]!.startsWith(tj.norm)) {
+              initial = m;
+              break;
+            }
+          }
+          if (initial >= 0) {
+            pointer = initial + 1;
+            continue;
+          }
+        }
+        break;
+      }
+      if (lastMatched >= 0) add(t.start, tokens[lastMatched]!.end, name);
+    }
+  }
+  return spans;
+}
