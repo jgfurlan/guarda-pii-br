@@ -22,6 +22,18 @@ MARKERS = {
 NAME_TOKEN = "[NOME]"
 
 
+def _strings(values: Iterable[str], option: str) -> tuple[str, ...]:
+    # A lone string would be read one character at a time: no names at all, or every "@", "."
+    # and "-" released, which turns the filter off. Type checkers accept one, since str is an
+    # Iterable[str], and so does JSON input.
+    if isinstance(values, (str, bytes)):
+        raise TypeError(f"{option} must be a collection of strings, not a single string")
+    collected = tuple(values)
+    if not all(isinstance(v, str) for v in collected):
+        raise TypeError(f"{option} must hold only strings")
+    return collected
+
+
 class Guard:
     """Masks records before an agent reads them and filters what the model writes back.
 
@@ -40,9 +52,9 @@ class Guard:
     ) -> None:
         if name_style not in ("first-name", "token"):
             raise ValueError(f"name_style must be 'first-name' or 'token', not {name_style!r}")
-        self._names = compile_names(names)
+        self._names = compile_names(_strings(names, "names"))
         self._style = name_style
-        self._allowed = compile_allowed(allow)
+        self._allowed = compile_allowed(_strings(allow, "allow"))
         self._refusal = refusal
 
     def mask(self, text: str) -> str:

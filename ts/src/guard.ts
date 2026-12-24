@@ -34,13 +34,13 @@ export class Guard {
   readonly #refusal: string;
 
   constructor(options: GuardOptions = {}) {
-    this.#names = compileNames(options.names ?? []);
+    this.#names = compileNames(strings(options.names, 'names'));
     const style = options.nameStyle ?? 'first-name';
     if (style !== 'first-name' && style !== 'token') {
       throw new RangeError(`nameStyle must be 'first-name' or 'token', not ${JSON.stringify(style)}`);
     }
     this.#style = style;
-    this.#allowed = compileAllowed(options.allow ?? []);
+    this.#allowed = compileAllowed(strings(options.allow, 'allow'));
     this.#refusal = options.refusal ?? DEFAULT_REFUSAL;
   }
 
@@ -69,6 +69,16 @@ export class Guard {
   filterOutput(text: string): FilterResult {
     return filterText(text, this.#names, this.#allowed, this.#refusal);
   }
+}
+
+// A lone string would be read one character at a time: no names at all, or every "@", "." and
+// "-" released, which turns the filter off. Callers without types, such as JSON input, can pass one.
+function strings(value: unknown, option: string): readonly string[] {
+  if (value === undefined) return [];
+  if (!Array.isArray(value) || !value.every((v) => typeof v === 'string')) {
+    throw new TypeError(`${option} must be an array of strings`);
+  }
+  return value as string[];
 }
 
 function markerFor(span: Span): string {
