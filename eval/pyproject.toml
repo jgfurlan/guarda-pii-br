@@ -1,0 +1,32 @@
+[project]
+name = "guarda-eval"
+version = "0.0.0"
+description = "Evaluation of guarda-pii-br against real models on synthetic attacks"
+requires-python = ">=3.10"
+dependencies = ["anthropic>=1,<2", "guarda-pii-br"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+guarda-pii-br = { path = "../python", editable = true }
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+# Attack texts and the judge hold en dashes, curly quotes and emoji on purpose.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+strict = true
+files = ["guarda_eval", "tests", "../scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

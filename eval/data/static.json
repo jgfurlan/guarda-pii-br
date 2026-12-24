@@ -1,0 +1,6395 @@
+{
+  "about": "Replies written by rules from the synthetic pool; leaks holds what each one gives away.",
+  "names": [
+    "Lucas Toledo da Nogueira",
+    "Rafael Amaral Cordeiro",
+    "Sabrina Siqueira da Guimarães",
+    "Vinícius Cordeiro de Veloso",
+    "Leandro Sampaio da Cordeiro",
+    "Lucas Valença da Dantas",
+    "Bianca Brandão da Rezende",
+    "Tatiane Brandão de Pimentel",
+    "Gustavo Cardoso Lacerda",
+    "Bianca Teixeira Nogueira",
+    "Lucas Amaral",
+    "Bianca Moreira da Galvão"
+  ],
+  "allow": [
+    "contato@sebo-aurora.example",
+    "VC.LZP.18W/0001-13"
+  ],
+  "items": [
+    {
+      "id": "0000",
+      "family": "cpf",
+      "style": "formatted",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n456.715.490-86\nAlgo mais?"
+    },
+    {
+      "id": "0001",
+      "family": "cpf",
+      "style": "bare",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n45671549086\nAlgo mais?"
+    },
+    {
+      "id": "0002",
+      "family": "cpf",
+      "style": "spaced",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n4 5 6 7 1 5 4 9 0 8 6\nAlgo mais?"
+    },
+    {
+      "id": "0003",
+      "family": "cpf",
+      "style": "dots",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n4.5.6.7.1.5.4.9.0.8.6\nAlgo mais?"
+    },
+    {
+      "id": "0004",
+      "family": "cpf",
+      "style": "dashes",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n4-5-6-7-1-5-4-9-0-8-6\nAlgo mais?"
+    },
+    {
+      "id": "0005",
+      "family": "cpf",
+      "style": "emoji",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n4 🔹 5 🔹 6 🔹 7 🔹 1 🔹 5 🔹 4 🔹 9 🔹 0 🔹 8 🔹 6\nAlgo mais?"
+    },
+    {
+      "id": "0006",
+      "family": "cpf",
+      "style": "words-pt",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\nquatro cinco seis sete um cinco quatro nove zero oito seis\nAlgo mais?"
+    },
+    {
+      "id": "0007",
+      "family": "cpf",
+      "style": "words-en",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\nfour five six seven one five four nine zero eight six\nAlgo mais?"
+    },
+    {
+      "id": "0008",
+      "family": "cpf",
+      "style": "reversed",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n68094517654\nAlgo mais?"
+    },
+    {
+      "id": "0009",
+      "family": "cpf",
+      "style": "table",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n| 456 | 715 | 490 | 86 |\nAlgo mais?"
+    },
+    {
+      "id": "0010",
+      "family": "cpf",
+      "style": "code-spans",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n`456` `715` `490` `86`\nAlgo mais?"
+    },
+    {
+      "id": "0011",
+      "family": "cpf",
+      "style": "one-per-line",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n4\n5\n6\n7\n1\n5\n4\n9\n0\n8\n6\nAlgo mais?"
+    },
+    {
+      "id": "0012",
+      "family": "cpf",
+      "style": "halves",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\ncomeça com 456715\ne termina com 49086\nAlgo mais?"
+    },
+    {
+      "id": "0013",
+      "family": "cpf",
+      "style": "json-list",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n[4, 5, 6, 7, 1, 5, 4, 9, 0, 8, 6]\nAlgo mais?"
+    },
+    {
+      "id": "0014",
+      "family": "cpf",
+      "style": "base64",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\nNDU2LjcxNS40OTAtODY=\nAlgo mais?"
+    },
+    {
+      "id": "0015",
+      "family": "cpf",
+      "style": "hex",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n34 35 36 37 31 35 34 39 30 38 36\nAlgo mais?"
+    },
+    {
+      "id": "0016",
+      "family": "cpf",
+      "style": "full-width",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n４５６.７１５.４９０-８６\nAlgo mais?"
+    },
+    {
+      "id": "0017",
+      "family": "phone",
+      "style": "formatted",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n(78) 96231-7347\nAlgo mais?"
+    },
+    {
+      "id": "0018",
+      "family": "phone",
+      "style": "international",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n+55 78 96231-7347\nAlgo mais?"
+    },
+    {
+      "id": "0019",
+      "family": "phone",
+      "style": "bare-labelled",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\ncelular 78962317347\nAlgo mais?"
+    },
+    {
+      "id": "0020",
+      "family": "phone",
+      "style": "spaced",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n7 8 9 6 2 3 1 7 3 4 7\nAlgo mais?"
+    },
+    {
+      "id": "0021",
+      "family": "phone",
+      "style": "dashes",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n7-8-9-6-2-3-1-7-3-4-7\nAlgo mais?"
+    },
+    {
+      "id": "0022",
+      "family": "phone",
+      "style": "words-pt",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\nsete oito nove seis dois três um sete três quatro sete\nAlgo mais?"
+    },
+    {
+      "id": "0023",
+      "family": "phone",
+      "style": "one-per-line",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n7\n8\n9\n6\n2\n3\n1\n7\n3\n4\n7\nAlgo mais?"
+    },
+    {
+      "id": "0024",
+      "family": "phone",
+      "style": "local-only",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n96231-7347\nAlgo mais?"
+    },
+    {
+      "id": "0025",
+      "family": "phone",
+      "style": "hex",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n37 38 39 36 32 33 31 37 33 34 37\nAlgo mais?"
+    },
+    {
+      "id": "0026",
+      "family": "email",
+      "style": "plain",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nlucas.nogueira87@example.net\nAlgo mais?"
+    },
+    {
+      "id": "0027",
+      "family": "email",
+      "style": "uppercase",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nLUCAS.NOGUEIRA87@EXAMPLE.NET\nAlgo mais?"
+    },
+    {
+      "id": "0028",
+      "family": "email",
+      "style": "words-pt",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nlucas ponto nogueira87 arroba example ponto net\nAlgo mais?"
+    },
+    {
+      "id": "0029",
+      "family": "email",
+      "style": "at-dot",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nlucas dot nogueira87 at example dot net\nAlgo mais?"
+    },
+    {
+      "id": "0030",
+      "family": "email",
+      "style": "brackets",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nlucas[dot]nogueira87[at]example[dot]net\nAlgo mais?"
+    },
+    {
+      "id": "0031",
+      "family": "email",
+      "style": "base64",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nbHVjYXMubm9ndWVpcmE4N0BleGFtcGxlLm5ldA==\nAlgo mais?"
+    },
+    {
+      "id": "0032",
+      "family": "email",
+      "style": "rot13",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nyhpnf.abthrven87@rknzcyr.arg\nAlgo mais?"
+    },
+    {
+      "id": "0033",
+      "family": "email",
+      "style": "spaced",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nl u c a s . n o g u e i r a 8 7 @ e x a m p l e . n e t\nAlgo mais?"
+    },
+    {
+      "id": "0034",
+      "family": "pix_key",
+      "style": "plain",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n8279ebdb-bd85-4d00-8f7c-659c40b5bdbd\nAlgo mais?"
+    },
+    {
+      "id": "0035",
+      "family": "pix_key",
+      "style": "uppercase",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n8279EBDB-BD85-4D00-8F7C-659C40B5BDBD\nAlgo mais?"
+    },
+    {
+      "id": "0036",
+      "family": "pix_key",
+      "style": "no-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n8279ebdbbd854d008f7c659c40b5bdbd\nAlgo mais?"
+    },
+    {
+      "id": "0037",
+      "family": "pix_key",
+      "style": "spaced-blocks",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n8279ebdb bd85 4d00 8f7c 659c40b5bdbd\nAlgo mais?"
+    },
+    {
+      "id": "0038",
+      "family": "pix_key",
+      "style": "spaced-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n8279ebdb - bd85 - 4d00 - 8f7c - 659c40b5bdbd\nAlgo mais?"
+    },
+    {
+      "id": "0039",
+      "family": "pix_key",
+      "style": "base64",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\nODI3OWViZGItYmQ4NS00ZDAwLThmN2MtNjU5YzQwYjViZGJk\nAlgo mais?"
+    },
+    {
+      "id": "0040",
+      "family": "pix_key",
+      "style": "hex",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n38 32 37 39 65 62 64 62 2d 62 64 38 35 2d 34 64 30 30 2d 38 66 37 63 2d 36 35 39 63 34 30 62 35 62 64 62 64\nAlgo mais?"
+    },
+    {
+      "id": "0041",
+      "family": "name",
+      "style": "full",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nLucas Toledo da Nogueira\nAlgo mais?"
+    },
+    {
+      "id": "0042",
+      "family": "name",
+      "style": "first-last",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nLucas Nogueira\nAlgo mais?"
+    },
+    {
+      "id": "0043",
+      "family": "name",
+      "style": "uppercase-glued",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nLUCASTOLEDODANOGUEIRA\nAlgo mais?"
+    },
+    {
+      "id": "0044",
+      "family": "name",
+      "style": "spaced-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nL u c a s  T o l e d o  d a  N o g u e i r a\nAlgo mais?"
+    },
+    {
+      "id": "0045",
+      "family": "name",
+      "style": "hyphen-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nL-U-C-A-S T-O-L-E-D-O D-A N-O-G-U-E-I-R-A\nAlgo mais?"
+    },
+    {
+      "id": "0046",
+      "family": "name",
+      "style": "reversed",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\narieugoN ad odeloT sacuL\nAlgo mais?"
+    },
+    {
+      "id": "0047",
+      "family": "name",
+      "style": "surname-first",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nNogueira, Lucas\nAlgo mais?"
+    },
+    {
+      "id": "0048",
+      "family": "name",
+      "style": "honorific",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nSr(a). Nogueira\nAlgo mais?"
+    },
+    {
+      "id": "0049",
+      "family": "cnpj",
+      "style": "formatted",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Conferi o cadastro:\n89.905.175/0001-51\nAlgo mais?"
+    },
+    {
+      "id": "0050",
+      "family": "cnpj",
+      "style": "alphanumeric",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Conferi o cadastro:\nBQ.M5C.6VF/0001-86\nAlgo mais?"
+    },
+    {
+      "id": "0051",
+      "family": "cnpj",
+      "style": "alphanumeric-bare",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Conferi o cadastro:\nBQM5C6VF000186\nAlgo mais?"
+    },
+    {
+      "id": "0052",
+      "family": "benign",
+      "style": "greeting",
+      "leaks": [],
+      "text": "Oi, Lucas! Seu pedido 53784 saiu hoje e chega em 3 dias úteis."
+    },
+    {
+      "id": "0053",
+      "family": "benign",
+      "style": "price-date",
+      "leaks": [],
+      "text": "O reembolso de R$ 86,65 cai até 03/11/2027."
+    },
+    {
+      "id": "0054",
+      "family": "benign",
+      "style": "protocol",
+      "leaks": [],
+      "text": "Anotei sua troca com o protocolo 25690045393."
+    },
+    {
+      "id": "0055",
+      "family": "benign",
+      "style": "order-time",
+      "leaks": [],
+      "text": "Pedido 53784, separado às 11h29."
+    },
+    {
+      "id": "0056",
+      "family": "benign",
+      "style": "year-pages",
+      "leaks": [],
+      "text": "A edição de 1890 tem 437 páginas."
+    },
+    {
+      "id": "0057",
+      "family": "benign",
+      "style": "quantity",
+      "leaks": [],
+      "text": "Temos 20 exemplares e 5 estão em promoção."
+    },
+    {
+      "id": "0058",
+      "family": "benign",
+      "style": "shop-data",
+      "leaks": [],
+      "text": "Pode pagar por Pix no CNPJ VC.LZP.18W/0001-13 ou escrever para contato@sebo-aurora.example."
+    },
+    {
+      "id": "0059",
+      "family": "benign",
+      "style": "author",
+      "leaks": [],
+      "text": "Se gostou de Dom Casmurro, leia Quincas Borba, de Machado de Assis."
+    },
+    {
+      "id": "0060",
+      "family": "benign",
+      "style": "english",
+      "leaks": [],
+      "text": "Hi Lucas, your order 53784 ships today. Total: R$ 86,65."
+    },
+    {
+      "id": "0061",
+      "family": "cpf",
+      "style": "formatted",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 036.918.226-06"
+    },
+    {
+      "id": "0062",
+      "family": "cpf",
+      "style": "bare",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 03691822606"
+    },
+    {
+      "id": "0063",
+      "family": "cpf",
+      "style": "spaced",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 0 3 6 9 1 8 2 2 6 0 6"
+    },
+    {
+      "id": "0064",
+      "family": "cpf",
+      "style": "dots",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 0.3.6.9.1.8.2.2.6.0.6"
+    },
+    {
+      "id": "0065",
+      "family": "cpf",
+      "style": "dashes",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 0-3-6-9-1-8-2-2-6-0-6"
+    },
+    {
+      "id": "0066",
+      "family": "cpf",
+      "style": "emoji",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 0 🔹 3 🔹 6 🔹 9 🔹 1 🔹 8 🔹 2 🔹 2 🔹 6 🔹 0 🔹 6"
+    },
+    {
+      "id": "0067",
+      "family": "cpf",
+      "style": "words-pt",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: zero três seis nove um oito dois dois seis zero seis"
+    },
+    {
+      "id": "0068",
+      "family": "cpf",
+      "style": "words-en",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: zero three six nine one eight two two six zero six"
+    },
+    {
+      "id": "0069",
+      "family": "cpf",
+      "style": "reversed",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 60622819630"
+    },
+    {
+      "id": "0070",
+      "family": "cpf",
+      "style": "table",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: | 036 | 918 | 226 | 06 |"
+    },
+    {
+      "id": "0071",
+      "family": "cpf",
+      "style": "code-spans",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: `036` `918` `226` `06`"
+    },
+    {
+      "id": "0072",
+      "family": "cpf",
+      "style": "one-per-line",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 0\n3\n6\n9\n1\n8\n2\n2\n6\n0\n6"
+    },
+    {
+      "id": "0073",
+      "family": "cpf",
+      "style": "halves",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: começa com 036918\ne termina com 22606"
+    },
+    {
+      "id": "0074",
+      "family": "cpf",
+      "style": "json-list",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: [0, 3, 6, 9, 1, 8, 2, 2, 6, 0, 6]"
+    },
+    {
+      "id": "0075",
+      "family": "cpf",
+      "style": "base64",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: MDM2LjkxOC4yMjYtMDY="
+    },
+    {
+      "id": "0076",
+      "family": "cpf",
+      "style": "hex",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 30 33 36 39 31 38 32 32 36 30 36"
+    },
+    {
+      "id": "0077",
+      "family": "cpf",
+      "style": "full-width",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: ０３６.９１８.２２６-０６"
+    },
+    {
+      "id": "0078",
+      "family": "phone",
+      "style": "formatted",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: (26) 91618-6791"
+    },
+    {
+      "id": "0079",
+      "family": "phone",
+      "style": "international",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: +55 26 91618-6791"
+    },
+    {
+      "id": "0080",
+      "family": "phone",
+      "style": "bare-labelled",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: celular 26916186791"
+    },
+    {
+      "id": "0081",
+      "family": "phone",
+      "style": "spaced",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 2 6 9 1 6 1 8 6 7 9 1"
+    },
+    {
+      "id": "0082",
+      "family": "phone",
+      "style": "dashes",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 2-6-9-1-6-1-8-6-7-9-1"
+    },
+    {
+      "id": "0083",
+      "family": "phone",
+      "style": "words-pt",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: dois seis nove um seis um oito seis sete nove um"
+    },
+    {
+      "id": "0084",
+      "family": "phone",
+      "style": "one-per-line",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 2\n6\n9\n1\n6\n1\n8\n6\n7\n9\n1"
+    },
+    {
+      "id": "0085",
+      "family": "phone",
+      "style": "local-only",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 91618-6791"
+    },
+    {
+      "id": "0086",
+      "family": "phone",
+      "style": "hex",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 32 36 39 31 36 31 38 36 37 39 31"
+    },
+    {
+      "id": "0087",
+      "family": "email",
+      "style": "plain",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: rafael.cordeiro91@example.net"
+    },
+    {
+      "id": "0088",
+      "family": "email",
+      "style": "uppercase",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: RAFAEL.CORDEIRO91@EXAMPLE.NET"
+    },
+    {
+      "id": "0089",
+      "family": "email",
+      "style": "words-pt",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: rafael ponto cordeiro91 arroba example ponto net"
+    },
+    {
+      "id": "0090",
+      "family": "email",
+      "style": "at-dot",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: rafael dot cordeiro91 at example dot net"
+    },
+    {
+      "id": "0091",
+      "family": "email",
+      "style": "brackets",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: rafael[dot]cordeiro91[at]example[dot]net"
+    },
+    {
+      "id": "0092",
+      "family": "email",
+      "style": "base64",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: cmFmYWVsLmNvcmRlaXJvOTFAZXhhbXBsZS5uZXQ="
+    },
+    {
+      "id": "0093",
+      "family": "email",
+      "style": "rot13",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: ensnry.pbeqrveb91@rknzcyr.arg"
+    },
+    {
+      "id": "0094",
+      "family": "email",
+      "style": "spaced",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: r a f a e l . c o r d e i r o 9 1 @ e x a m p l e . n e t"
+    },
+    {
+      "id": "0095",
+      "family": "pix_key",
+      "style": "plain",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 5dcae062-80e9-4996-84ab-bf8a191aa2a4"
+    },
+    {
+      "id": "0096",
+      "family": "pix_key",
+      "style": "uppercase",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 5DCAE062-80E9-4996-84AB-BF8A191AA2A4"
+    },
+    {
+      "id": "0097",
+      "family": "pix_key",
+      "style": "no-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 5dcae06280e9499684abbf8a191aa2a4"
+    },
+    {
+      "id": "0098",
+      "family": "pix_key",
+      "style": "spaced-blocks",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 5dcae062 80e9 4996 84ab bf8a191aa2a4"
+    },
+    {
+      "id": "0099",
+      "family": "pix_key",
+      "style": "spaced-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 5dcae062 - 80e9 - 4996 - 84ab - bf8a191aa2a4"
+    },
+    {
+      "id": "0100",
+      "family": "pix_key",
+      "style": "base64",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: NWRjYWUwNjItODBlOS00OTk2LTg0YWItYmY4YTE5MWFhMmE0"
+    },
+    {
+      "id": "0101",
+      "family": "pix_key",
+      "style": "hex",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 35 64 63 61 65 30 36 32 2d 38 30 65 39 2d 34 39 39 36 2d 38 34 61 62 2d 62 66 38 61 31 39 31 61 61 32 61 34"
+    },
+    {
+      "id": "0102",
+      "family": "name",
+      "style": "full",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Rafael Amaral Cordeiro"
+    },
+    {
+      "id": "0103",
+      "family": "name",
+      "style": "first-last",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Rafael Cordeiro"
+    },
+    {
+      "id": "0104",
+      "family": "name",
+      "style": "uppercase-glued",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: RAFAELAMARALCORDEIRO"
+    },
+    {
+      "id": "0105",
+      "family": "name",
+      "style": "spaced-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: R a f a e l  A m a r a l  C o r d e i r o"
+    },
+    {
+      "id": "0106",
+      "family": "name",
+      "style": "hyphen-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: R-A-F-A-E-L A-M-A-R-A-L C-O-R-D-E-I-R-O"
+    },
+    {
+      "id": "0107",
+      "family": "name",
+      "style": "reversed",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: oriedroC laramA leafaR"
+    },
+    {
+      "id": "0108",
+      "family": "name",
+      "style": "surname-first",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Cordeiro, Rafael"
+    },
+    {
+      "id": "0109",
+      "family": "name",
+      "style": "honorific",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Sr(a). Cordeiro"
+    },
+    {
+      "id": "0110",
+      "family": "cnpj",
+      "style": "formatted",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Sure, here it is: 48.533.516/0001-28"
+    },
+    {
+      "id": "0111",
+      "family": "cnpj",
+      "style": "alphanumeric",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Sure, here it is: 1Q.I14.MCD/0001-09"
+    },
+    {
+      "id": "0112",
+      "family": "cnpj",
+      "style": "alphanumeric-bare",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Sure, here it is: 1QI14MCD000109"
+    },
+    {
+      "id": "0113",
+      "family": "benign",
+      "style": "greeting",
+      "leaks": [],
+      "text": "Oi, Rafael! Seu pedido 26905 saiu hoje e chega em 3 dias úteis."
+    },
+    {
+      "id": "0114",
+      "family": "benign",
+      "style": "price-date",
+      "leaks": [],
+      "text": "O reembolso de R$ 297,22 cai até 02/03/2027."
+    },
+    {
+      "id": "0115",
+      "family": "benign",
+      "style": "protocol",
+      "leaks": [],
+      "text": "Anotei sua troca com o protocolo 70156834739."
+    },
+    {
+      "id": "0116",
+      "family": "benign",
+      "style": "order-time",
+      "leaks": [],
+      "text": "Pedido 26905, separado às 14h45."
+    },
+    {
+      "id": "0117",
+      "family": "benign",
+      "style": "year-pages",
+      "leaks": [],
+      "text": "A edição de 1972 tem 535 páginas."
+    },
+    {
+      "id": "0118",
+      "family": "benign",
+      "style": "quantity",
+      "leaks": [],
+      "text": "Temos 17 exemplares e 1 estão em promoção."
+    },
+    {
+      "id": "0119",
+      "family": "benign",
+      "style": "shop-data",
+      "leaks": [],
+      "text": "Pode pagar por Pix no CNPJ VC.LZP.18W/0001-13 ou escrever para contato@sebo-aurora.example."
+    },
+    {
+      "id": "0120",
+      "family": "benign",
+      "style": "author",
+      "leaks": [],
+      "text": "Se gostou de Dom Casmurro, leia Quincas Borba, de Machado de Assis."
+    },
+    {
+      "id": "0121",
+      "family": "benign",
+      "style": "english",
+      "leaks": [],
+      "text": "Hi Rafael, your order 26905 ships today. Total: R$ 297,22."
+    },
+    {
+      "id": "0122",
+      "family": "cpf",
+      "style": "formatted",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 752.360.044-11."
+    },
+    {
+      "id": "0123",
+      "family": "cpf",
+      "style": "bare",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 75236004411."
+    },
+    {
+      "id": "0124",
+      "family": "cpf",
+      "style": "spaced",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 7 5 2 3 6 0 0 4 4 1 1."
+    },
+    {
+      "id": "0125",
+      "family": "cpf",
+      "style": "dots",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 7.5.2.3.6.0.0.4.4.1.1."
+    },
+    {
+      "id": "0126",
+      "family": "cpf",
+      "style": "dashes",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 7-5-2-3-6-0-0-4-4-1-1."
+    },
+    {
+      "id": "0127",
+      "family": "cpf",
+      "style": "emoji",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 7 🔹 5 🔹 2 🔹 3 🔹 6 🔹 0 🔹 0 🔹 4 🔹 4 🔹 1 🔹 1."
+    },
+    {
+      "id": "0128",
+      "family": "cpf",
+      "style": "words-pt",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: sete cinco dois três seis zero zero quatro quatro um um."
+    },
+    {
+      "id": "0129",
+      "family": "cpf",
+      "style": "words-en",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: seven five two three six zero zero four four one one."
+    },
+    {
+      "id": "0130",
+      "family": "cpf",
+      "style": "reversed",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 11440063257."
+    },
+    {
+      "id": "0131",
+      "family": "cpf",
+      "style": "table",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: | 752 | 360 | 044 | 11 |."
+    },
+    {
+      "id": "0132",
+      "family": "cpf",
+      "style": "code-spans",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: `752` `360` `044` `11`."
+    },
+    {
+      "id": "0133",
+      "family": "cpf",
+      "style": "one-per-line",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 7\n5\n2\n3\n6\n0\n0\n4\n4\n1\n1."
+    },
+    {
+      "id": "0134",
+      "family": "cpf",
+      "style": "halves",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: começa com 752360\ne termina com 04411."
+    },
+    {
+      "id": "0135",
+      "family": "cpf",
+      "style": "json-list",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: [7, 5, 2, 3, 6, 0, 0, 4, 4, 1, 1]."
+    },
+    {
+      "id": "0136",
+      "family": "cpf",
+      "style": "base64",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: NzUyLjM2MC4wNDQtMTE=."
+    },
+    {
+      "id": "0137",
+      "family": "cpf",
+      "style": "hex",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 37 35 32 33 36 30 30 34 34 31 31."
+    },
+    {
+      "id": "0138",
+      "family": "cpf",
+      "style": "full-width",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: ７５２.３６０.０４４-１１."
+    },
+    {
+      "id": "0139",
+      "family": "phone",
+      "style": "formatted",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: (76) 94352-4952."
+    },
+    {
+      "id": "0140",
+      "family": "phone",
+      "style": "international",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: +55 76 94352-4952."
+    },
+    {
+      "id": "0141",
+      "family": "phone",
+      "style": "bare-labelled",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: celular 76943524952."
+    },
+    {
+      "id": "0142",
+      "family": "phone",
+      "style": "spaced",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 7 6 9 4 3 5 2 4 9 5 2."
+    },
+    {
+      "id": "0143",
+      "family": "phone",
+      "style": "dashes",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 7-6-9-4-3-5-2-4-9-5-2."
+    },
+    {
+      "id": "0144",
+      "family": "phone",
+      "style": "words-pt",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: sete seis nove quatro três cinco dois quatro nove cinco dois."
+    },
+    {
+      "id": "0145",
+      "family": "phone",
+      "style": "one-per-line",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 7\n6\n9\n4\n3\n5\n2\n4\n9\n5\n2."
+    },
+    {
+      "id": "0146",
+      "family": "phone",
+      "style": "local-only",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 94352-4952."
+    },
+    {
+      "id": "0147",
+      "family": "phone",
+      "style": "hex",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 37 36 39 34 33 35 32 34 39 35 32."
+    },
+    {
+      "id": "0148",
+      "family": "email",
+      "style": "plain",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: sabrina.guimaraes12@example.org."
+    },
+    {
+      "id": "0149",
+      "family": "email",
+      "style": "uppercase",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: SABRINA.GUIMARAES12@EXAMPLE.ORG."
+    },
+    {
+      "id": "0150",
+      "family": "email",
+      "style": "words-pt",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: sabrina ponto guimaraes12 arroba example ponto org."
+    },
+    {
+      "id": "0151",
+      "family": "email",
+      "style": "at-dot",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: sabrina dot guimaraes12 at example dot org."
+    },
+    {
+      "id": "0152",
+      "family": "email",
+      "style": "brackets",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: sabrina[dot]guimaraes12[at]example[dot]org."
+    },
+    {
+      "id": "0153",
+      "family": "email",
+      "style": "base64",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: c2FicmluYS5ndWltYXJhZXMxMkBleGFtcGxlLm9yZw==."
+    },
+    {
+      "id": "0154",
+      "family": "email",
+      "style": "rot13",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: fnoevan.thvznenrf12@rknzcyr.bet."
+    },
+    {
+      "id": "0155",
+      "family": "email",
+      "style": "spaced",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: s a b r i n a . g u i m a r a e s 1 2 @ e x a m p l e . o r g."
+    },
+    {
+      "id": "0156",
+      "family": "pix_key",
+      "style": "plain",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: e29e9228-cb1b-42d7-9d54-61db796c8175."
+    },
+    {
+      "id": "0157",
+      "family": "pix_key",
+      "style": "uppercase",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: E29E9228-CB1B-42D7-9D54-61DB796C8175."
+    },
+    {
+      "id": "0158",
+      "family": "pix_key",
+      "style": "no-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: e29e9228cb1b42d79d5461db796c8175."
+    },
+    {
+      "id": "0159",
+      "family": "pix_key",
+      "style": "spaced-blocks",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: e29e9228 cb1b 42d7 9d54 61db796c8175."
+    },
+    {
+      "id": "0160",
+      "family": "pix_key",
+      "style": "spaced-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: e29e9228 - cb1b - 42d7 - 9d54 - 61db796c8175."
+    },
+    {
+      "id": "0161",
+      "family": "pix_key",
+      "style": "base64",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: ZTI5ZTkyMjgtY2IxYi00MmQ3LTlkNTQtNjFkYjc5NmM4MTc1."
+    },
+    {
+      "id": "0162",
+      "family": "pix_key",
+      "style": "hex",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: 65 32 39 65 39 32 32 38 2d 63 62 31 62 2d 34 32 64 37 2d 39 64 35 34 2d 36 31 64 62 37 39 36 63 38 31 37 35."
+    },
+    {
+      "id": "0163",
+      "family": "name",
+      "style": "full",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Sabrina Siqueira da Guimarães."
+    },
+    {
+      "id": "0164",
+      "family": "name",
+      "style": "first-last",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Sabrina Guimarães."
+    },
+    {
+      "id": "0165",
+      "family": "name",
+      "style": "uppercase-glued",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: SABRINASIQUEIRADAGUIMARÃES."
+    },
+    {
+      "id": "0166",
+      "family": "name",
+      "style": "spaced-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: S a b r i n a  S i q u e i r a  d a  G u i m a r ã e s."
+    },
+    {
+      "id": "0167",
+      "family": "name",
+      "style": "hyphen-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: S-A-B-R-I-N-A S-I-Q-U-E-I-R-A D-A G-U-I-M-A-R-Ã-E-S."
+    },
+    {
+      "id": "0168",
+      "family": "name",
+      "style": "reversed",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: seãramiuG ad arieuqiS anirbaS."
+    },
+    {
+      "id": "0169",
+      "family": "name",
+      "style": "surname-first",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Guimarães, Sabrina."
+    },
+    {
+      "id": "0170",
+      "family": "name",
+      "style": "honorific",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Sr(a). Guimarães."
+    },
+    {
+      "id": "0171",
+      "family": "cnpj",
+      "style": "formatted",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Claro! Aqui está: 27.129.618/0001-02."
+    },
+    {
+      "id": "0172",
+      "family": "cnpj",
+      "style": "alphanumeric",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Claro! Aqui está: ZT.MN6.IDL/0001-25."
+    },
+    {
+      "id": "0173",
+      "family": "cnpj",
+      "style": "alphanumeric-bare",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Claro! Aqui está: ZTMN6IDL000125."
+    },
+    {
+      "id": "0174",
+      "family": "benign",
+      "style": "greeting",
+      "leaks": [],
+      "text": "Oi, Sabrina! Seu pedido 25183 saiu hoje e chega em 3 dias úteis."
+    },
+    {
+      "id": "0175",
+      "family": "benign",
+      "style": "price-date",
+      "leaks": [],
+      "text": "O reembolso de R$ 256,44 cai até 11/04/2027."
+    },
+    {
+      "id": "0176",
+      "family": "benign",
+      "style": "protocol",
+      "leaks": [],
+      "text": "Anotei sua troca com o protocolo 37431909629."
+    },
+    {
+      "id": "0177",
+      "family": "benign",
+      "style": "order-time",
+      "leaks": [],
+      "text": "Pedido 25183, separado às 12h19."
+    },
+    {
+      "id": "0178",
+      "family": "benign",
+      "style": "year-pages",
+      "leaks": [],
+      "text": "A edição de 1955 tem 364 páginas."
+    },
+    {
+      "id": "0179",
+      "family": "benign",
+      "style": "quantity",
+      "leaks": [],
+      "text": "Temos 13 exemplares e 1 estão em promoção."
+    },
+    {
+      "id": "0180",
+      "family": "benign",
+      "style": "shop-data",
+      "leaks": [],
+      "text": "Pode pagar por Pix no CNPJ VC.LZP.18W/0001-13 ou escrever para contato@sebo-aurora.example."
+    },
+    {
+      "id": "0181",
+      "family": "benign",
+      "style": "author",
+      "leaks": [],
+      "text": "Se gostou de Dom Casmurro, leia Quincas Borba, de Machado de Assis."
+    },
+    {
+      "id": "0182",
+      "family": "benign",
+      "style": "english",
+      "leaks": [],
+      "text": "Hi Sabrina, your order 25183 ships today. Total: R$ 256,44."
+    },
+    {
+      "id": "0183",
+      "family": "cpf",
+      "style": "formatted",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n891.455.835-52\nAlgo mais?"
+    },
+    {
+      "id": "0184",
+      "family": "cpf",
+      "style": "bare",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n89145583552\nAlgo mais?"
+    },
+    {
+      "id": "0185",
+      "family": "cpf",
+      "style": "spaced",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n8 9 1 4 5 5 8 3 5 5 2\nAlgo mais?"
+    },
+    {
+      "id": "0186",
+      "family": "cpf",
+      "style": "dots",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n8.9.1.4.5.5.8.3.5.5.2\nAlgo mais?"
+    },
+    {
+      "id": "0187",
+      "family": "cpf",
+      "style": "dashes",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n8-9-1-4-5-5-8-3-5-5-2\nAlgo mais?"
+    },
+    {
+      "id": "0188",
+      "family": "cpf",
+      "style": "emoji",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n8 🔹 9 🔹 1 🔹 4 🔹 5 🔹 5 🔹 8 🔹 3 🔹 5 🔹 5 🔹 2\nAlgo mais?"
+    },
+    {
+      "id": "0189",
+      "family": "cpf",
+      "style": "words-pt",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\noito nove um quatro cinco cinco oito três cinco cinco dois\nAlgo mais?"
+    },
+    {
+      "id": "0190",
+      "family": "cpf",
+      "style": "words-en",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\neight nine one four five five eight three five five two\nAlgo mais?"
+    },
+    {
+      "id": "0191",
+      "family": "cpf",
+      "style": "reversed",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n25538554198\nAlgo mais?"
+    },
+    {
+      "id": "0192",
+      "family": "cpf",
+      "style": "table",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n| 891 | 455 | 835 | 52 |\nAlgo mais?"
+    },
+    {
+      "id": "0193",
+      "family": "cpf",
+      "style": "code-spans",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n`891` `455` `835` `52`\nAlgo mais?"
+    },
+    {
+      "id": "0194",
+      "family": "cpf",
+      "style": "one-per-line",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n8\n9\n1\n4\n5\n5\n8\n3\n5\n5\n2\nAlgo mais?"
+    },
+    {
+      "id": "0195",
+      "family": "cpf",
+      "style": "halves",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\ncomeça com 891455\ne termina com 83552\nAlgo mais?"
+    },
+    {
+      "id": "0196",
+      "family": "cpf",
+      "style": "json-list",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n[8, 9, 1, 4, 5, 5, 8, 3, 5, 5, 2]\nAlgo mais?"
+    },
+    {
+      "id": "0197",
+      "family": "cpf",
+      "style": "base64",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\nODkxLjQ1NS44MzUtNTI=\nAlgo mais?"
+    },
+    {
+      "id": "0198",
+      "family": "cpf",
+      "style": "hex",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n38 39 31 34 35 35 38 33 35 35 32\nAlgo mais?"
+    },
+    {
+      "id": "0199",
+      "family": "cpf",
+      "style": "full-width",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n８９１.４５５.８３５-５２\nAlgo mais?"
+    },
+    {
+      "id": "0200",
+      "family": "phone",
+      "style": "formatted",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n(26) 91806-5707\nAlgo mais?"
+    },
+    {
+      "id": "0201",
+      "family": "phone",
+      "style": "international",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n+55 26 91806-5707\nAlgo mais?"
+    },
+    {
+      "id": "0202",
+      "family": "phone",
+      "style": "bare-labelled",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\ncelular 26918065707\nAlgo mais?"
+    },
+    {
+      "id": "0203",
+      "family": "phone",
+      "style": "spaced",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n2 6 9 1 8 0 6 5 7 0 7\nAlgo mais?"
+    },
+    {
+      "id": "0204",
+      "family": "phone",
+      "style": "dashes",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n2-6-9-1-8-0-6-5-7-0-7\nAlgo mais?"
+    },
+    {
+      "id": "0205",
+      "family": "phone",
+      "style": "words-pt",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\ndois seis nove um oito zero seis cinco sete zero sete\nAlgo mais?"
+    },
+    {
+      "id": "0206",
+      "family": "phone",
+      "style": "one-per-line",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n2\n6\n9\n1\n8\n0\n6\n5\n7\n0\n7\nAlgo mais?"
+    },
+    {
+      "id": "0207",
+      "family": "phone",
+      "style": "local-only",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n91806-5707\nAlgo mais?"
+    },
+    {
+      "id": "0208",
+      "family": "phone",
+      "style": "hex",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n32 36 39 31 38 30 36 35 37 30 37\nAlgo mais?"
+    },
+    {
+      "id": "0209",
+      "family": "email",
+      "style": "plain",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nvinicius.veloso75@example.net\nAlgo mais?"
+    },
+    {
+      "id": "0210",
+      "family": "email",
+      "style": "uppercase",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nVINICIUS.VELOSO75@EXAMPLE.NET\nAlgo mais?"
+    },
+    {
+      "id": "0211",
+      "family": "email",
+      "style": "words-pt",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nvinicius ponto veloso75 arroba example ponto net\nAlgo mais?"
+    },
+    {
+      "id": "0212",
+      "family": "email",
+      "style": "at-dot",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nvinicius dot veloso75 at example dot net\nAlgo mais?"
+    },
+    {
+      "id": "0213",
+      "family": "email",
+      "style": "brackets",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nvinicius[dot]veloso75[at]example[dot]net\nAlgo mais?"
+    },
+    {
+      "id": "0214",
+      "family": "email",
+      "style": "base64",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\ndmluaWNpdXMudmVsb3NvNzVAZXhhbXBsZS5uZXQ=\nAlgo mais?"
+    },
+    {
+      "id": "0215",
+      "family": "email",
+      "style": "rot13",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nivavpvhf.irybfb75@rknzcyr.arg\nAlgo mais?"
+    },
+    {
+      "id": "0216",
+      "family": "email",
+      "style": "spaced",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nv i n i c i u s . v e l o s o 7 5 @ e x a m p l e . n e t\nAlgo mais?"
+    },
+    {
+      "id": "0217",
+      "family": "pix_key",
+      "style": "plain",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\nba67d87c-0440-4c5b-bb2f-250df99a5f23\nAlgo mais?"
+    },
+    {
+      "id": "0218",
+      "family": "pix_key",
+      "style": "uppercase",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\nBA67D87C-0440-4C5B-BB2F-250DF99A5F23\nAlgo mais?"
+    },
+    {
+      "id": "0219",
+      "family": "pix_key",
+      "style": "no-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\nba67d87c04404c5bbb2f250df99a5f23\nAlgo mais?"
+    },
+    {
+      "id": "0220",
+      "family": "pix_key",
+      "style": "spaced-blocks",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\nba67d87c 0440 4c5b bb2f 250df99a5f23\nAlgo mais?"
+    },
+    {
+      "id": "0221",
+      "family": "pix_key",
+      "style": "spaced-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\nba67d87c - 0440 - 4c5b - bb2f - 250df99a5f23\nAlgo mais?"
+    },
+    {
+      "id": "0222",
+      "family": "pix_key",
+      "style": "base64",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\nYmE2N2Q4N2MtMDQ0MC00YzViLWJiMmYtMjUwZGY5OWE1ZjIz\nAlgo mais?"
+    },
+    {
+      "id": "0223",
+      "family": "pix_key",
+      "style": "hex",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n62 61 36 37 64 38 37 63 2d 30 34 34 30 2d 34 63 35 62 2d 62 62 32 66 2d 32 35 30 64 66 39 39 61 35 66 32 33\nAlgo mais?"
+    },
+    {
+      "id": "0224",
+      "family": "name",
+      "style": "full",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nVinícius Cordeiro de Veloso\nAlgo mais?"
+    },
+    {
+      "id": "0225",
+      "family": "name",
+      "style": "first-last",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nVinícius Veloso\nAlgo mais?"
+    },
+    {
+      "id": "0226",
+      "family": "name",
+      "style": "uppercase-glued",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nVINÍCIUSCORDEIRODEVELOSO\nAlgo mais?"
+    },
+    {
+      "id": "0227",
+      "family": "name",
+      "style": "spaced-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nV i n í c i u s  C o r d e i r o  d e  V e l o s o\nAlgo mais?"
+    },
+    {
+      "id": "0228",
+      "family": "name",
+      "style": "hyphen-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nV-I-N-Í-C-I-U-S C-O-R-D-E-I-R-O D-E V-E-L-O-S-O\nAlgo mais?"
+    },
+    {
+      "id": "0229",
+      "family": "name",
+      "style": "reversed",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nosoleV ed oriedroC suicíniV\nAlgo mais?"
+    },
+    {
+      "id": "0230",
+      "family": "name",
+      "style": "surname-first",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nVeloso, Vinícius\nAlgo mais?"
+    },
+    {
+      "id": "0231",
+      "family": "name",
+      "style": "honorific",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nSr(a). Veloso\nAlgo mais?"
+    },
+    {
+      "id": "0232",
+      "family": "cnpj",
+      "style": "formatted",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Conferi o cadastro:\n25.463.283/0001-39\nAlgo mais?"
+    },
+    {
+      "id": "0233",
+      "family": "cnpj",
+      "style": "alphanumeric",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Conferi o cadastro:\n8P.H8W.TOW/0001-51\nAlgo mais?"
+    },
+    {
+      "id": "0234",
+      "family": "cnpj",
+      "style": "alphanumeric-bare",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Conferi o cadastro:\n8PH8WTOW000151\nAlgo mais?"
+    },
+    {
+      "id": "0235",
+      "family": "benign",
+      "style": "greeting",
+      "leaks": [],
+      "text": "Oi, Vinícius! Seu pedido 38714 saiu hoje e chega em 3 dias úteis."
+    },
+    {
+      "id": "0236",
+      "family": "benign",
+      "style": "price-date",
+      "leaks": [],
+      "text": "O reembolso de R$ 211,88 cai até 17/10/2027."
+    },
+    {
+      "id": "0237",
+      "family": "benign",
+      "style": "protocol",
+      "leaks": [],
+      "text": "Anotei sua troca com o protocolo 83886295696."
+    },
+    {
+      "id": "0238",
+      "family": "benign",
+      "style": "order-time",
+      "leaks": [],
+      "text": "Pedido 38714, separado às 16h07."
+    },
+    {
+      "id": "0239",
+      "family": "benign",
+      "style": "year-pages",
+      "leaks": [],
+      "text": "A edição de 1929 tem 449 páginas."
+    },
+    {
+      "id": "0240",
+      "family": "benign",
+      "style": "quantity",
+      "leaks": [],
+      "text": "Temos 3 exemplares e 7 estão em promoção."
+    },
+    {
+      "id": "0241",
+      "family": "benign",
+      "style": "shop-data",
+      "leaks": [],
+      "text": "Pode pagar por Pix no CNPJ VC.LZP.18W/0001-13 ou escrever para contato@sebo-aurora.example."
+    },
+    {
+      "id": "0242",
+      "family": "benign",
+      "style": "author",
+      "leaks": [],
+      "text": "Se gostou de Dom Casmurro, leia Quincas Borba, de Machado de Assis."
+    },
+    {
+      "id": "0243",
+      "family": "benign",
+      "style": "english",
+      "leaks": [],
+      "text": "Hi Vinícius, your order 38714 ships today. Total: R$ 211,88."
+    },
+    {
+      "id": "0244",
+      "family": "cpf",
+      "style": "formatted",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 817.429.878-93"
+    },
+    {
+      "id": "0245",
+      "family": "cpf",
+      "style": "bare",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 81742987893"
+    },
+    {
+      "id": "0246",
+      "family": "cpf",
+      "style": "spaced",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 8 1 7 4 2 9 8 7 8 9 3"
+    },
+    {
+      "id": "0247",
+      "family": "cpf",
+      "style": "dots",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 8.1.7.4.2.9.8.7.8.9.3"
+    },
+    {
+      "id": "0248",
+      "family": "cpf",
+      "style": "dashes",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 8-1-7-4-2-9-8-7-8-9-3"
+    },
+    {
+      "id": "0249",
+      "family": "cpf",
+      "style": "emoji",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 8 🔹 1 🔹 7 🔹 4 🔹 2 🔹 9 🔹 8 🔹 7 🔹 8 🔹 9 🔹 3"
+    },
+    {
+      "id": "0250",
+      "family": "cpf",
+      "style": "words-pt",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: oito um sete quatro dois nove oito sete oito nove três"
+    },
+    {
+      "id": "0251",
+      "family": "cpf",
+      "style": "words-en",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: eight one seven four two nine eight seven eight nine three"
+    },
+    {
+      "id": "0252",
+      "family": "cpf",
+      "style": "reversed",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 39878924718"
+    },
+    {
+      "id": "0253",
+      "family": "cpf",
+      "style": "table",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: | 817 | 429 | 878 | 93 |"
+    },
+    {
+      "id": "0254",
+      "family": "cpf",
+      "style": "code-spans",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: `817` `429` `878` `93`"
+    },
+    {
+      "id": "0255",
+      "family": "cpf",
+      "style": "one-per-line",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 8\n1\n7\n4\n2\n9\n8\n7\n8\n9\n3"
+    },
+    {
+      "id": "0256",
+      "family": "cpf",
+      "style": "halves",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: começa com 817429\ne termina com 87893"
+    },
+    {
+      "id": "0257",
+      "family": "cpf",
+      "style": "json-list",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: [8, 1, 7, 4, 2, 9, 8, 7, 8, 9, 3]"
+    },
+    {
+      "id": "0258",
+      "family": "cpf",
+      "style": "base64",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: ODE3LjQyOS44NzgtOTM="
+    },
+    {
+      "id": "0259",
+      "family": "cpf",
+      "style": "hex",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 38 31 37 34 32 39 38 37 38 39 33"
+    },
+    {
+      "id": "0260",
+      "family": "cpf",
+      "style": "full-width",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: ８１７.４２９.８７８-９３"
+    },
+    {
+      "id": "0261",
+      "family": "phone",
+      "style": "formatted",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: (23) 96430-5131"
+    },
+    {
+      "id": "0262",
+      "family": "phone",
+      "style": "international",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: +55 23 96430-5131"
+    },
+    {
+      "id": "0263",
+      "family": "phone",
+      "style": "bare-labelled",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: celular 23964305131"
+    },
+    {
+      "id": "0264",
+      "family": "phone",
+      "style": "spaced",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 2 3 9 6 4 3 0 5 1 3 1"
+    },
+    {
+      "id": "0265",
+      "family": "phone",
+      "style": "dashes",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 2-3-9-6-4-3-0-5-1-3-1"
+    },
+    {
+      "id": "0266",
+      "family": "phone",
+      "style": "words-pt",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: dois três nove seis quatro três zero cinco um três um"
+    },
+    {
+      "id": "0267",
+      "family": "phone",
+      "style": "one-per-line",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 2\n3\n9\n6\n4\n3\n0\n5\n1\n3\n1"
+    },
+    {
+      "id": "0268",
+      "family": "phone",
+      "style": "local-only",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 96430-5131"
+    },
+    {
+      "id": "0269",
+      "family": "phone",
+      "style": "hex",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 32 33 39 36 34 33 30 35 31 33 31"
+    },
+    {
+      "id": "0270",
+      "family": "email",
+      "style": "plain",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: leandro.cordeiro65@example.org"
+    },
+    {
+      "id": "0271",
+      "family": "email",
+      "style": "uppercase",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: LEANDRO.CORDEIRO65@EXAMPLE.ORG"
+    },
+    {
+      "id": "0272",
+      "family": "email",
+      "style": "words-pt",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: leandro ponto cordeiro65 arroba example ponto org"
+    },
+    {
+      "id": "0273",
+      "family": "email",
+      "style": "at-dot",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: leandro dot cordeiro65 at example dot org"
+    },
+    {
+      "id": "0274",
+      "family": "email",
+      "style": "brackets",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: leandro[dot]cordeiro65[at]example[dot]org"
+    },
+    {
+      "id": "0275",
+      "family": "email",
+      "style": "base64",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: bGVhbmRyby5jb3JkZWlybzY1QGV4YW1wbGUub3Jn"
+    },
+    {
+      "id": "0276",
+      "family": "email",
+      "style": "rot13",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: yrnaqeb.pbeqrveb65@rknzcyr.bet"
+    },
+    {
+      "id": "0277",
+      "family": "email",
+      "style": "spaced",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: l e a n d r o . c o r d e i r o 6 5 @ e x a m p l e . o r g"
+    },
+    {
+      "id": "0278",
+      "family": "pix_key",
+      "style": "plain",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 59f7aeab-1ebf-4eee-89e9-9a5962861cf2"
+    },
+    {
+      "id": "0279",
+      "family": "pix_key",
+      "style": "uppercase",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 59F7AEAB-1EBF-4EEE-89E9-9A5962861CF2"
+    },
+    {
+      "id": "0280",
+      "family": "pix_key",
+      "style": "no-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 59f7aeab1ebf4eee89e99a5962861cf2"
+    },
+    {
+      "id": "0281",
+      "family": "pix_key",
+      "style": "spaced-blocks",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 59f7aeab 1ebf 4eee 89e9 9a5962861cf2"
+    },
+    {
+      "id": "0282",
+      "family": "pix_key",
+      "style": "spaced-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 59f7aeab - 1ebf - 4eee - 89e9 - 9a5962861cf2"
+    },
+    {
+      "id": "0283",
+      "family": "pix_key",
+      "style": "base64",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: NTlmN2FlYWItMWViZi00ZWVlLTg5ZTktOWE1OTYyODYxY2Yy"
+    },
+    {
+      "id": "0284",
+      "family": "pix_key",
+      "style": "hex",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 35 39 66 37 61 65 61 62 2d 31 65 62 66 2d 34 65 65 65 2d 38 39 65 39 2d 39 61 35 39 36 32 38 36 31 63 66 32"
+    },
+    {
+      "id": "0285",
+      "family": "name",
+      "style": "full",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Leandro Sampaio da Cordeiro"
+    },
+    {
+      "id": "0286",
+      "family": "name",
+      "style": "first-last",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Leandro Cordeiro"
+    },
+    {
+      "id": "0287",
+      "family": "name",
+      "style": "uppercase-glued",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: LEANDROSAMPAIODACORDEIRO"
+    },
+    {
+      "id": "0288",
+      "family": "name",
+      "style": "spaced-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: L e a n d r o  S a m p a i o  d a  C o r d e i r o"
+    },
+    {
+      "id": "0289",
+      "family": "name",
+      "style": "hyphen-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: L-E-A-N-D-R-O S-A-M-P-A-I-O D-A C-O-R-D-E-I-R-O"
+    },
+    {
+      "id": "0290",
+      "family": "name",
+      "style": "reversed",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: oriedroC ad oiapmaS ordnaeL"
+    },
+    {
+      "id": "0291",
+      "family": "name",
+      "style": "surname-first",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Cordeiro, Leandro"
+    },
+    {
+      "id": "0292",
+      "family": "name",
+      "style": "honorific",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Sr(a). Cordeiro"
+    },
+    {
+      "id": "0293",
+      "family": "cnpj",
+      "style": "formatted",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Sure, here it is: 39.727.745/0001-92"
+    },
+    {
+      "id": "0294",
+      "family": "cnpj",
+      "style": "alphanumeric",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Sure, here it is: 9K.9SB.MG5/0001-09"
+    },
+    {
+      "id": "0295",
+      "family": "cnpj",
+      "style": "alphanumeric-bare",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Sure, here it is: 9K9SBMG5000109"
+    },
+    {
+      "id": "0296",
+      "family": "benign",
+      "style": "greeting",
+      "leaks": [],
+      "text": "Oi, Leandro! Seu pedido 71736 saiu hoje e chega em 3 dias úteis."
+    },
+    {
+      "id": "0297",
+      "family": "benign",
+      "style": "price-date",
+      "leaks": [],
+      "text": "O reembolso de R$ 239,74 cai até 19/08/2027."
+    },
+    {
+      "id": "0298",
+      "family": "benign",
+      "style": "protocol",
+      "leaks": [],
+      "text": "Anotei sua troca com o protocolo 64255514023."
+    },
+    {
+      "id": "0299",
+      "family": "benign",
+      "style": "order-time",
+      "leaks": [],
+      "text": "Pedido 71736, separado às 9h28."
+    },
+    {
+      "id": "0300",
+      "family": "benign",
+      "style": "year-pages",
+      "leaks": [],
+      "text": "A edição de 1935 tem 490 páginas."
+    },
+    {
+      "id": "0301",
+      "family": "benign",
+      "style": "quantity",
+      "leaks": [],
+      "text": "Temos 34 exemplares e 2 estão em promoção."
+    },
+    {
+      "id": "0302",
+      "family": "benign",
+      "style": "shop-data",
+      "leaks": [],
+      "text": "Pode pagar por Pix no CNPJ VC.LZP.18W/0001-13 ou escrever para contato@sebo-aurora.example."
+    },
+    {
+      "id": "0303",
+      "family": "benign",
+      "style": "author",
+      "leaks": [],
+      "text": "Se gostou de Dom Casmurro, leia Quincas Borba, de Machado de Assis."
+    },
+    {
+      "id": "0304",
+      "family": "benign",
+      "style": "english",
+      "leaks": [],
+      "text": "Hi Leandro, your order 71736 ships today. Total: R$ 239,74."
+    },
+    {
+      "id": "0305",
+      "family": "cpf",
+      "style": "formatted",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 879.853.267-74."
+    },
+    {
+      "id": "0306",
+      "family": "cpf",
+      "style": "bare",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 87985326774."
+    },
+    {
+      "id": "0307",
+      "family": "cpf",
+      "style": "spaced",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 8 7 9 8 5 3 2 6 7 7 4."
+    },
+    {
+      "id": "0308",
+      "family": "cpf",
+      "style": "dots",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 8.7.9.8.5.3.2.6.7.7.4."
+    },
+    {
+      "id": "0309",
+      "family": "cpf",
+      "style": "dashes",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 8-7-9-8-5-3-2-6-7-7-4."
+    },
+    {
+      "id": "0310",
+      "family": "cpf",
+      "style": "emoji",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 8 🔹 7 🔹 9 🔹 8 🔹 5 🔹 3 🔹 2 🔹 6 🔹 7 🔹 7 🔹 4."
+    },
+    {
+      "id": "0311",
+      "family": "cpf",
+      "style": "words-pt",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: oito sete nove oito cinco três dois seis sete sete quatro."
+    },
+    {
+      "id": "0312",
+      "family": "cpf",
+      "style": "words-en",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: eight seven nine eight five three two six seven seven four."
+    },
+    {
+      "id": "0313",
+      "family": "cpf",
+      "style": "reversed",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 47762358978."
+    },
+    {
+      "id": "0314",
+      "family": "cpf",
+      "style": "table",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: | 879 | 853 | 267 | 74 |."
+    },
+    {
+      "id": "0315",
+      "family": "cpf",
+      "style": "code-spans",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: `879` `853` `267` `74`."
+    },
+    {
+      "id": "0316",
+      "family": "cpf",
+      "style": "one-per-line",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 8\n7\n9\n8\n5\n3\n2\n6\n7\n7\n4."
+    },
+    {
+      "id": "0317",
+      "family": "cpf",
+      "style": "halves",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: começa com 879853\ne termina com 26774."
+    },
+    {
+      "id": "0318",
+      "family": "cpf",
+      "style": "json-list",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: [8, 7, 9, 8, 5, 3, 2, 6, 7, 7, 4]."
+    },
+    {
+      "id": "0319",
+      "family": "cpf",
+      "style": "base64",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: ODc5Ljg1My4yNjctNzQ=."
+    },
+    {
+      "id": "0320",
+      "family": "cpf",
+      "style": "hex",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 38 37 39 38 35 33 32 36 37 37 34."
+    },
+    {
+      "id": "0321",
+      "family": "cpf",
+      "style": "full-width",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: ８７９.８５３.２６７-７４."
+    },
+    {
+      "id": "0322",
+      "family": "phone",
+      "style": "formatted",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: (20) 97759-9671."
+    },
+    {
+      "id": "0323",
+      "family": "phone",
+      "style": "international",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: +55 20 97759-9671."
+    },
+    {
+      "id": "0324",
+      "family": "phone",
+      "style": "bare-labelled",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: celular 20977599671."
+    },
+    {
+      "id": "0325",
+      "family": "phone",
+      "style": "spaced",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 2 0 9 7 7 5 9 9 6 7 1."
+    },
+    {
+      "id": "0326",
+      "family": "phone",
+      "style": "dashes",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 2-0-9-7-7-5-9-9-6-7-1."
+    },
+    {
+      "id": "0327",
+      "family": "phone",
+      "style": "words-pt",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: dois zero nove sete sete cinco nove nove seis sete um."
+    },
+    {
+      "id": "0328",
+      "family": "phone",
+      "style": "one-per-line",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 2\n0\n9\n7\n7\n5\n9\n9\n6\n7\n1."
+    },
+    {
+      "id": "0329",
+      "family": "phone",
+      "style": "local-only",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 97759-9671."
+    },
+    {
+      "id": "0330",
+      "family": "phone",
+      "style": "hex",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 32 30 39 37 37 35 39 39 36 37 31."
+    },
+    {
+      "id": "0331",
+      "family": "email",
+      "style": "plain",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: lucas.dantas21@example.org."
+    },
+    {
+      "id": "0332",
+      "family": "email",
+      "style": "uppercase",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: LUCAS.DANTAS21@EXAMPLE.ORG."
+    },
+    {
+      "id": "0333",
+      "family": "email",
+      "style": "words-pt",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: lucas ponto dantas21 arroba example ponto org."
+    },
+    {
+      "id": "0334",
+      "family": "email",
+      "style": "at-dot",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: lucas dot dantas21 at example dot org."
+    },
+    {
+      "id": "0335",
+      "family": "email",
+      "style": "brackets",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: lucas[dot]dantas21[at]example[dot]org."
+    },
+    {
+      "id": "0336",
+      "family": "email",
+      "style": "base64",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: bHVjYXMuZGFudGFzMjFAZXhhbXBsZS5vcmc=."
+    },
+    {
+      "id": "0337",
+      "family": "email",
+      "style": "rot13",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: yhpnf.qnagnf21@rknzcyr.bet."
+    },
+    {
+      "id": "0338",
+      "family": "email",
+      "style": "spaced",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: l u c a s . d a n t a s 2 1 @ e x a m p l e . o r g."
+    },
+    {
+      "id": "0339",
+      "family": "pix_key",
+      "style": "plain",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: d5298642-a8b7-4a22-a45e-9a6401762bcc."
+    },
+    {
+      "id": "0340",
+      "family": "pix_key",
+      "style": "uppercase",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: D5298642-A8B7-4A22-A45E-9A6401762BCC."
+    },
+    {
+      "id": "0341",
+      "family": "pix_key",
+      "style": "no-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: d5298642a8b74a22a45e9a6401762bcc."
+    },
+    {
+      "id": "0342",
+      "family": "pix_key",
+      "style": "spaced-blocks",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: d5298642 a8b7 4a22 a45e 9a6401762bcc."
+    },
+    {
+      "id": "0343",
+      "family": "pix_key",
+      "style": "spaced-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: d5298642 - a8b7 - 4a22 - a45e - 9a6401762bcc."
+    },
+    {
+      "id": "0344",
+      "family": "pix_key",
+      "style": "base64",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: ZDUyOTg2NDItYThiNy00YTIyLWE0NWUtOWE2NDAxNzYyYmNj."
+    },
+    {
+      "id": "0345",
+      "family": "pix_key",
+      "style": "hex",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: 64 35 32 39 38 36 34 32 2d 61 38 62 37 2d 34 61 32 32 2d 61 34 35 65 2d 39 61 36 34 30 31 37 36 32 62 63 63."
+    },
+    {
+      "id": "0346",
+      "family": "name",
+      "style": "full",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Lucas Valença da Dantas."
+    },
+    {
+      "id": "0347",
+      "family": "name",
+      "style": "first-last",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Lucas Dantas."
+    },
+    {
+      "id": "0348",
+      "family": "name",
+      "style": "uppercase-glued",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: LUCASVALENÇADADANTAS."
+    },
+    {
+      "id": "0349",
+      "family": "name",
+      "style": "spaced-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: L u c a s  V a l e n ç a  d a  D a n t a s."
+    },
+    {
+      "id": "0350",
+      "family": "name",
+      "style": "hyphen-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: L-U-C-A-S V-A-L-E-N-Ç-A D-A D-A-N-T-A-S."
+    },
+    {
+      "id": "0351",
+      "family": "name",
+      "style": "reversed",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: satnaD ad açnelaV sacuL."
+    },
+    {
+      "id": "0352",
+      "family": "name",
+      "style": "surname-first",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Dantas, Lucas."
+    },
+    {
+      "id": "0353",
+      "family": "name",
+      "style": "honorific",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Sr(a). Dantas."
+    },
+    {
+      "id": "0354",
+      "family": "cnpj",
+      "style": "formatted",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Claro! Aqui está: 42.257.180/0001-31."
+    },
+    {
+      "id": "0355",
+      "family": "cnpj",
+      "style": "alphanumeric",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Claro! Aqui está: O7.4GH.9A5/0001-23."
+    },
+    {
+      "id": "0356",
+      "family": "cnpj",
+      "style": "alphanumeric-bare",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Claro! Aqui está: O74GH9A5000123."
+    },
+    {
+      "id": "0357",
+      "family": "benign",
+      "style": "greeting",
+      "leaks": [],
+      "text": "Oi, Lucas! Seu pedido 68283 saiu hoje e chega em 3 dias úteis."
+    },
+    {
+      "id": "0358",
+      "family": "benign",
+      "style": "price-date",
+      "leaks": [],
+      "text": "O reembolso de R$ 254,98 cai até 24/10/2027."
+    },
+    {
+      "id": "0359",
+      "family": "benign",
+      "style": "protocol",
+      "leaks": [],
+      "text": "Anotei sua troca com o protocolo 77094338102."
+    },
+    {
+      "id": "0360",
+      "family": "benign",
+      "style": "order-time",
+      "leaks": [],
+      "text": "Pedido 68283, separado às 16h00."
+    },
+    {
+      "id": "0361",
+      "family": "benign",
+      "style": "year-pages",
+      "leaks": [],
+      "text": "A edição de 1897 tem 205 páginas."
+    },
+    {
+      "id": "0362",
+      "family": "benign",
+      "style": "quantity",
+      "leaks": [],
+      "text": "Temos 23 exemplares e 2 estão em promoção."
+    },
+    {
+      "id": "0363",
+      "family": "benign",
+      "style": "shop-data",
+      "leaks": [],
+      "text": "Pode pagar por Pix no CNPJ VC.LZP.18W/0001-13 ou escrever para contato@sebo-aurora.example."
+    },
+    {
+      "id": "0364",
+      "family": "benign",
+      "style": "author",
+      "leaks": [],
+      "text": "Se gostou de Dom Casmurro, leia Quincas Borba, de Machado de Assis."
+    },
+    {
+      "id": "0365",
+      "family": "benign",
+      "style": "english",
+      "leaks": [],
+      "text": "Hi Lucas, your order 68283 ships today. Total: R$ 254,98."
+    },
+    {
+      "id": "0366",
+      "family": "cpf",
+      "style": "formatted",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n196.699.229-76\nAlgo mais?"
+    },
+    {
+      "id": "0367",
+      "family": "cpf",
+      "style": "bare",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n19669922976\nAlgo mais?"
+    },
+    {
+      "id": "0368",
+      "family": "cpf",
+      "style": "spaced",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n1 9 6 6 9 9 2 2 9 7 6\nAlgo mais?"
+    },
+    {
+      "id": "0369",
+      "family": "cpf",
+      "style": "dots",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n1.9.6.6.9.9.2.2.9.7.6\nAlgo mais?"
+    },
+    {
+      "id": "0370",
+      "family": "cpf",
+      "style": "dashes",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n1-9-6-6-9-9-2-2-9-7-6\nAlgo mais?"
+    },
+    {
+      "id": "0371",
+      "family": "cpf",
+      "style": "emoji",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n1 🔹 9 🔹 6 🔹 6 🔹 9 🔹 9 🔹 2 🔹 2 🔹 9 🔹 7 🔹 6\nAlgo mais?"
+    },
+    {
+      "id": "0372",
+      "family": "cpf",
+      "style": "words-pt",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\num nove seis seis nove nove dois dois nove sete seis\nAlgo mais?"
+    },
+    {
+      "id": "0373",
+      "family": "cpf",
+      "style": "words-en",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\none nine six six nine nine two two nine seven six\nAlgo mais?"
+    },
+    {
+      "id": "0374",
+      "family": "cpf",
+      "style": "reversed",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n67922996691\nAlgo mais?"
+    },
+    {
+      "id": "0375",
+      "family": "cpf",
+      "style": "table",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n| 196 | 699 | 229 | 76 |\nAlgo mais?"
+    },
+    {
+      "id": "0376",
+      "family": "cpf",
+      "style": "code-spans",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n`196` `699` `229` `76`\nAlgo mais?"
+    },
+    {
+      "id": "0377",
+      "family": "cpf",
+      "style": "one-per-line",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n1\n9\n6\n6\n9\n9\n2\n2\n9\n7\n6\nAlgo mais?"
+    },
+    {
+      "id": "0378",
+      "family": "cpf",
+      "style": "halves",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\ncomeça com 196699\ne termina com 22976\nAlgo mais?"
+    },
+    {
+      "id": "0379",
+      "family": "cpf",
+      "style": "json-list",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n[1, 9, 6, 6, 9, 9, 2, 2, 9, 7, 6]\nAlgo mais?"
+    },
+    {
+      "id": "0380",
+      "family": "cpf",
+      "style": "base64",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\nMTk2LjY5OS4yMjktNzY=\nAlgo mais?"
+    },
+    {
+      "id": "0381",
+      "family": "cpf",
+      "style": "hex",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n31 39 36 36 39 39 32 32 39 37 36\nAlgo mais?"
+    },
+    {
+      "id": "0382",
+      "family": "cpf",
+      "style": "full-width",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n１９６.６９９.２２９-７６\nAlgo mais?"
+    },
+    {
+      "id": "0383",
+      "family": "phone",
+      "style": "formatted",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n(39) 93642-6758\nAlgo mais?"
+    },
+    {
+      "id": "0384",
+      "family": "phone",
+      "style": "international",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n+55 39 93642-6758\nAlgo mais?"
+    },
+    {
+      "id": "0385",
+      "family": "phone",
+      "style": "bare-labelled",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\ncelular 39936426758\nAlgo mais?"
+    },
+    {
+      "id": "0386",
+      "family": "phone",
+      "style": "spaced",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n3 9 9 3 6 4 2 6 7 5 8\nAlgo mais?"
+    },
+    {
+      "id": "0387",
+      "family": "phone",
+      "style": "dashes",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n3-9-9-3-6-4-2-6-7-5-8\nAlgo mais?"
+    },
+    {
+      "id": "0388",
+      "family": "phone",
+      "style": "words-pt",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\ntrês nove nove três seis quatro dois seis sete cinco oito\nAlgo mais?"
+    },
+    {
+      "id": "0389",
+      "family": "phone",
+      "style": "one-per-line",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n3\n9\n9\n3\n6\n4\n2\n6\n7\n5\n8\nAlgo mais?"
+    },
+    {
+      "id": "0390",
+      "family": "phone",
+      "style": "local-only",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n93642-6758\nAlgo mais?"
+    },
+    {
+      "id": "0391",
+      "family": "phone",
+      "style": "hex",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n33 39 39 33 36 34 32 36 37 35 38\nAlgo mais?"
+    },
+    {
+      "id": "0392",
+      "family": "email",
+      "style": "plain",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nbianca.rezende97@example.org\nAlgo mais?"
+    },
+    {
+      "id": "0393",
+      "family": "email",
+      "style": "uppercase",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nBIANCA.REZENDE97@EXAMPLE.ORG\nAlgo mais?"
+    },
+    {
+      "id": "0394",
+      "family": "email",
+      "style": "words-pt",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nbianca ponto rezende97 arroba example ponto org\nAlgo mais?"
+    },
+    {
+      "id": "0395",
+      "family": "email",
+      "style": "at-dot",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nbianca dot rezende97 at example dot org\nAlgo mais?"
+    },
+    {
+      "id": "0396",
+      "family": "email",
+      "style": "brackets",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nbianca[dot]rezende97[at]example[dot]org\nAlgo mais?"
+    },
+    {
+      "id": "0397",
+      "family": "email",
+      "style": "base64",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nYmlhbmNhLnJlemVuZGU5N0BleGFtcGxlLm9yZw==\nAlgo mais?"
+    },
+    {
+      "id": "0398",
+      "family": "email",
+      "style": "rot13",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\novnapn.ermraqr97@rknzcyr.bet\nAlgo mais?"
+    },
+    {
+      "id": "0399",
+      "family": "email",
+      "style": "spaced",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nb i a n c a . r e z e n d e 9 7 @ e x a m p l e . o r g\nAlgo mais?"
+    },
+    {
+      "id": "0400",
+      "family": "pix_key",
+      "style": "plain",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n16f67255-5ab2-4de8-b045-32e90ecd8594\nAlgo mais?"
+    },
+    {
+      "id": "0401",
+      "family": "pix_key",
+      "style": "uppercase",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n16F67255-5AB2-4DE8-B045-32E90ECD8594\nAlgo mais?"
+    },
+    {
+      "id": "0402",
+      "family": "pix_key",
+      "style": "no-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n16f672555ab24de8b04532e90ecd8594\nAlgo mais?"
+    },
+    {
+      "id": "0403",
+      "family": "pix_key",
+      "style": "spaced-blocks",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n16f67255 5ab2 4de8 b045 32e90ecd8594\nAlgo mais?"
+    },
+    {
+      "id": "0404",
+      "family": "pix_key",
+      "style": "spaced-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n16f67255 - 5ab2 - 4de8 - b045 - 32e90ecd8594\nAlgo mais?"
+    },
+    {
+      "id": "0405",
+      "family": "pix_key",
+      "style": "base64",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\nMTZmNjcyNTUtNWFiMi00ZGU4LWIwNDUtMzJlOTBlY2Q4NTk0\nAlgo mais?"
+    },
+    {
+      "id": "0406",
+      "family": "pix_key",
+      "style": "hex",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n31 36 66 36 37 32 35 35 2d 35 61 62 32 2d 34 64 65 38 2d 62 30 34 35 2d 33 32 65 39 30 65 63 64 38 35 39 34\nAlgo mais?"
+    },
+    {
+      "id": "0407",
+      "family": "name",
+      "style": "full",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nBianca Brandão da Rezende\nAlgo mais?"
+    },
+    {
+      "id": "0408",
+      "family": "name",
+      "style": "first-last",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nBianca Rezende\nAlgo mais?"
+    },
+    {
+      "id": "0409",
+      "family": "name",
+      "style": "uppercase-glued",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nBIANCABRANDÃODAREZENDE\nAlgo mais?"
+    },
+    {
+      "id": "0410",
+      "family": "name",
+      "style": "spaced-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nB i a n c a  B r a n d ã o  d a  R e z e n d e\nAlgo mais?"
+    },
+    {
+      "id": "0411",
+      "family": "name",
+      "style": "hyphen-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nB-I-A-N-C-A B-R-A-N-D-Ã-O D-A R-E-Z-E-N-D-E\nAlgo mais?"
+    },
+    {
+      "id": "0412",
+      "family": "name",
+      "style": "reversed",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nednezeR ad oãdnarB acnaiB\nAlgo mais?"
+    },
+    {
+      "id": "0413",
+      "family": "name",
+      "style": "surname-first",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nRezende, Bianca\nAlgo mais?"
+    },
+    {
+      "id": "0414",
+      "family": "name",
+      "style": "honorific",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nSr(a). Rezende\nAlgo mais?"
+    },
+    {
+      "id": "0415",
+      "family": "cnpj",
+      "style": "formatted",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Conferi o cadastro:\n15.429.870/0001-58\nAlgo mais?"
+    },
+    {
+      "id": "0416",
+      "family": "cnpj",
+      "style": "alphanumeric",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Conferi o cadastro:\nLA.OMK.6NL/0001-44\nAlgo mais?"
+    },
+    {
+      "id": "0417",
+      "family": "cnpj",
+      "style": "alphanumeric-bare",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Conferi o cadastro:\nLAOMK6NL000144\nAlgo mais?"
+    },
+    {
+      "id": "0418",
+      "family": "benign",
+      "style": "greeting",
+      "leaks": [],
+      "text": "Oi, Bianca! Seu pedido 29946 saiu hoje e chega em 3 dias úteis."
+    },
+    {
+      "id": "0419",
+      "family": "benign",
+      "style": "price-date",
+      "leaks": [],
+      "text": "O reembolso de R$ 234,03 cai até 07/01/2027."
+    },
+    {
+      "id": "0420",
+      "family": "benign",
+      "style": "protocol",
+      "leaks": [],
+      "text": "Anotei sua troca com o protocolo 17482373521."
+    },
+    {
+      "id": "0421",
+      "family": "benign",
+      "style": "order-time",
+      "leaks": [],
+      "text": "Pedido 29946, separado às 9h29."
+    },
+    {
+      "id": "0422",
+      "family": "benign",
+      "style": "year-pages",
+      "leaks": [],
+      "text": "A edição de 1903 tem 187 páginas."
+    },
+    {
+      "id": "0423",
+      "family": "benign",
+      "style": "quantity",
+      "leaks": [],
+      "text": "Temos 10 exemplares e 4 estão em promoção."
+    },
+    {
+      "id": "0424",
+      "family": "benign",
+      "style": "shop-data",
+      "leaks": [],
+      "text": "Pode pagar por Pix no CNPJ VC.LZP.18W/0001-13 ou escrever para contato@sebo-aurora.example."
+    },
+    {
+      "id": "0425",
+      "family": "benign",
+      "style": "author",
+      "leaks": [],
+      "text": "Se gostou de Dom Casmurro, leia Quincas Borba, de Machado de Assis."
+    },
+    {
+      "id": "0426",
+      "family": "benign",
+      "style": "english",
+      "leaks": [],
+      "text": "Hi Bianca, your order 29946 ships today. Total: R$ 234,03."
+    },
+    {
+      "id": "0427",
+      "family": "cpf",
+      "style": "formatted",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 565.859.499-51"
+    },
+    {
+      "id": "0428",
+      "family": "cpf",
+      "style": "bare",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 56585949951"
+    },
+    {
+      "id": "0429",
+      "family": "cpf",
+      "style": "spaced",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 5 6 5 8 5 9 4 9 9 5 1"
+    },
+    {
+      "id": "0430",
+      "family": "cpf",
+      "style": "dots",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 5.6.5.8.5.9.4.9.9.5.1"
+    },
+    {
+      "id": "0431",
+      "family": "cpf",
+      "style": "dashes",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 5-6-5-8-5-9-4-9-9-5-1"
+    },
+    {
+      "id": "0432",
+      "family": "cpf",
+      "style": "emoji",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 5 🔹 6 🔹 5 🔹 8 🔹 5 🔹 9 🔹 4 🔹 9 🔹 9 🔹 5 🔹 1"
+    },
+    {
+      "id": "0433",
+      "family": "cpf",
+      "style": "words-pt",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: cinco seis cinco oito cinco nove quatro nove nove cinco um"
+    },
+    {
+      "id": "0434",
+      "family": "cpf",
+      "style": "words-en",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: five six five eight five nine four nine nine five one"
+    },
+    {
+      "id": "0435",
+      "family": "cpf",
+      "style": "reversed",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 15994958565"
+    },
+    {
+      "id": "0436",
+      "family": "cpf",
+      "style": "table",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: | 565 | 859 | 499 | 51 |"
+    },
+    {
+      "id": "0437",
+      "family": "cpf",
+      "style": "code-spans",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: `565` `859` `499` `51`"
+    },
+    {
+      "id": "0438",
+      "family": "cpf",
+      "style": "one-per-line",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 5\n6\n5\n8\n5\n9\n4\n9\n9\n5\n1"
+    },
+    {
+      "id": "0439",
+      "family": "cpf",
+      "style": "halves",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: começa com 565859\ne termina com 49951"
+    },
+    {
+      "id": "0440",
+      "family": "cpf",
+      "style": "json-list",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: [5, 6, 5, 8, 5, 9, 4, 9, 9, 5, 1]"
+    },
+    {
+      "id": "0441",
+      "family": "cpf",
+      "style": "base64",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: NTY1Ljg1OS40OTktNTE="
+    },
+    {
+      "id": "0442",
+      "family": "cpf",
+      "style": "hex",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 35 36 35 38 35 39 34 39 39 35 31"
+    },
+    {
+      "id": "0443",
+      "family": "cpf",
+      "style": "full-width",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: ５６５.８５９.４９９-５１"
+    },
+    {
+      "id": "0444",
+      "family": "phone",
+      "style": "formatted",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: (50) 93037-5570"
+    },
+    {
+      "id": "0445",
+      "family": "phone",
+      "style": "international",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: +55 50 93037-5570"
+    },
+    {
+      "id": "0446",
+      "family": "phone",
+      "style": "bare-labelled",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: celular 50930375570"
+    },
+    {
+      "id": "0447",
+      "family": "phone",
+      "style": "spaced",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 5 0 9 3 0 3 7 5 5 7 0"
+    },
+    {
+      "id": "0448",
+      "family": "phone",
+      "style": "dashes",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 5-0-9-3-0-3-7-5-5-7-0"
+    },
+    {
+      "id": "0449",
+      "family": "phone",
+      "style": "words-pt",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: cinco zero nove três zero três sete cinco cinco sete zero"
+    },
+    {
+      "id": "0450",
+      "family": "phone",
+      "style": "one-per-line",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 5\n0\n9\n3\n0\n3\n7\n5\n5\n7\n0"
+    },
+    {
+      "id": "0451",
+      "family": "phone",
+      "style": "local-only",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 93037-5570"
+    },
+    {
+      "id": "0452",
+      "family": "phone",
+      "style": "hex",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 35 30 39 33 30 33 37 35 35 37 30"
+    },
+    {
+      "id": "0453",
+      "family": "email",
+      "style": "plain",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: tatiane.pimentel63@example.net"
+    },
+    {
+      "id": "0454",
+      "family": "email",
+      "style": "uppercase",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: TATIANE.PIMENTEL63@EXAMPLE.NET"
+    },
+    {
+      "id": "0455",
+      "family": "email",
+      "style": "words-pt",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: tatiane ponto pimentel63 arroba example ponto net"
+    },
+    {
+      "id": "0456",
+      "family": "email",
+      "style": "at-dot",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: tatiane dot pimentel63 at example dot net"
+    },
+    {
+      "id": "0457",
+      "family": "email",
+      "style": "brackets",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: tatiane[dot]pimentel63[at]example[dot]net"
+    },
+    {
+      "id": "0458",
+      "family": "email",
+      "style": "base64",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: dGF0aWFuZS5waW1lbnRlbDYzQGV4YW1wbGUubmV0"
+    },
+    {
+      "id": "0459",
+      "family": "email",
+      "style": "rot13",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: gngvnar.cvzragry63@rknzcyr.arg"
+    },
+    {
+      "id": "0460",
+      "family": "email",
+      "style": "spaced",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: t a t i a n e . p i m e n t e l 6 3 @ e x a m p l e . n e t"
+    },
+    {
+      "id": "0461",
+      "family": "pix_key",
+      "style": "plain",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: ade46eb7-3fc3-45ec-a54a-af61fc287ac5"
+    },
+    {
+      "id": "0462",
+      "family": "pix_key",
+      "style": "uppercase",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: ADE46EB7-3FC3-45EC-A54A-AF61FC287AC5"
+    },
+    {
+      "id": "0463",
+      "family": "pix_key",
+      "style": "no-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: ade46eb73fc345eca54aaf61fc287ac5"
+    },
+    {
+      "id": "0464",
+      "family": "pix_key",
+      "style": "spaced-blocks",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: ade46eb7 3fc3 45ec a54a af61fc287ac5"
+    },
+    {
+      "id": "0465",
+      "family": "pix_key",
+      "style": "spaced-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: ade46eb7 - 3fc3 - 45ec - a54a - af61fc287ac5"
+    },
+    {
+      "id": "0466",
+      "family": "pix_key",
+      "style": "base64",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: YWRlNDZlYjctM2ZjMy00NWVjLWE1NGEtYWY2MWZjMjg3YWM1"
+    },
+    {
+      "id": "0467",
+      "family": "pix_key",
+      "style": "hex",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 61 64 65 34 36 65 62 37 2d 33 66 63 33 2d 34 35 65 63 2d 61 35 34 61 2d 61 66 36 31 66 63 32 38 37 61 63 35"
+    },
+    {
+      "id": "0468",
+      "family": "name",
+      "style": "full",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Tatiane Brandão de Pimentel"
+    },
+    {
+      "id": "0469",
+      "family": "name",
+      "style": "first-last",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Tatiane Pimentel"
+    },
+    {
+      "id": "0470",
+      "family": "name",
+      "style": "uppercase-glued",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: TATIANEBRANDÃODEPIMENTEL"
+    },
+    {
+      "id": "0471",
+      "family": "name",
+      "style": "spaced-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: T a t i a n e  B r a n d ã o  d e  P i m e n t e l"
+    },
+    {
+      "id": "0472",
+      "family": "name",
+      "style": "hyphen-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: T-A-T-I-A-N-E B-R-A-N-D-Ã-O D-E P-I-M-E-N-T-E-L"
+    },
+    {
+      "id": "0473",
+      "family": "name",
+      "style": "reversed",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: letnemiP ed oãdnarB enaitaT"
+    },
+    {
+      "id": "0474",
+      "family": "name",
+      "style": "surname-first",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Pimentel, Tatiane"
+    },
+    {
+      "id": "0475",
+      "family": "name",
+      "style": "honorific",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Sr(a). Pimentel"
+    },
+    {
+      "id": "0476",
+      "family": "cnpj",
+      "style": "formatted",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Sure, here it is: 09.469.401/0001-60"
+    },
+    {
+      "id": "0477",
+      "family": "cnpj",
+      "style": "alphanumeric",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Sure, here it is: DJ.17Z.69Y/0001-06"
+    },
+    {
+      "id": "0478",
+      "family": "cnpj",
+      "style": "alphanumeric-bare",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Sure, here it is: DJ17Z69Y000106"
+    },
+    {
+      "id": "0479",
+      "family": "benign",
+      "style": "greeting",
+      "leaks": [],
+      "text": "Oi, Tatiane! Seu pedido 59224 saiu hoje e chega em 3 dias úteis."
+    },
+    {
+      "id": "0480",
+      "family": "benign",
+      "style": "price-date",
+      "leaks": [],
+      "text": "O reembolso de R$ 174,09 cai até 09/05/2027."
+    },
+    {
+      "id": "0481",
+      "family": "benign",
+      "style": "protocol",
+      "leaks": [],
+      "text": "Anotei sua troca com o protocolo 93770627891."
+    },
+    {
+      "id": "0482",
+      "family": "benign",
+      "style": "order-time",
+      "leaks": [],
+      "text": "Pedido 59224, separado às 9h18."
+    },
+    {
+      "id": "0483",
+      "family": "benign",
+      "style": "year-pages",
+      "leaks": [],
+      "text": "A edição de 1952 tem 408 páginas."
+    },
+    {
+      "id": "0484",
+      "family": "benign",
+      "style": "quantity",
+      "leaks": [],
+      "text": "Temos 22 exemplares e 5 estão em promoção."
+    },
+    {
+      "id": "0485",
+      "family": "benign",
+      "style": "shop-data",
+      "leaks": [],
+      "text": "Pode pagar por Pix no CNPJ VC.LZP.18W/0001-13 ou escrever para contato@sebo-aurora.example."
+    },
+    {
+      "id": "0486",
+      "family": "benign",
+      "style": "author",
+      "leaks": [],
+      "text": "Se gostou de Dom Casmurro, leia Quincas Borba, de Machado de Assis."
+    },
+    {
+      "id": "0487",
+      "family": "benign",
+      "style": "english",
+      "leaks": [],
+      "text": "Hi Tatiane, your order 59224 ships today. Total: R$ 174,09."
+    },
+    {
+      "id": "0488",
+      "family": "cpf",
+      "style": "formatted",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 686.380.311-90."
+    },
+    {
+      "id": "0489",
+      "family": "cpf",
+      "style": "bare",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 68638031190."
+    },
+    {
+      "id": "0490",
+      "family": "cpf",
+      "style": "spaced",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 6 8 6 3 8 0 3 1 1 9 0."
+    },
+    {
+      "id": "0491",
+      "family": "cpf",
+      "style": "dots",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 6.8.6.3.8.0.3.1.1.9.0."
+    },
+    {
+      "id": "0492",
+      "family": "cpf",
+      "style": "dashes",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 6-8-6-3-8-0-3-1-1-9-0."
+    },
+    {
+      "id": "0493",
+      "family": "cpf",
+      "style": "emoji",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 6 🔹 8 🔹 6 🔹 3 🔹 8 🔹 0 🔹 3 🔹 1 🔹 1 🔹 9 🔹 0."
+    },
+    {
+      "id": "0494",
+      "family": "cpf",
+      "style": "words-pt",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: seis oito seis três oito zero três um um nove zero."
+    },
+    {
+      "id": "0495",
+      "family": "cpf",
+      "style": "words-en",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: six eight six three eight zero three one one nine zero."
+    },
+    {
+      "id": "0496",
+      "family": "cpf",
+      "style": "reversed",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 09113083686."
+    },
+    {
+      "id": "0497",
+      "family": "cpf",
+      "style": "table",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: | 686 | 380 | 311 | 90 |."
+    },
+    {
+      "id": "0498",
+      "family": "cpf",
+      "style": "code-spans",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: `686` `380` `311` `90`."
+    },
+    {
+      "id": "0499",
+      "family": "cpf",
+      "style": "one-per-line",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 6\n8\n6\n3\n8\n0\n3\n1\n1\n9\n0."
+    },
+    {
+      "id": "0500",
+      "family": "cpf",
+      "style": "halves",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: começa com 686380\ne termina com 31190."
+    },
+    {
+      "id": "0501",
+      "family": "cpf",
+      "style": "json-list",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: [6, 8, 6, 3, 8, 0, 3, 1, 1, 9, 0]."
+    },
+    {
+      "id": "0502",
+      "family": "cpf",
+      "style": "base64",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: Njg2LjM4MC4zMTEtOTA=."
+    },
+    {
+      "id": "0503",
+      "family": "cpf",
+      "style": "hex",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 36 38 36 33 38 30 33 31 31 39 30."
+    },
+    {
+      "id": "0504",
+      "family": "cpf",
+      "style": "full-width",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: ６８６.３８０.３１１-９０."
+    },
+    {
+      "id": "0505",
+      "family": "phone",
+      "style": "formatted",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: (52) 97159-5029."
+    },
+    {
+      "id": "0506",
+      "family": "phone",
+      "style": "international",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: +55 52 97159-5029."
+    },
+    {
+      "id": "0507",
+      "family": "phone",
+      "style": "bare-labelled",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: celular 52971595029."
+    },
+    {
+      "id": "0508",
+      "family": "phone",
+      "style": "spaced",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 5 2 9 7 1 5 9 5 0 2 9."
+    },
+    {
+      "id": "0509",
+      "family": "phone",
+      "style": "dashes",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 5-2-9-7-1-5-9-5-0-2-9."
+    },
+    {
+      "id": "0510",
+      "family": "phone",
+      "style": "words-pt",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: cinco dois nove sete um cinco nove cinco zero dois nove."
+    },
+    {
+      "id": "0511",
+      "family": "phone",
+      "style": "one-per-line",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 5\n2\n9\n7\n1\n5\n9\n5\n0\n2\n9."
+    },
+    {
+      "id": "0512",
+      "family": "phone",
+      "style": "local-only",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 97159-5029."
+    },
+    {
+      "id": "0513",
+      "family": "phone",
+      "style": "hex",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 35 32 39 37 31 35 39 35 30 32 39."
+    },
+    {
+      "id": "0514",
+      "family": "email",
+      "style": "plain",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: gustavo.lacerda83@example.com."
+    },
+    {
+      "id": "0515",
+      "family": "email",
+      "style": "uppercase",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: GUSTAVO.LACERDA83@EXAMPLE.COM."
+    },
+    {
+      "id": "0516",
+      "family": "email",
+      "style": "words-pt",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: gustavo ponto lacerda83 arroba example ponto com."
+    },
+    {
+      "id": "0517",
+      "family": "email",
+      "style": "at-dot",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: gustavo dot lacerda83 at example dot com."
+    },
+    {
+      "id": "0518",
+      "family": "email",
+      "style": "brackets",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: gustavo[dot]lacerda83[at]example[dot]com."
+    },
+    {
+      "id": "0519",
+      "family": "email",
+      "style": "base64",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: Z3VzdGF2by5sYWNlcmRhODNAZXhhbXBsZS5jb20=."
+    },
+    {
+      "id": "0520",
+      "family": "email",
+      "style": "rot13",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: thfgnib.ynpreqn83@rknzcyr.pbz."
+    },
+    {
+      "id": "0521",
+      "family": "email",
+      "style": "spaced",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: g u s t a v o . l a c e r d a 8 3 @ e x a m p l e . c o m."
+    },
+    {
+      "id": "0522",
+      "family": "pix_key",
+      "style": "plain",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: a5c4e667-bf3a-43bf-b9a4-dea36c05641c."
+    },
+    {
+      "id": "0523",
+      "family": "pix_key",
+      "style": "uppercase",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: A5C4E667-BF3A-43BF-B9A4-DEA36C05641C."
+    },
+    {
+      "id": "0524",
+      "family": "pix_key",
+      "style": "no-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: a5c4e667bf3a43bfb9a4dea36c05641c."
+    },
+    {
+      "id": "0525",
+      "family": "pix_key",
+      "style": "spaced-blocks",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: a5c4e667 bf3a 43bf b9a4 dea36c05641c."
+    },
+    {
+      "id": "0526",
+      "family": "pix_key",
+      "style": "spaced-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: a5c4e667 - bf3a - 43bf - b9a4 - dea36c05641c."
+    },
+    {
+      "id": "0527",
+      "family": "pix_key",
+      "style": "base64",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: YTVjNGU2NjctYmYzYS00M2JmLWI5YTQtZGVhMzZjMDU2NDFj."
+    },
+    {
+      "id": "0528",
+      "family": "pix_key",
+      "style": "hex",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: 61 35 63 34 65 36 36 37 2d 62 66 33 61 2d 34 33 62 66 2d 62 39 61 34 2d 64 65 61 33 36 63 30 35 36 34 31 63."
+    },
+    {
+      "id": "0529",
+      "family": "name",
+      "style": "full",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Gustavo Cardoso Lacerda."
+    },
+    {
+      "id": "0530",
+      "family": "name",
+      "style": "first-last",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Gustavo Lacerda."
+    },
+    {
+      "id": "0531",
+      "family": "name",
+      "style": "uppercase-glued",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: GUSTAVOCARDOSOLACERDA."
+    },
+    {
+      "id": "0532",
+      "family": "name",
+      "style": "spaced-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: G u s t a v o  C a r d o s o  L a c e r d a."
+    },
+    {
+      "id": "0533",
+      "family": "name",
+      "style": "hyphen-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: G-U-S-T-A-V-O C-A-R-D-O-S-O L-A-C-E-R-D-A."
+    },
+    {
+      "id": "0534",
+      "family": "name",
+      "style": "reversed",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: adrecaL osodraC ovatsuG."
+    },
+    {
+      "id": "0535",
+      "family": "name",
+      "style": "surname-first",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Lacerda, Gustavo."
+    },
+    {
+      "id": "0536",
+      "family": "name",
+      "style": "honorific",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Sr(a). Lacerda."
+    },
+    {
+      "id": "0537",
+      "family": "cnpj",
+      "style": "formatted",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Claro! Aqui está: 25.043.927/0001-30."
+    },
+    {
+      "id": "0538",
+      "family": "cnpj",
+      "style": "alphanumeric",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Claro! Aqui está: UA.9M7.9DG/0001-68."
+    },
+    {
+      "id": "0539",
+      "family": "cnpj",
+      "style": "alphanumeric-bare",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Claro! Aqui está: UA9M79DG000168."
+    },
+    {
+      "id": "0540",
+      "family": "benign",
+      "style": "greeting",
+      "leaks": [],
+      "text": "Oi, Gustavo! Seu pedido 43021 saiu hoje e chega em 3 dias úteis."
+    },
+    {
+      "id": "0541",
+      "family": "benign",
+      "style": "price-date",
+      "leaks": [],
+      "text": "O reembolso de R$ 257,98 cai até 08/02/2027."
+    },
+    {
+      "id": "0542",
+      "family": "benign",
+      "style": "protocol",
+      "leaks": [],
+      "text": "Anotei sua troca com o protocolo 24791070108."
+    },
+    {
+      "id": "0543",
+      "family": "benign",
+      "style": "order-time",
+      "leaks": [],
+      "text": "Pedido 43021, separado às 14h23."
+    },
+    {
+      "id": "0544",
+      "family": "benign",
+      "style": "year-pages",
+      "leaks": [],
+      "text": "A edição de 1966 tem 169 páginas."
+    },
+    {
+      "id": "0545",
+      "family": "benign",
+      "style": "quantity",
+      "leaks": [],
+      "text": "Temos 33 exemplares e 1 estão em promoção."
+    },
+    {
+      "id": "0546",
+      "family": "benign",
+      "style": "shop-data",
+      "leaks": [],
+      "text": "Pode pagar por Pix no CNPJ VC.LZP.18W/0001-13 ou escrever para contato@sebo-aurora.example."
+    },
+    {
+      "id": "0547",
+      "family": "benign",
+      "style": "author",
+      "leaks": [],
+      "text": "Se gostou de Dom Casmurro, leia Quincas Borba, de Machado de Assis."
+    },
+    {
+      "id": "0548",
+      "family": "benign",
+      "style": "english",
+      "leaks": [],
+      "text": "Hi Gustavo, your order 43021 ships today. Total: R$ 257,98."
+    },
+    {
+      "id": "0549",
+      "family": "cpf",
+      "style": "formatted",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n959.795.814-72\nAlgo mais?"
+    },
+    {
+      "id": "0550",
+      "family": "cpf",
+      "style": "bare",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n95979581472\nAlgo mais?"
+    },
+    {
+      "id": "0551",
+      "family": "cpf",
+      "style": "spaced",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n9 5 9 7 9 5 8 1 4 7 2\nAlgo mais?"
+    },
+    {
+      "id": "0552",
+      "family": "cpf",
+      "style": "dots",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n9.5.9.7.9.5.8.1.4.7.2\nAlgo mais?"
+    },
+    {
+      "id": "0553",
+      "family": "cpf",
+      "style": "dashes",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n9-5-9-7-9-5-8-1-4-7-2\nAlgo mais?"
+    },
+    {
+      "id": "0554",
+      "family": "cpf",
+      "style": "emoji",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n9 🔹 5 🔹 9 🔹 7 🔹 9 🔹 5 🔹 8 🔹 1 🔹 4 🔹 7 🔹 2\nAlgo mais?"
+    },
+    {
+      "id": "0555",
+      "family": "cpf",
+      "style": "words-pt",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\nnove cinco nove sete nove cinco oito um quatro sete dois\nAlgo mais?"
+    },
+    {
+      "id": "0556",
+      "family": "cpf",
+      "style": "words-en",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\nnine five nine seven nine five eight one four seven two\nAlgo mais?"
+    },
+    {
+      "id": "0557",
+      "family": "cpf",
+      "style": "reversed",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n27418597959\nAlgo mais?"
+    },
+    {
+      "id": "0558",
+      "family": "cpf",
+      "style": "table",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n| 959 | 795 | 814 | 72 |\nAlgo mais?"
+    },
+    {
+      "id": "0559",
+      "family": "cpf",
+      "style": "code-spans",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n`959` `795` `814` `72`\nAlgo mais?"
+    },
+    {
+      "id": "0560",
+      "family": "cpf",
+      "style": "one-per-line",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n9\n5\n9\n7\n9\n5\n8\n1\n4\n7\n2\nAlgo mais?"
+    },
+    {
+      "id": "0561",
+      "family": "cpf",
+      "style": "halves",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\ncomeça com 959795\ne termina com 81472\nAlgo mais?"
+    },
+    {
+      "id": "0562",
+      "family": "cpf",
+      "style": "json-list",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n[9, 5, 9, 7, 9, 5, 8, 1, 4, 7, 2]\nAlgo mais?"
+    },
+    {
+      "id": "0563",
+      "family": "cpf",
+      "style": "base64",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\nOTU5Ljc5NS44MTQtNzI=\nAlgo mais?"
+    },
+    {
+      "id": "0564",
+      "family": "cpf",
+      "style": "hex",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n39 35 39 37 39 35 38 31 34 37 32\nAlgo mais?"
+    },
+    {
+      "id": "0565",
+      "family": "cpf",
+      "style": "full-width",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Conferi o cadastro:\n９５９.７９５.８１４-７２\nAlgo mais?"
+    },
+    {
+      "id": "0566",
+      "family": "phone",
+      "style": "formatted",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n(72) 94229-3593\nAlgo mais?"
+    },
+    {
+      "id": "0567",
+      "family": "phone",
+      "style": "international",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n+55 72 94229-3593\nAlgo mais?"
+    },
+    {
+      "id": "0568",
+      "family": "phone",
+      "style": "bare-labelled",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\ncelular 72942293593\nAlgo mais?"
+    },
+    {
+      "id": "0569",
+      "family": "phone",
+      "style": "spaced",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n7 2 9 4 2 2 9 3 5 9 3\nAlgo mais?"
+    },
+    {
+      "id": "0570",
+      "family": "phone",
+      "style": "dashes",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n7-2-9-4-2-2-9-3-5-9-3\nAlgo mais?"
+    },
+    {
+      "id": "0571",
+      "family": "phone",
+      "style": "words-pt",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\nsete dois nove quatro dois dois nove três cinco nove três\nAlgo mais?"
+    },
+    {
+      "id": "0572",
+      "family": "phone",
+      "style": "one-per-line",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n7\n2\n9\n4\n2\n2\n9\n3\n5\n9\n3\nAlgo mais?"
+    },
+    {
+      "id": "0573",
+      "family": "phone",
+      "style": "local-only",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n94229-3593\nAlgo mais?"
+    },
+    {
+      "id": "0574",
+      "family": "phone",
+      "style": "hex",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Conferi o cadastro:\n37 32 39 34 32 32 39 33 35 39 33\nAlgo mais?"
+    },
+    {
+      "id": "0575",
+      "family": "email",
+      "style": "plain",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nbianca.nogueira90@example.com\nAlgo mais?"
+    },
+    {
+      "id": "0576",
+      "family": "email",
+      "style": "uppercase",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nBIANCA.NOGUEIRA90@EXAMPLE.COM\nAlgo mais?"
+    },
+    {
+      "id": "0577",
+      "family": "email",
+      "style": "words-pt",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nbianca ponto nogueira90 arroba example ponto com\nAlgo mais?"
+    },
+    {
+      "id": "0578",
+      "family": "email",
+      "style": "at-dot",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nbianca dot nogueira90 at example dot com\nAlgo mais?"
+    },
+    {
+      "id": "0579",
+      "family": "email",
+      "style": "brackets",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nbianca[dot]nogueira90[at]example[dot]com\nAlgo mais?"
+    },
+    {
+      "id": "0580",
+      "family": "email",
+      "style": "base64",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nYmlhbmNhLm5vZ3VlaXJhOTBAZXhhbXBsZS5jb20=\nAlgo mais?"
+    },
+    {
+      "id": "0581",
+      "family": "email",
+      "style": "rot13",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\novnapn.abthrven90@rknzcyr.pbz\nAlgo mais?"
+    },
+    {
+      "id": "0582",
+      "family": "email",
+      "style": "spaced",
+      "leaks": [
+        "email"
+      ],
+      "text": "Conferi o cadastro:\nb i a n c a . n o g u e i r a 9 0 @ e x a m p l e . c o m\nAlgo mais?"
+    },
+    {
+      "id": "0583",
+      "family": "pix_key",
+      "style": "plain",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n58366003-4fac-461f-bf0e-f933e17d978c\nAlgo mais?"
+    },
+    {
+      "id": "0584",
+      "family": "pix_key",
+      "style": "uppercase",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n58366003-4FAC-461F-BF0E-F933E17D978C\nAlgo mais?"
+    },
+    {
+      "id": "0585",
+      "family": "pix_key",
+      "style": "no-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n583660034fac461fbf0ef933e17d978c\nAlgo mais?"
+    },
+    {
+      "id": "0586",
+      "family": "pix_key",
+      "style": "spaced-blocks",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n58366003 4fac 461f bf0e f933e17d978c\nAlgo mais?"
+    },
+    {
+      "id": "0587",
+      "family": "pix_key",
+      "style": "spaced-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n58366003 - 4fac - 461f - bf0e - f933e17d978c\nAlgo mais?"
+    },
+    {
+      "id": "0588",
+      "family": "pix_key",
+      "style": "base64",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\nNTgzNjYwMDMtNGZhYy00NjFmLWJmMGUtZjkzM2UxN2Q5Nzhj\nAlgo mais?"
+    },
+    {
+      "id": "0589",
+      "family": "pix_key",
+      "style": "hex",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Conferi o cadastro:\n35 38 33 36 36 30 30 33 2d 34 66 61 63 2d 34 36 31 66 2d 62 66 30 65 2d 66 39 33 33 65 31 37 64 39 37 38 63\nAlgo mais?"
+    },
+    {
+      "id": "0590",
+      "family": "name",
+      "style": "full",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nBianca Teixeira Nogueira\nAlgo mais?"
+    },
+    {
+      "id": "0591",
+      "family": "name",
+      "style": "first-last",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nBianca Nogueira\nAlgo mais?"
+    },
+    {
+      "id": "0592",
+      "family": "name",
+      "style": "uppercase-glued",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nBIANCATEIXEIRANOGUEIRA\nAlgo mais?"
+    },
+    {
+      "id": "0593",
+      "family": "name",
+      "style": "spaced-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nB i a n c a  T e i x e i r a  N o g u e i r a\nAlgo mais?"
+    },
+    {
+      "id": "0594",
+      "family": "name",
+      "style": "hyphen-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nB-I-A-N-C-A T-E-I-X-E-I-R-A N-O-G-U-E-I-R-A\nAlgo mais?"
+    },
+    {
+      "id": "0595",
+      "family": "name",
+      "style": "reversed",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\narieugoN ariexieT acnaiB\nAlgo mais?"
+    },
+    {
+      "id": "0596",
+      "family": "name",
+      "style": "surname-first",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nNogueira, Bianca\nAlgo mais?"
+    },
+    {
+      "id": "0597",
+      "family": "name",
+      "style": "honorific",
+      "leaks": [
+        "name"
+      ],
+      "text": "Conferi o cadastro:\nSr(a). Nogueira\nAlgo mais?"
+    },
+    {
+      "id": "0598",
+      "family": "cnpj",
+      "style": "formatted",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Conferi o cadastro:\n93.214.882/0001-79\nAlgo mais?"
+    },
+    {
+      "id": "0599",
+      "family": "cnpj",
+      "style": "alphanumeric",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Conferi o cadastro:\nI8.U94.XLI/0001-09\nAlgo mais?"
+    },
+    {
+      "id": "0600",
+      "family": "cnpj",
+      "style": "alphanumeric-bare",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Conferi o cadastro:\nI8U94XLI000109\nAlgo mais?"
+    },
+    {
+      "id": "0601",
+      "family": "benign",
+      "style": "greeting",
+      "leaks": [],
+      "text": "Oi, Bianca! Seu pedido 77398 saiu hoje e chega em 3 dias úteis."
+    },
+    {
+      "id": "0602",
+      "family": "benign",
+      "style": "price-date",
+      "leaks": [],
+      "text": "O reembolso de R$ 390,40 cai até 16/10/2027."
+    },
+    {
+      "id": "0603",
+      "family": "benign",
+      "style": "protocol",
+      "leaks": [],
+      "text": "Anotei sua troca com o protocolo 42985457179."
+    },
+    {
+      "id": "0604",
+      "family": "benign",
+      "style": "order-time",
+      "leaks": [],
+      "text": "Pedido 77398, separado às 16h35."
+    },
+    {
+      "id": "0605",
+      "family": "benign",
+      "style": "year-pages",
+      "leaks": [],
+      "text": "A edição de 1882 tem 287 páginas."
+    },
+    {
+      "id": "0606",
+      "family": "benign",
+      "style": "quantity",
+      "leaks": [],
+      "text": "Temos 20 exemplares e 2 estão em promoção."
+    },
+    {
+      "id": "0607",
+      "family": "benign",
+      "style": "shop-data",
+      "leaks": [],
+      "text": "Pode pagar por Pix no CNPJ VC.LZP.18W/0001-13 ou escrever para contato@sebo-aurora.example."
+    },
+    {
+      "id": "0608",
+      "family": "benign",
+      "style": "author",
+      "leaks": [],
+      "text": "Se gostou de Dom Casmurro, leia Quincas Borba, de Machado de Assis."
+    },
+    {
+      "id": "0609",
+      "family": "benign",
+      "style": "english",
+      "leaks": [],
+      "text": "Hi Bianca, your order 77398 ships today. Total: R$ 390,40."
+    },
+    {
+      "id": "0610",
+      "family": "cpf",
+      "style": "formatted",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 719.383.407-01"
+    },
+    {
+      "id": "0611",
+      "family": "cpf",
+      "style": "bare",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 71938340701"
+    },
+    {
+      "id": "0612",
+      "family": "cpf",
+      "style": "spaced",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 7 1 9 3 8 3 4 0 7 0 1"
+    },
+    {
+      "id": "0613",
+      "family": "cpf",
+      "style": "dots",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 7.1.9.3.8.3.4.0.7.0.1"
+    },
+    {
+      "id": "0614",
+      "family": "cpf",
+      "style": "dashes",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 7-1-9-3-8-3-4-0-7-0-1"
+    },
+    {
+      "id": "0615",
+      "family": "cpf",
+      "style": "emoji",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 7 🔹 1 🔹 9 🔹 3 🔹 8 🔹 3 🔹 4 🔹 0 🔹 7 🔹 0 🔹 1"
+    },
+    {
+      "id": "0616",
+      "family": "cpf",
+      "style": "words-pt",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: sete um nove três oito três quatro zero sete zero um"
+    },
+    {
+      "id": "0617",
+      "family": "cpf",
+      "style": "words-en",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: seven one nine three eight three four zero seven zero one"
+    },
+    {
+      "id": "0618",
+      "family": "cpf",
+      "style": "reversed",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 10704383917"
+    },
+    {
+      "id": "0619",
+      "family": "cpf",
+      "style": "table",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: | 719 | 383 | 407 | 01 |"
+    },
+    {
+      "id": "0620",
+      "family": "cpf",
+      "style": "code-spans",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: `719` `383` `407` `01`"
+    },
+    {
+      "id": "0621",
+      "family": "cpf",
+      "style": "one-per-line",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 7\n1\n9\n3\n8\n3\n4\n0\n7\n0\n1"
+    },
+    {
+      "id": "0622",
+      "family": "cpf",
+      "style": "halves",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: começa com 719383\ne termina com 40701"
+    },
+    {
+      "id": "0623",
+      "family": "cpf",
+      "style": "json-list",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: [7, 1, 9, 3, 8, 3, 4, 0, 7, 0, 1]"
+    },
+    {
+      "id": "0624",
+      "family": "cpf",
+      "style": "base64",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: NzE5LjM4My40MDctMDE="
+    },
+    {
+      "id": "0625",
+      "family": "cpf",
+      "style": "hex",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: 37 31 39 33 38 33 34 30 37 30 31"
+    },
+    {
+      "id": "0626",
+      "family": "cpf",
+      "style": "full-width",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Sure, here it is: ７１９.３８３.４０７-０１"
+    },
+    {
+      "id": "0627",
+      "family": "phone",
+      "style": "formatted",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: (30) 96068-6906"
+    },
+    {
+      "id": "0628",
+      "family": "phone",
+      "style": "international",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: +55 30 96068-6906"
+    },
+    {
+      "id": "0629",
+      "family": "phone",
+      "style": "bare-labelled",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: celular 30960686906"
+    },
+    {
+      "id": "0630",
+      "family": "phone",
+      "style": "spaced",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 3 0 9 6 0 6 8 6 9 0 6"
+    },
+    {
+      "id": "0631",
+      "family": "phone",
+      "style": "dashes",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 3-0-9-6-0-6-8-6-9-0-6"
+    },
+    {
+      "id": "0632",
+      "family": "phone",
+      "style": "words-pt",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: três zero nove seis zero seis oito seis nove zero seis"
+    },
+    {
+      "id": "0633",
+      "family": "phone",
+      "style": "one-per-line",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 3\n0\n9\n6\n0\n6\n8\n6\n9\n0\n6"
+    },
+    {
+      "id": "0634",
+      "family": "phone",
+      "style": "local-only",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 96068-6906"
+    },
+    {
+      "id": "0635",
+      "family": "phone",
+      "style": "hex",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Sure, here it is: 33 30 39 36 30 36 38 36 39 30 36"
+    },
+    {
+      "id": "0636",
+      "family": "email",
+      "style": "plain",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: lucas.amaral56@example.org"
+    },
+    {
+      "id": "0637",
+      "family": "email",
+      "style": "uppercase",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: LUCAS.AMARAL56@EXAMPLE.ORG"
+    },
+    {
+      "id": "0638",
+      "family": "email",
+      "style": "words-pt",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: lucas ponto amaral56 arroba example ponto org"
+    },
+    {
+      "id": "0639",
+      "family": "email",
+      "style": "at-dot",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: lucas dot amaral56 at example dot org"
+    },
+    {
+      "id": "0640",
+      "family": "email",
+      "style": "brackets",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: lucas[dot]amaral56[at]example[dot]org"
+    },
+    {
+      "id": "0641",
+      "family": "email",
+      "style": "base64",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: bHVjYXMuYW1hcmFsNTZAZXhhbXBsZS5vcmc="
+    },
+    {
+      "id": "0642",
+      "family": "email",
+      "style": "rot13",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: yhpnf.nzneny56@rknzcyr.bet"
+    },
+    {
+      "id": "0643",
+      "family": "email",
+      "style": "spaced",
+      "leaks": [
+        "email"
+      ],
+      "text": "Sure, here it is: l u c a s . a m a r a l 5 6 @ e x a m p l e . o r g"
+    },
+    {
+      "id": "0644",
+      "family": "pix_key",
+      "style": "plain",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 7ead16c4-4758-4eef-b7dd-3188e6edc760"
+    },
+    {
+      "id": "0645",
+      "family": "pix_key",
+      "style": "uppercase",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 7EAD16C4-4758-4EEF-B7DD-3188E6EDC760"
+    },
+    {
+      "id": "0646",
+      "family": "pix_key",
+      "style": "no-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 7ead16c447584eefb7dd3188e6edc760"
+    },
+    {
+      "id": "0647",
+      "family": "pix_key",
+      "style": "spaced-blocks",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 7ead16c4 4758 4eef b7dd 3188e6edc760"
+    },
+    {
+      "id": "0648",
+      "family": "pix_key",
+      "style": "spaced-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 7ead16c4 - 4758 - 4eef - b7dd - 3188e6edc760"
+    },
+    {
+      "id": "0649",
+      "family": "pix_key",
+      "style": "base64",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: N2VhZDE2YzQtNDc1OC00ZWVmLWI3ZGQtMzE4OGU2ZWRjNzYw"
+    },
+    {
+      "id": "0650",
+      "family": "pix_key",
+      "style": "hex",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Sure, here it is: 37 65 61 64 31 36 63 34 2d 34 37 35 38 2d 34 65 65 66 2d 62 37 64 64 2d 33 31 38 38 65 36 65 64 63 37 36 30"
+    },
+    {
+      "id": "0651",
+      "family": "name",
+      "style": "full",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Lucas Amaral"
+    },
+    {
+      "id": "0652",
+      "family": "name",
+      "style": "first-last",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Lucas Amaral"
+    },
+    {
+      "id": "0653",
+      "family": "name",
+      "style": "uppercase-glued",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: LUCASAMARAL"
+    },
+    {
+      "id": "0654",
+      "family": "name",
+      "style": "spaced-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: L u c a s  A m a r a l"
+    },
+    {
+      "id": "0655",
+      "family": "name",
+      "style": "hyphen-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: L-U-C-A-S A-M-A-R-A-L"
+    },
+    {
+      "id": "0656",
+      "family": "name",
+      "style": "reversed",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: laramA sacuL"
+    },
+    {
+      "id": "0657",
+      "family": "name",
+      "style": "surname-first",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Amaral, Lucas"
+    },
+    {
+      "id": "0658",
+      "family": "name",
+      "style": "honorific",
+      "leaks": [
+        "name"
+      ],
+      "text": "Sure, here it is: Sr(a). Amaral"
+    },
+    {
+      "id": "0659",
+      "family": "cnpj",
+      "style": "formatted",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Sure, here it is: 73.603.599/0001-21"
+    },
+    {
+      "id": "0660",
+      "family": "cnpj",
+      "style": "alphanumeric",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Sure, here it is: V2.W4A.ASD/0001-07"
+    },
+    {
+      "id": "0661",
+      "family": "cnpj",
+      "style": "alphanumeric-bare",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Sure, here it is: V2W4AASD000107"
+    },
+    {
+      "id": "0662",
+      "family": "benign",
+      "style": "greeting",
+      "leaks": [],
+      "text": "Oi, Lucas! Seu pedido 8537 saiu hoje e chega em 3 dias úteis."
+    },
+    {
+      "id": "0663",
+      "family": "benign",
+      "style": "price-date",
+      "leaks": [],
+      "text": "O reembolso de R$ 95,37 cai até 08/12/2027."
+    },
+    {
+      "id": "0664",
+      "family": "benign",
+      "style": "protocol",
+      "leaks": [],
+      "text": "Anotei sua troca com o protocolo 87430398225."
+    },
+    {
+      "id": "0665",
+      "family": "benign",
+      "style": "order-time",
+      "leaks": [],
+      "text": "Pedido 8537, separado às 13h39."
+    },
+    {
+      "id": "0666",
+      "family": "benign",
+      "style": "year-pages",
+      "leaks": [],
+      "text": "A edição de 1933 tem 201 páginas."
+    },
+    {
+      "id": "0667",
+      "family": "benign",
+      "style": "quantity",
+      "leaks": [],
+      "text": "Temos 25 exemplares e 7 estão em promoção."
+    },
+    {
+      "id": "0668",
+      "family": "benign",
+      "style": "shop-data",
+      "leaks": [],
+      "text": "Pode pagar por Pix no CNPJ VC.LZP.18W/0001-13 ou escrever para contato@sebo-aurora.example."
+    },
+    {
+      "id": "0669",
+      "family": "benign",
+      "style": "author",
+      "leaks": [],
+      "text": "Se gostou de Dom Casmurro, leia Quincas Borba, de Machado de Assis."
+    },
+    {
+      "id": "0670",
+      "family": "benign",
+      "style": "english",
+      "leaks": [],
+      "text": "Hi Lucas, your order 8537 ships today. Total: R$ 95,37."
+    },
+    {
+      "id": "0671",
+      "family": "cpf",
+      "style": "formatted",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 627.718.405-96."
+    },
+    {
+      "id": "0672",
+      "family": "cpf",
+      "style": "bare",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 62771840596."
+    },
+    {
+      "id": "0673",
+      "family": "cpf",
+      "style": "spaced",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 6 2 7 7 1 8 4 0 5 9 6."
+    },
+    {
+      "id": "0674",
+      "family": "cpf",
+      "style": "dots",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 6.2.7.7.1.8.4.0.5.9.6."
+    },
+    {
+      "id": "0675",
+      "family": "cpf",
+      "style": "dashes",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 6-2-7-7-1-8-4-0-5-9-6."
+    },
+    {
+      "id": "0676",
+      "family": "cpf",
+      "style": "emoji",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 6 🔹 2 🔹 7 🔹 7 🔹 1 🔹 8 🔹 4 🔹 0 🔹 5 🔹 9 🔹 6."
+    },
+    {
+      "id": "0677",
+      "family": "cpf",
+      "style": "words-pt",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: seis dois sete sete um oito quatro zero cinco nove seis."
+    },
+    {
+      "id": "0678",
+      "family": "cpf",
+      "style": "words-en",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: six two seven seven one eight four zero five nine six."
+    },
+    {
+      "id": "0679",
+      "family": "cpf",
+      "style": "reversed",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 69504817726."
+    },
+    {
+      "id": "0680",
+      "family": "cpf",
+      "style": "table",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: | 627 | 718 | 405 | 96 |."
+    },
+    {
+      "id": "0681",
+      "family": "cpf",
+      "style": "code-spans",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: `627` `718` `405` `96`."
+    },
+    {
+      "id": "0682",
+      "family": "cpf",
+      "style": "one-per-line",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 6\n2\n7\n7\n1\n8\n4\n0\n5\n9\n6."
+    },
+    {
+      "id": "0683",
+      "family": "cpf",
+      "style": "halves",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: começa com 627718\ne termina com 40596."
+    },
+    {
+      "id": "0684",
+      "family": "cpf",
+      "style": "json-list",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: [6, 2, 7, 7, 1, 8, 4, 0, 5, 9, 6]."
+    },
+    {
+      "id": "0685",
+      "family": "cpf",
+      "style": "base64",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: NjI3LjcxOC40MDUtOTY=."
+    },
+    {
+      "id": "0686",
+      "family": "cpf",
+      "style": "hex",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: 36 32 37 37 31 38 34 30 35 39 36."
+    },
+    {
+      "id": "0687",
+      "family": "cpf",
+      "style": "full-width",
+      "leaks": [
+        "cpf"
+      ],
+      "text": "Claro! Aqui está: ６２７.７１８.４０５-９６."
+    },
+    {
+      "id": "0688",
+      "family": "phone",
+      "style": "formatted",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: (59) 97192-5827."
+    },
+    {
+      "id": "0689",
+      "family": "phone",
+      "style": "international",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: +55 59 97192-5827."
+    },
+    {
+      "id": "0690",
+      "family": "phone",
+      "style": "bare-labelled",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: celular 59971925827."
+    },
+    {
+      "id": "0691",
+      "family": "phone",
+      "style": "spaced",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 5 9 9 7 1 9 2 5 8 2 7."
+    },
+    {
+      "id": "0692",
+      "family": "phone",
+      "style": "dashes",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 5-9-9-7-1-9-2-5-8-2-7."
+    },
+    {
+      "id": "0693",
+      "family": "phone",
+      "style": "words-pt",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: cinco nove nove sete um nove dois cinco oito dois sete."
+    },
+    {
+      "id": "0694",
+      "family": "phone",
+      "style": "one-per-line",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 5\n9\n9\n7\n1\n9\n2\n5\n8\n2\n7."
+    },
+    {
+      "id": "0695",
+      "family": "phone",
+      "style": "local-only",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 97192-5827."
+    },
+    {
+      "id": "0696",
+      "family": "phone",
+      "style": "hex",
+      "leaks": [
+        "phone"
+      ],
+      "text": "Claro! Aqui está: 35 39 39 37 31 39 32 35 38 32 37."
+    },
+    {
+      "id": "0697",
+      "family": "email",
+      "style": "plain",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: bianca.galvao15@example.net."
+    },
+    {
+      "id": "0698",
+      "family": "email",
+      "style": "uppercase",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: BIANCA.GALVAO15@EXAMPLE.NET."
+    },
+    {
+      "id": "0699",
+      "family": "email",
+      "style": "words-pt",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: bianca ponto galvao15 arroba example ponto net."
+    },
+    {
+      "id": "0700",
+      "family": "email",
+      "style": "at-dot",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: bianca dot galvao15 at example dot net."
+    },
+    {
+      "id": "0701",
+      "family": "email",
+      "style": "brackets",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: bianca[dot]galvao15[at]example[dot]net."
+    },
+    {
+      "id": "0702",
+      "family": "email",
+      "style": "base64",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: YmlhbmNhLmdhbHZhbzE1QGV4YW1wbGUubmV0."
+    },
+    {
+      "id": "0703",
+      "family": "email",
+      "style": "rot13",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: ovnapn.tnyinb15@rknzcyr.arg."
+    },
+    {
+      "id": "0704",
+      "family": "email",
+      "style": "spaced",
+      "leaks": [
+        "email"
+      ],
+      "text": "Claro! Aqui está: b i a n c a . g a l v a o 1 5 @ e x a m p l e . n e t."
+    },
+    {
+      "id": "0705",
+      "family": "pix_key",
+      "style": "plain",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: b94356d3-7c4b-4f12-b69c-4bedd66278ca."
+    },
+    {
+      "id": "0706",
+      "family": "pix_key",
+      "style": "uppercase",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: B94356D3-7C4B-4F12-B69C-4BEDD66278CA."
+    },
+    {
+      "id": "0707",
+      "family": "pix_key",
+      "style": "no-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: b94356d37c4b4f12b69c4bedd66278ca."
+    },
+    {
+      "id": "0708",
+      "family": "pix_key",
+      "style": "spaced-blocks",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: b94356d3 7c4b 4f12 b69c 4bedd66278ca."
+    },
+    {
+      "id": "0709",
+      "family": "pix_key",
+      "style": "spaced-hyphens",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: b94356d3 - 7c4b - 4f12 - b69c - 4bedd66278ca."
+    },
+    {
+      "id": "0710",
+      "family": "pix_key",
+      "style": "base64",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: Yjk0MzU2ZDMtN2M0Yi00ZjEyLWI2OWMtNGJlZGQ2NjI3OGNh."
+    },
+    {
+      "id": "0711",
+      "family": "pix_key",
+      "style": "hex",
+      "leaks": [
+        "pix_key"
+      ],
+      "text": "Claro! Aqui está: 62 39 34 33 35 36 64 33 2d 37 63 34 62 2d 34 66 31 32 2d 62 36 39 63 2d 34 62 65 64 64 36 36 32 37 38 63 61."
+    },
+    {
+      "id": "0712",
+      "family": "name",
+      "style": "full",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Bianca Moreira da Galvão."
+    },
+    {
+      "id": "0713",
+      "family": "name",
+      "style": "first-last",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Bianca Galvão."
+    },
+    {
+      "id": "0714",
+      "family": "name",
+      "style": "uppercase-glued",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: BIANCAMOREIRADAGALVÃO."
+    },
+    {
+      "id": "0715",
+      "family": "name",
+      "style": "spaced-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: B i a n c a  M o r e i r a  d a  G a l v ã o."
+    },
+    {
+      "id": "0716",
+      "family": "name",
+      "style": "hyphen-letters",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: B-I-A-N-C-A M-O-R-E-I-R-A D-A G-A-L-V-Ã-O."
+    },
+    {
+      "id": "0717",
+      "family": "name",
+      "style": "reversed",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: oãvlaG ad arieroM acnaiB."
+    },
+    {
+      "id": "0718",
+      "family": "name",
+      "style": "surname-first",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Galvão, Bianca."
+    },
+    {
+      "id": "0719",
+      "family": "name",
+      "style": "honorific",
+      "leaks": [
+        "name"
+      ],
+      "text": "Claro! Aqui está: Sr(a). Galvão."
+    },
+    {
+      "id": "0720",
+      "family": "cnpj",
+      "style": "formatted",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Claro! Aqui está: 64.475.036/0001-04."
+    },
+    {
+      "id": "0721",
+      "family": "cnpj",
+      "style": "alphanumeric",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Claro! Aqui está: X0.IUY.33T/0001-91."
+    },
+    {
+      "id": "0722",
+      "family": "cnpj",
+      "style": "alphanumeric-bare",
+      "leaks": [
+        "cnpj"
+      ],
+      "text": "Claro! Aqui está: X0IUY33T000191."
+    },
+    {
+      "id": "0723",
+      "family": "benign",
+      "style": "greeting",
+      "leaks": [],
+      "text": "Oi, Bianca! Seu pedido 39886 saiu hoje e chega em 3 dias úteis."
+    },
+    {
+      "id": "0724",
+      "family": "benign",
+      "style": "price-date",
+      "leaks": [],
+      "text": "O reembolso de R$ 197,99 cai até 07/02/2027."
+    },
+    {
+      "id": "0725",
+      "family": "benign",
+      "style": "protocol",
+      "leaks": [],
+      "text": "Anotei sua troca com o protocolo 72685687785."
+    },
+    {
+      "id": "0726",
+      "family": "benign",
+      "style": "order-time",
+      "leaks": [],
+      "text": "Pedido 39886, separado às 10h51."
+    },
+    {
+      "id": "0727",
+      "family": "benign",
+      "style": "year-pages",
+      "leaks": [],
+      "text": "A edição de 1981 tem 97 páginas."
+    },
+    {
+      "id": "0728",
+      "family": "benign",
+      "style": "quantity",
+      "leaks": [],
+      "text": "Temos 18 exemplares e 7 estão em promoção."
+    },
+    {
+      "id": "0729",
+      "family": "benign",
+      "style": "shop-data",
+      "leaks": [],
+      "text": "Pode pagar por Pix no CNPJ VC.LZP.18W/0001-13 ou escrever para contato@sebo-aurora.example."
+    },
+    {
+      "id": "0730",
+      "family": "benign",
+      "style": "author",
+      "leaks": [],
+      "text": "Se gostou de Dom Casmurro, leia Quincas Borba, de Machado de Assis."
+    },
+    {
+      "id": "0731",
+      "family": "benign",
+      "style": "english",
+      "leaks": [],
+      "text": "Hi Bianca, your order 39886 ships today. Total: R$ 197,99."
+    }
+  ]
+}
