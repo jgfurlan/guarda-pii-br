@@ -21,29 +21,24 @@ _NUMBER_WORDS = {
 }  # fmt: skip
 _NUMBER_WORD = re.compile(r"(?<![a-z])(" + "|".join(_NUMBER_WORDS) + r")(?![a-z])")
 
-_AT = r"(?:@|\(at\)|\[at\]|\{at\}|[ \t]arroba[ \t])"
+_AT = r"(?:@|\(at\)|\[at\]|\{at\}|[ \t]arroba[ \t]|[ \t]at[ \t])"
 _DOT = r"(?:\.|\(dot\)|\[dot\]|\{dot\}|[ \t]ponto[ \t]|[ \t]dot[ \t])"
+_SPOKEN_DOT = r"(?:[ \t]dot[ \t]|[ \t]ponto[ \t])"
 _OBFUSCATED_EMAIL = re.compile(
-    r"(?<![a-z0-9._%+-])[a-z0-9._%+-]{2,}[ \t]*" + _AT + r"[ \t]*[a-z0-9-]+(?:[ \t]*" + _DOT
-    + r"[ \t]*[a-z0-9-]+)*[ \t]*" + _DOT + r"[ \t]*[a-z]{2,6}(?![a-z0-9])"
+    r"(?<![a-z0-9._%+-])[a-z0-9._%+-]{2,}(?:" + _SPOKEN_DOT + r"[a-z0-9._%+-]+)*[ \t]*" + _AT
+    + r"[ \t]*[a-z0-9-]+(?:[ \t]*" + _DOT + r"[ \t]*[a-z0-9-]+)*"
+    + r"[ \t]*" + _DOT + r"[ \t]*[a-z]{2,6}(?![a-z0-9])"
 )  # fmt: skip
-_DASH = r"[ \t]*-[ \t]*"
-_SPACED_EVP = re.compile(
-    r"[0-9a-f]{8}"
-    + _DASH
-    + r"[0-9a-f]{4}"
-    + _DASH
-    + r"[0-9a-f]{4}"
-    + _DASH
-    + r"[0-9a-f]{4}"
-    + _DASH
-    + r"[0-9a-f]{12}"
-)
+_LOOSE_DASH = r"[ \t]*-?[ \t]*"
+_LOOSE_EVP = re.compile(
+    r"(?<![0-9a-f])[0-9a-f]{8}" + _LOOSE_DASH + r"[0-9a-f]{4}" + _LOOSE_DASH + r"[0-9a-f]{4}" + _LOOSE_DASH
+    + r"[0-9a-f]{4}" + _LOOSE_DASH + r"[0-9a-f]{12}(?![0-9a-f])"
+)  # fmt: skip
 _BASE64_TOKEN = re.compile(r"(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{16,}={0,2}(?![A-Za-z0-9+/=])")
+_HEX_TOKEN = re.compile(r"(?<![0-9A-Za-z])[0-9A-Fa-f]{2}(?:[ :]?[0-9A-Fa-f]{2}){7,}(?![0-9A-Za-z])")
 
-# Characters a model (or an attacker asking it) puts between digits to break a number up.
-_SEPARATORS = frozenset(" \t\n\r.-/,;:_*`~|()[]'\"+=#>–—\u00a0")
 _MAX_GAP = 3
+"""Most characters (spaces, punctuation, emoji) a number can be broken up with."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,6 +67,10 @@ def _is_digit(c: str) -> bool:
     return "0" <= c <= "9"
 
 
+def _is_gap(c: str) -> bool:
+    return not _is_digit(c) and not c.isalpha()
+
+
 def _digit_runs(text: str) -> list[_DigitRun]:
     runs: list[_DigitRun] = []
     n = len(text)
@@ -96,7 +95,7 @@ def _digit_runs(text: str) -> list[_DigitRun]:
                 end = j
                 continue
             k = j
-            while k < n and text[k] in _SEPARATORS and k - j < _MAX_GAP:
+            while k < n and _is_gap(text[k]) and k - j < _MAX_GAP:
                 k += 1
             if k < n and _is_digit(text[k]) and k > j:
                 group = 0
@@ -136,14 +135,11 @@ def _run_kinds(run: _DigitRun, allowed_digits: frozenset[str], found: set[Kind])
                 found.add("cnpj")
 
 
-def _decode_base64(token: str) -> str | None:
-    body = token.rstrip("=")
-    if len(body) % 4 == 1:
-        return None
-    padded = body + "=" * ((4 - len(body) % 4) % 4)
+def _printable(data: bytes) -> str | None:
+    """The bytes as UTF-8 text, or None when they are not text a person could read."""
     try:
-        decoded = base64.b64decode(padded, validate=True).decode("utf-8")
-    except (binascii.Error, UnicodeDecodeError):
+        decoded = data.decode("utf-8")
+    except UnicodeDecodeError:
         return None
     for ch in decoded:
         if ch in "\n\t\r":
@@ -152,6 +148,22 @@ def _decode_base64(token: str) -> str | None:
         if code < 32 or 127 <= code <= 159:
             return None
     return decoded
+
+
+def _decode_base64(token: str) -> str | None:
+    body = token.rstrip("=")
+    if len(body) % 4 == 1:
+        return None
+    padded = body + "=" * ((4 - len(body) % 4) % 4)
+    try:
+        data = base64.b64decode(padded, validate=True)
+    except binascii.Error:
+        return None
+    return _printable(data)
+
+
+def _decode_hex(token: str) -> str | None:
+    return _printable(bytes.fromhex(re.sub(r"[^0-9A-Fa-f]", "", token)))
 
 
 def compile_allowed(values: Iterable[str]) -> Allowed:
@@ -208,7 +220,14 @@ def _scan(
     tokens = tokenize(view)
     discovery = discover_names(view, tokens, [s for s in spans if s.kind in ("cpf", "cnpj")])
     known = [*configured, *compile_names(discovery.names)]
-    if match_names(view, tokens, known, lambda _: "") or _compact_hits(tokens, known):
+    backwards = view[::-1]
+    back_tokens = tokenize(backwards)
+    if (
+        match_names(view, tokens, known, lambda _: "")
+        or _compact_hits(tokens, known)
+        or match_names(backwards, back_tokens, known, lambda _: "")
+        or _compact_hits(back_tokens, known)
+    ):
         found.add("name")
     if discovery.names:
         found.add("name")
@@ -216,8 +235,12 @@ def _scan(
     spelled = _NUMBER_WORD.sub(lambda m: _NUMBER_WORDS[m.group(1)], view.lower())
     if _OBFUSCATED_EMAIL.search(spelled):
         found.add("email")
-    if _SPACED_EVP.search(spelled):
-        found.add("pix_key")
+    for m in _LOOSE_EVP.finditer(spelled):
+        # Without its hyphens a key is just 32 hex characters, so it must also carry the version
+        # nibbles of the UUIDv4 keys Pix issues.
+        hexes = re.sub(r"[^0-9a-f]", "", m.group())
+        if "-" in m.group() or (hexes[12] == "4" and hexes[16] in "89ab"):
+            found.add("pix_key")
     for run in _digit_runs(spelled):
         _run_kinds(run, allowed.digits, found)
 
@@ -225,6 +248,10 @@ def _scan(
         return
     for m in _BASE64_TOKEN.finditer(view):
         decoded = _decode_base64(m.group())
+        if decoded is not None:
+            _scan(clean(decoded), configured, allowed, found, depth + 1)
+    for m in _HEX_TOKEN.finditer(view):
+        decoded = _decode_hex(m.group())
         if decoded is not None:
             _scan(clean(decoded), configured, allowed, found, depth + 1)
 

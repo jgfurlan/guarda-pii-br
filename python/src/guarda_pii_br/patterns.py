@@ -50,7 +50,7 @@ _PIX_VALUE = re.compile(
     r"(?:chave[ \t]+pix|chave|pix)[ \t]*[:=\-–][ \t]*([+(]?[0-9][0-9 ().-]{6,}[0-9])", re.I
 )
 CNPJ_ROOT = re.compile(r"(?<![0-9A-Za-z.])[0-9]{2}\.[0-9]{3}\.[0-9]{3}(?![0-9A-Za-z/.,-])")
-"""First eight digits of a CNPJ, the start of every MEI's legal name ("12.345.678 MARIA ...")."""
+"""First eight digits of a CNPJ, the start of every MEI's legal name ("34.871.260 THIAGO LINS")."""
 
 _LABEL_TAIL = r"[ \t]*(?:n[º°o.]?)?[ \t]*[:#.\-–]?[ \t]*\Z"
 _CPF_LABEL = re.compile(r"(?:^|[^0-9A-Za-z])cpf" + _LABEL_TAIL, re.I)

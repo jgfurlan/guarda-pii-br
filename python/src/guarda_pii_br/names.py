@@ -88,7 +88,8 @@ _SEQUENCE_GAP = re.compile(r"^(?:[ \t]{1,2}|\.[ \t])\Z")
 _TRIGGER_GAP = re.compile(r"^[ \t]*[:,.\-–—]?[ \t]*\Z")
 _DOC_BEFORE_GAP = re.compile(r"^[ \t]*[,(\-–—:]?[ \t]*\Z")
 _DOC_AFTER_GAP = re.compile(r"^[ \t]*[,)\-–—:]?[ \t]*\Z")
-_HONORIFIC_GAP = re.compile(r"^\.?[ \t]{1,2}\Z")
+_HONORIFIC_TAIL = re.compile(r"^(?:\((?:a|o|as|os)\))?\.?[ \t]{1,2}")
+_SURNAME_FIRST_GAP = re.compile(r"^,?[ \t]{1,2}\Z")
 _MAX_CORE = 5
 
 
@@ -252,14 +253,17 @@ def discover_names(text: str, tokens: Sequence[Token], documents: Sequence[Span]
     return Discovery(names, roots)
 
 
-def _splits_into(rest: str, later: Sequence[str], start: int) -> bool:
+def _splits_into(rest: str, later: Sequence[str], start: int, matched: bool) -> bool:
     if rest == "":
-        return True
+        return matched
     for m in range(start, len(later)):
         word = later[m]
-        if rest.startswith(word) and _splits_into(rest[len(word) :], later, m + 1):
+        if rest.startswith(word) and _splits_into(rest[len(word) :], later, m + 1, True):
             return True
-    return False
+    return any(
+        rest.startswith(particle) and _splits_into(rest[len(particle) :], later, start, matched)
+        for particle in PARTICLES
+    )
 
 
 def match_names(
@@ -270,7 +274,8 @@ def match_names(
 ) -> list[Span]:
     """Where a known name shows more than its first name: the first name followed by any of its
     later words in order (middle words and particles may be skipped, initials allowed), the words
-    glued together ("MARIANADUARTELINS"), or an honorific before a later word ("Sra. Lins")."""
+    glued together ("MARIANADUARTELINS"), a later word before the first name ("Lins, Mariana"),
+    or an honorific before a later word ("Sra. Lins", "Sr(a). Lins")."""
     spans: list[Span] = []
 
     def add(start: int, end: int, name: KnownName) -> None:
@@ -278,18 +283,26 @@ def match_names(
 
     for i, t in enumerate(tokens):
         nxt = tokens[i + 1] if i + 1 < len(tokens) else None
+        tail = _HONORIFIC_TAIL.match(text[t.end : t.end + 8]) if t.norm in HONORIFICS else None
+        titled = (
+            next((u for u in tokens[i + 1 : i + 3] if u.start == t.end + len(tail.group(0))), None)
+            if tail
+            else None
+        )
         for name in known:
+            if titled is not None and titled.norm in name.later:
+                add(titled.start, titled.end, name)
             if (
-                t.norm in HONORIFICS
-                and nxt is not None
-                and _HONORIFIC_GAP.match(text[t.end : nxt.start])
-                and nxt.norm in name.later
+                nxt is not None
+                and t.norm in name.later
+                and nxt.norm == name.first
+                and _SURNAME_FIRST_GAP.match(text[t.end : nxt.start])
             ):
-                add(nxt.start, nxt.end, name)
+                add(t.start, nxt.end, name)
             if (
                 len(t.norm) > len(name.first)
                 and t.norm.startswith(name.first)
-                and _splits_into(t.norm[len(name.first) :], name.later, 0)
+                and _splits_into(t.norm[len(name.first) :], name.later, 0, False)
             ):
                 add(t.start, t.end, name)
             if t.norm != name.first:

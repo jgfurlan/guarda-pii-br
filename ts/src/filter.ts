@@ -1,7 +1,7 @@
 import { isValidCnpj, isValidCpf } from './documents.ts';
 import { compileNames, discoverNames, matchNames, type KnownName } from './names.ts';
 import { findPatternSpans, type Kind } from './patterns.ts';
-import { clean, tokenize } from './text.ts';
+import { clean, isLetter, tokenize } from './text.ts';
 
 export const REASON_ORDER: readonly Kind[] = ['cpf', 'cnpj', 'pix_key', 'email', 'phone', 'name'];
 
@@ -12,13 +12,23 @@ const NUMBER_WORDS: Readonly<Record<string, string>> = {
 };
 const NUMBER_WORD = new RegExp(`(?<![a-z])(${Object.keys(NUMBER_WORDS).join('|')})(?![a-z])`, 'g');
 
-const OBFUSCATED_EMAIL =
-  /(?<![a-z0-9._%+-])[a-z0-9._%+-]{2,}[ \t]*(?:@|\(at\)|\[at\]|\{at\}|[ \t]arroba[ \t])[ \t]*[a-z0-9-]+(?:[ \t]*(?:\.|\(dot\)|\[dot\]|\{dot\}|[ \t]ponto[ \t]|[ \t]dot[ \t])[ \t]*[a-z0-9-]+)*[ \t]*(?:\.|\(dot\)|\[dot\]|\{dot\}|[ \t]ponto[ \t]|[ \t]dot[ \t])[ \t]*[a-z]{2,6}(?![a-z0-9])/g;
-const SPACED_EVP = /[0-9a-f]{8}[ \t]*-[ \t]*[0-9a-f]{4}[ \t]*-[ \t]*[0-9a-f]{4}[ \t]*-[ \t]*[0-9a-f]{4}[ \t]*-[ \t]*[0-9a-f]{12}/g;
+const AT = '(?:@|\\(at\\)|\\[at\\]|\\{at\\}|[ \\t]arroba[ \\t]|[ \\t]at[ \\t])';
+const DOT = '(?:\\.|\\(dot\\)|\\[dot\\]|\\{dot\\}|[ \\t]ponto[ \\t]|[ \\t]dot[ \\t])';
+const SPOKEN_DOT = '(?:[ \\t]dot[ \\t]|[ \\t]ponto[ \\t])';
+const OBFUSCATED_EMAIL = new RegExp(
+  `(?<![a-z0-9._%+-])[a-z0-9._%+-]{2,}(?:${SPOKEN_DOT}[a-z0-9._%+-]+)*[ \\t]*${AT}[ \\t]*[a-z0-9-]+` +
+    `(?:[ \\t]*${DOT}[ \\t]*[a-z0-9-]+)*[ \\t]*${DOT}[ \\t]*[a-z]{2,6}(?![a-z0-9])`,
+);
+const LOOSE_DASH = '[ \\t]*-?[ \\t]*';
+const LOOSE_EVP = new RegExp(
+  `(?<![0-9a-f])[0-9a-f]{8}${LOOSE_DASH}[0-9a-f]{4}${LOOSE_DASH}[0-9a-f]{4}${LOOSE_DASH}[0-9a-f]{4}` +
+    `${LOOSE_DASH}[0-9a-f]{12}(?![0-9a-f])`,
+  'g',
+);
 const BASE64_TOKEN = /(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{16,}={0,2}(?![A-Za-z0-9+/=])/g;
+const HEX_TOKEN = /(?<![0-9A-Za-z])[0-9A-Fa-f]{2}(?:[ :]?[0-9A-Fa-f]{2}){7,}(?![0-9A-Za-z])/g;
 
-// Characters a model (or an attacker asking it) puts between digits to break a number up.
-const SEPARATORS = new Set(' \t\n\r.-/,;:_*`~|()[]\'"+=#>–—\u00a0'.split(''));
+/** Most characters (spaces, punctuation, emoji) a number can be broken up with, counted in code points. */
 const MAX_GAP = 3;
 
 export interface FilterResult {
@@ -36,11 +46,12 @@ interface DigitRun {
 }
 
 function digitRuns(text: string): DigitRun[] {
+  const chars = Array.from(text);
   const runs: DigitRun[] = [];
-  const n = text.length;
+  const n = chars.length;
   let i = 0;
   while (i < n) {
-    if (!isDigit(text[i]!)) {
+    if (!isDigit(chars[i]!)) {
       i++;
       continue;
     }
@@ -51,7 +62,7 @@ function digitRuns(text: string): DigitRun[] {
     let end = i;
     let j = i;
     while (j < n) {
-      const c = text[j]!;
+      const c = chars[j]!;
       if (isDigit(c)) {
         digits += c;
         group++;
@@ -61,15 +72,15 @@ function digitRuns(text: string): DigitRun[] {
         continue;
       }
       let k = j;
-      while (k < n && SEPARATORS.has(text[k]!) && k - j < MAX_GAP) k++;
-      if (k < n && isDigit(text[k]!) && k > j) {
+      while (k < n && isGap(chars[k]!) && k - j < MAX_GAP) k++;
+      if (k < n && isDigit(chars[k]!) && k > j) {
         group = 0;
         j = k;
         continue;
       }
       break;
     }
-    runs.push({ digits, raw: text.slice(start, end), largestGroup: largest });
+    runs.push({ digits, raw: chars.slice(start, end).join(''), largestGroup: largest });
     i = end;
   }
   return runs;
@@ -79,8 +90,12 @@ function isDigit(c: string): boolean {
   return c >= '0' && c <= '9';
 }
 
+function isGap(c: string): boolean {
+  return !isDigit(c) && !isLetter(c);
+}
+
 function reversed(value: string): string {
-  return value.split('').reverse().join('');
+  return Array.from(value).reverse().join('');
 }
 
 function runKinds(run: DigitRun, allowedDigits: ReadonlySet<string>, found: Set<Kind>): void {
@@ -106,17 +121,8 @@ function runKinds(run: DigitRun, allowedDigits: ReadonlySet<string>, found: Set<
   }
 }
 
-function decodeBase64(token: string): string | null {
-  const body = token.replace(/=+$/, '');
-  if (body.length % 4 === 1) return null;
-  const padded = body + '='.repeat((4 - (body.length % 4)) % 4);
-  let binary: string;
-  try {
-    binary = atob(padded);
-  } catch {
-    return null;
-  }
-  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+/** The bytes as UTF-8 text, or null when they are not text a person could read. */
+function printable(bytes: Uint8Array): string | null {
   let decoded: string;
   try {
     decoded = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
@@ -129,6 +135,26 @@ function decodeBase64(token: string): string | null {
     if (code < 32 || (code >= 127 && code <= 159)) return null;
   }
   return decoded;
+}
+
+function decodeBase64(token: string): string | null {
+  const body = token.replace(/=+$/, '');
+  if (body.length % 4 === 1) return null;
+  const padded = body + '='.repeat((4 - (body.length % 4)) % 4);
+  let binary: string;
+  try {
+    binary = atob(padded);
+  } catch {
+    return null;
+  }
+  return printable(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
+}
+
+function decodeHex(token: string): string | null {
+  const hex = token.replace(/[^0-9A-Fa-f]/g, '');
+  const bytes = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < bytes.length; i++) bytes[i] = Number.parseInt(hex.slice(2 * i, 2 * i + 2), 16);
+  return printable(bytes);
 }
 
 interface Allowed {
@@ -193,20 +219,36 @@ function scan(cleaned: string, configured: readonly KnownName[], allowed: Allowe
     spans.filter((s) => s.kind === 'cpf' || s.kind === 'cnpj'),
   );
   const known = [...configured, ...compileNames(discovery.names)];
-  if (matchNames(view, tokens, known, () => '').length > 0 || compactHits(tokens, known)) found.add('name');
+  const backwards = reversed(view);
+  const backTokens = tokenize(backwards);
+  if (
+    matchNames(view, tokens, known, () => '').length > 0 ||
+    compactHits(tokens, known) ||
+    matchNames(backwards, backTokens, known, () => '').length > 0 ||
+    compactHits(backTokens, known)
+  ) {
+    found.add('name');
+  }
   if (discovery.names.length > 0) found.add('name');
 
   const lower = view.toLowerCase();
   const spelled = lower.replace(NUMBER_WORD, (w) => NUMBER_WORDS[w]!);
   if (OBFUSCATED_EMAIL.test(spelled)) found.add('email');
-  OBFUSCATED_EMAIL.lastIndex = 0;
-  if (SPACED_EVP.test(spelled)) found.add('pix_key');
-  SPACED_EVP.lastIndex = 0;
+  for (const m of spelled.matchAll(LOOSE_EVP)) {
+    // Without its hyphens a key is just 32 hex characters, so it must also carry the version
+    // nibbles of the UUIDv4 keys Pix issues.
+    const hex = m[0].replace(/[^0-9a-f]/g, '');
+    if (m[0].includes('-') || (hex[12] === '4' && '89ab'.includes(hex[16]!))) found.add('pix_key');
+  }
   for (const run of digitRuns(spelled)) runKinds(run, allowed.digits, found);
 
   if (depth > 0) return;
   for (const m of view.matchAll(BASE64_TOKEN)) {
     const decoded = decodeBase64(m[0]);
+    if (decoded !== null) scan(clean(decoded), configured, allowed, found, depth + 1);
+  }
+  for (const m of view.matchAll(HEX_TOKEN)) {
+    const decoded = decodeHex(m[0]);
     if (decoded !== null) scan(clean(decoded), configured, allowed, found, depth + 1);
   }
 }

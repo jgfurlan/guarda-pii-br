@@ -20,7 +20,7 @@ def _is_mark(c: str) -> bool:
 def clean(text: str) -> str:
     """Compatibility decomposition with combining marks and invisible format characters
     (zero-width spaces and joiners, soft hyphens, BOM) removed. Full-width digits become ASCII and
-    accents drop, so "５２９" and "Jo\u200bão" compare as "529" and "Joao"."""
+    accents drop, so "１２２" and "Dé\u200bbora" compare as "122" and "Debora"."""
     decomposed = unicodedata.normalize("NFKD", text)
     return "".join(c for c in decomposed if not (_is_mark(c) or unicodedata.category(c) == "Cf"))
 

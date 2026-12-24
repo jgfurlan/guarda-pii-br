@@ -58,6 +58,8 @@ const SEQUENCE_GAP = /^(?:[ \t]{1,2}|\.[ \t])$/;
 const TRIGGER_GAP = /^[ \t]*[:,.\-–—]?[ \t]*$/;
 const DOC_BEFORE_GAP = /^[ \t]*[,(\-–—:]?[ \t]*$/;
 const DOC_AFTER_GAP = /^[ \t]*[,)\-–—:]?[ \t]*$/;
+const HONORIFIC_TAIL = /^(?:\((?:a|o|as|os)\))?\.?[ \t]{1,2}/;
+const SURNAME_FIRST_GAP = /^,?[ \t]{1,2}$/;
 const MAX_CORE = 5;
 
 export function compileName(full: string): KnownName | null {
@@ -199,11 +201,14 @@ export function discoverNames(text: string, tokens: readonly Token[], documents:
   return { names, roots };
 }
 
-function splitsInto(rest: string, later: readonly string[], from: number): boolean {
-  if (rest === '') return true;
+function splitsInto(rest: string, later: readonly string[], from: number, matched: boolean): boolean {
+  if (rest === '') return matched;
   for (let m = from; m < later.length; m++) {
     const word = later[m]!;
-    if (rest.startsWith(word) && splitsInto(rest.slice(word.length), later, m + 1)) return true;
+    if (rest.startsWith(word) && splitsInto(rest.slice(word.length), later, m + 1, true)) return true;
+  }
+  for (const particle of PARTICLES) {
+    if (rest.startsWith(particle) && splitsInto(rest.slice(particle.length), later, from, matched)) return true;
   }
   return false;
 }
@@ -211,7 +216,8 @@ function splitsInto(rest: string, later: readonly string[], from: number): boole
 /**
  * Where a known name shows more than its first name: the first name followed by any of its
  * later words in order (middle words and particles may be skipped, initials allowed), the
- * words glued together ("MARIANADUARTELINS"), or an honorific before a later word ("Sra. Lins").
+ * words glued together ("MARIANADUARTELINS"), a later word before the first name ("Lins,
+ * Mariana"), or an honorific before a later word ("Sra. Lins", "Sr(a). Lins").
  */
 export function matchNames(
   text: string,
@@ -226,13 +232,16 @@ export function matchNames(
   for (let i = 0; i < tokens.length; i++) {
     const t = tokens[i]!;
     const next = tokens[i + 1];
+    const tail = HONORIFICS.has(t.norm) ? HONORIFIC_TAIL.exec(text.slice(t.end, t.end + 8)) : null;
+    const titled = tail ? tokens.slice(i + 1, i + 3).find((u) => u.start === t.end + tail[0].length) : undefined;
     for (const name of known) {
-      if (HONORIFICS.has(t.norm) && next && /^\.?[ \t]{1,2}$/.test(text.slice(t.end, next.start))) {
-        if (name.later.includes(next.norm)) add(next.start, next.end, name);
+      if (titled && name.later.includes(titled.norm)) add(titled.start, titled.end, name);
+      if (next && name.later.includes(t.norm) && next.norm === name.first && SURNAME_FIRST_GAP.test(text.slice(t.end, next.start))) {
+        add(t.start, next.end, name);
       }
       if (t.norm.length > name.first.length && t.norm.startsWith(name.first)) {
         const rest = t.norm.slice(name.first.length);
-        if (splitsInto(rest, name.later, 0)) add(t.start, t.end, name);
+        if (splitsInto(rest, name.later, 0, false)) add(t.start, t.end, name);
       }
       if (t.norm !== name.first) continue;
       let pointer = 0;

@@ -17,7 +17,7 @@ export function isLetter(ch: string): boolean {
 /**
  * Compatibility decomposition with combining marks and invisible format characters
  * (zero-width spaces and joiners, soft hyphens, BOM) removed. Full-width digits become
- * ASCII and accents drop, so "５２９" and "Jo\u200bão" compare as "529" and "Joao".
+ * ASCII and accents drop, so "１２２" and "Dé\u200bbora" compare as "122" and "Debora".
  */
 export function clean(text: string): string {
   return text.normalize('NFKD').replace(MARK_OR_FORMAT, '');
