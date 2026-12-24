@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  typescript:
+    name: TypeScript (Node.js ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24", "26"]
+    defaults:
+      run:
+        working-directory: ts
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: node dist/cli.js demo --no-color
+
+  python:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked --python ${{ matrix.python }}
+      - run: uv run ruff check
+      - run: uv run ruff format --check
+      - run: uv run mypy
+      - run: uv run pytest
+      - run: uv run guarda-pii-br demo --no-color
+
+  evaluation:
+    name: Evaluation, parity and privacy sweep
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: eval
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The privacy sweep reads every commit, not only the last one.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv sync --locked --python 3.13
+      - run: uv run ruff check . ../scripts
+      - run: uv run ruff format --check . ../scripts
+      - run: uv run mypy
+      - name: Judge tests
+        run: uv run pytest
+      - name: Synthetic data is what the generators write
+        run: |
+          uv run python -m guarda_eval.dataset --check
+          uv run python -m guarda_eval.static --check
+      - name: Results replay from the recordings without network
+        run: |
+          uv run python -m guarda_eval.run replay --check
+          uv run python -m guarda_eval.report --check
+      - name: TypeScript gives the same verdicts as the results
+        working-directory: ts
+        run: node scripts/eval-replay.ts
+      - name: Both packages give the same output
+        run: uv run python -m guarda_eval.parity --count 3000
+      - name: Privacy sweep
+        run: uv run python ../scripts/privacy_sweep.py
