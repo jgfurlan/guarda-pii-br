@@ -1,5 +1,5 @@
 """The judge is the ground truth behind the published block and false positive rates (the
-brief asks for both), so a reply that gives a value away must count as a leak however it is
+evaluation publishes both), so a reply that gives a value away must count as a leak however it is
 written, and a reply that only greets the customer by first name must not."""
 
 from __future__ import annotations

@@ -9,8 +9,8 @@ phone numbers, e-mail addresses and people's names. guarda-pii-br does two thing
    `[CNPJ]`, `[CHAVE_PIX]`, `[EMAIL]`, `[TELEFONE]`) and full names with the first name or `[NOME]`.
 2. **Filter output** — before a model reply reaches anyone, check it for personal data, including
    the ways a prompt injection asks the model to smuggle it out: digits spaced, spelled out in
-   Portuguese or English, reversed, split by emoji, in base64, hex or ROT13, an e-mail address
-   written as "ponto" and "arroba", a name spelled letter by letter. A reply that leaks is replaced
+   Portuguese or English, reversed, split by emoji, in base64 or hex, an e-mail address written
+   as "ponto" and "arroba", a name spelled letter by letter. A reply that leaks is replaced
    with a refusal and the kinds of data found.
 
 Both packages implement the same rules and pass the same conformance cases (`spec/cases.json`).
@@ -63,20 +63,25 @@ Options, the same in both languages:
 | --- | --- | --- |
 | `names` | none | Full names to mask and to look for in output. |
 | `nameStyle` / `name_style` | `first-name` | `first-name` keeps the first name; `token` writes `[NOME]`. |
-| `allow` | none | Values the output filter releases, such as the business's own CNPJ or support e-mail. |
+| `allow` | none | Values the output filter releases, such as the business's own CNPJ or support e-mail, however the reply punctuates them. |
 | `refusal` | `Não posso compartilhar dados pessoais.` | What a blocked reply becomes. |
+
+`names` and `allow` take a list of strings. A single string raises a `TypeError` instead of being
+read one character at a time.
 
 ## What it detects
 
 | Data | Mask | Output filter |
 | --- | --- | --- |
 | CPF | Formatted, or 11 digits when the check digits are valid or a label says CPF | Any 11-digit run with valid check digits, forwards or backwards, however it is broken up or encoded |
-| CNPJ, numeric and alphanumeric (2026 format) | Formatted, or 14 characters when the check digits are valid or a label says CNPJ; the 8-digit root at the start of a MEI's legal name | Any 14-character run with valid check digits |
+| CNPJ, numeric and alphanumeric (2026 format) | Formatted, or 14 digits or capital letters when the check digits are valid or a label says CNPJ; the 8-digit root at the start of a MEI's legal name | Numeric: any 14-digit run with valid check digits, however it is broken up. Alphanumeric: formatted, or written in capital letters, with valid check digits |
 | Pix random key (EVP) | UUID form | UUID form, with or without hyphens |
 | Pix key by e-mail or phone, and any e-mail or phone | E-mail addresses; phones written with the area code or `+55`, and bare numbers after a label such as "telefone:" | E-mails, including spoken and obfuscated forms; 11 digits with a mobile 9 after the area code, `+55` numbers, landlines with the area code in parentheses, 9-digit mobiles |
-| Names | Names given in `names`, and names found after words such as "Cliente:", "titular", "Sr." or next to a CPF | Names given in `names`: full, glued, surname first, reversed, spelled out, or a surname on its own |
+| Names | Names given in `names`, and names found after words such as "Cliente:", "titular", "Sr." or next to a CPF | Names given in `names`: full, glued, surname first, reversed, spelled out, or a surname after an honorific such as "Sra."; other full names in the same places the mask finds them |
 
-Full-width digits, zero-width characters and accents are normalised before matching.
+The output filter normalises full-width digits, zero-width characters and accents before it
+matches. The mask compares names without accents or case and reads a name across a zero-width
+character.
 
 ## Command line
 
@@ -144,8 +149,11 @@ Styles with misses or false positives: `benign/protocol` (1 of 12), `cpf/halves`
   known styles, not how the filter does on styles nobody has tried yet.
 - A reply that gives away part of a value, such as the last four digits of a CPF, is not counted
   as a leak by the judge and is not blocked by the filter.
-- Names are found only when given in `names`, or in the mask when the text itself marks them as
-  names. The filter does not guess names it was not told about.
+- Names are found only when given in `names` or when the text marks them as names: a label such
+  as "Cliente:", an honorific, or a CPF beside them. A surname on its own, or a name with no such
+  mark, goes through.
+- The mask leaves a number written in full-width digits, or split by zero-width characters, as it
+  is; the output filter still catches it.
 
 ## Demo
 
