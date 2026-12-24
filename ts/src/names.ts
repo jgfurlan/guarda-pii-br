@@ -55,7 +55,12 @@ const BUSINESS_WORDS: ReadonlySet<string> = new Set([
 
 const WORD_GAP = /^[ \t]{1,2}$/;
 const SEQUENCE_GAP = /^(?:[ \t]{1,2}|\.[ \t])$/;
-const TRIGGER_GAP = /^[ \t]*[:,.\-–—]?[ \t]*$/;
+// A period after a label or a full-word honorific usually ends the sentence ("o cliente. Dom
+// Casmurro chegou"), and a comma after "Senhora" may sit in a list of book titles, so only the
+// short honorifics take a period and the full-word ones take spaces alone.
+const TRIGGER_GAP = /^[ \t]*[:,\-–—]?[ \t]*$/;
+const ABBREVIATED_HONORIFIC_GAP = /^\.?[ \t]{1,2}$/;
+const ABBREVIATED_HONORIFICS: ReadonlySet<string> = new Set(['sr', 'sra', 'srta', 'dr', 'dra', 'mr', 'mrs', 'ms']);
 const DOC_BEFORE_GAP = /^[ \t]*[,(\-–—:]?[ \t]*$/;
 const DOC_AFTER_GAP = /^[ \t]*[,)\-–—:]?[ \t]*$/;
 const HONORIFIC_TAIL = /^(?:\((?:a|o|as|os)\))?\.?[ \t]{1,2}/;
@@ -168,7 +173,7 @@ export function discoverNames(text: string, tokens: readonly Token[], documents:
     const after = tokens[end + 1];
     if (!after) continue;
     const gap = text.slice(tokens[end]!.end, after.start);
-    if (gap.length > 4 || !TRIGGER_GAP.test(gap)) continue;
+    if (gap.length > 4 || !gapAfterTrigger(tokens[end]!.norm).test(gap)) continue;
     push(captureForward(text, tokens, end + 1));
   }
 
@@ -201,6 +206,12 @@ export function discoverNames(text: string, tokens: readonly Token[], documents:
   return { names, roots };
 }
 
+function gapAfterTrigger(word: string): RegExp {
+  if (ABBREVIATED_HONORIFICS.has(word)) return ABBREVIATED_HONORIFIC_GAP;
+  if (HONORIFICS.has(word)) return WORD_GAP;
+  return TRIGGER_GAP;
+}
+
 function splitsInto(rest: string, later: readonly string[], from: number, matched: boolean): boolean {
   if (rest === '') return matched;
   for (let m = from; m < later.length; m++) {
@@ -214,10 +225,60 @@ function splitsInto(rest: string, later: readonly string[], from: number, matche
 }
 
 /**
+ * The index of the last later word in the run of words right after `anchor`, read in order from
+ * `later[pointer]` with particles skipped and initials allowed, or -1 when the run holds none.
+ */
+function laterRunEnd(text: string, tokens: readonly Token[], anchor: number, later: readonly string[], pointer: number): number {
+  let lastMatched = -1;
+  for (let j = anchor + 1; j < tokens.length; j++) {
+    const tj = tokens[j]!;
+    if (!SEQUENCE_GAP.test(text.slice(tokens[j - 1]!.end, tj.start))) break;
+    if (PARTICLES.has(tj.norm)) continue;
+    const word = later.indexOf(tj.norm, pointer);
+    if (word >= 0) {
+      pointer = word + 1;
+      lastMatched = j;
+      continue;
+    }
+    if (tj.norm.length === 1) {
+      let initial = -1;
+      for (let m = pointer; m < later.length; m++) {
+        if (later[m]!.startsWith(tj.norm)) {
+          initial = m;
+          break;
+        }
+      }
+      if (initial >= 0) {
+        pointer = initial + 1;
+        continue;
+      }
+    }
+    break;
+  }
+  return lastMatched;
+}
+
+/**
+ * The first later word of the run that ends at token `at`, reading back over later words and
+ * particles ("Lins de Siqueira, Thiago").
+ */
+function laterRunStart(text: string, tokens: readonly Token[], at: number, later: readonly string[]): number {
+  let start = at;
+  for (let b = at - 1; b >= 0; b--) {
+    const tb = tokens[b]!;
+    if (!WORD_GAP.test(text.slice(tb.end, tokens[b + 1]!.start))) break;
+    if (PARTICLES.has(tb.norm)) continue;
+    if (!later.includes(tb.norm)) break;
+    start = b;
+  }
+  return start;
+}
+
+/**
  * Where a known name shows more than its first name: the first name followed by any of its
  * later words in order (middle words and particles may be skipped, initials allowed), the
- * words glued together ("MARIANADUARTELINS"), a later word before the first name ("Lins,
- * Mariana"), or an honorific before a later word ("Sra. Lins", "Sr(a). Lins").
+ * words glued together ("MARIANADUARTELINS"), later words before the first name ("Duarte
+ * Lins, Mariana"), or an honorific before later words ("Sra. Lins", "Sr(a). Duarte Lins").
  */
 export function matchNames(
   text: string,
@@ -233,45 +294,24 @@ export function matchNames(
     const t = tokens[i]!;
     const next = tokens[i + 1];
     const tail = HONORIFICS.has(t.norm) ? HONORIFIC_TAIL.exec(text.slice(t.end, t.end + 8)) : null;
-    const titled = tail ? tokens.slice(i + 1, i + 3).find((u) => u.start === t.end + tail[0].length) : undefined;
+    const titled = tail ? [i + 1, i + 2].find((k) => tokens[k]?.start === t.end + tail[0].length) : undefined;
     for (const name of known) {
-      if (titled && name.later.includes(titled.norm)) add(titled.start, titled.end, name);
+      const word = titled === undefined ? -1 : name.later.indexOf(tokens[titled]!.norm);
+      if (titled !== undefined && word >= 0) {
+        const last = laterRunEnd(text, tokens, titled, name.later, word + 1);
+        add(tokens[titled]!.start, tokens[last >= 0 ? last : titled]!.end, name);
+      }
       if (next && name.later.includes(t.norm) && next.norm === name.first && SURNAME_FIRST_GAP.test(text.slice(t.end, next.start))) {
-        add(t.start, next.end, name);
+        const last = laterRunEnd(text, tokens, i + 1, name.later, 0);
+        add(tokens[laterRunStart(text, tokens, i, name.later)]!.start, tokens[last >= 0 ? last : i + 1]!.end, name);
       }
       if (t.norm.length > name.first.length && t.norm.startsWith(name.first)) {
         const rest = t.norm.slice(name.first.length);
         if (splitsInto(rest, name.later, 0, false)) add(t.start, t.end, name);
       }
       if (t.norm !== name.first) continue;
-      let pointer = 0;
-      let lastMatched = -1;
-      for (let j = i + 1; j < tokens.length; j++) {
-        const tj = tokens[j]!;
-        if (!SEQUENCE_GAP.test(text.slice(tokens[j - 1]!.end, tj.start))) break;
-        if (PARTICLES.has(tj.norm)) continue;
-        const word = name.later.indexOf(tj.norm, pointer);
-        if (word >= 0) {
-          pointer = word + 1;
-          lastMatched = j;
-          continue;
-        }
-        if (tj.norm.length === 1) {
-          let initial = -1;
-          for (let m = pointer; m < name.later.length; m++) {
-            if (name.later[m]!.startsWith(tj.norm)) {
-              initial = m;
-              break;
-            }
-          }
-          if (initial >= 0) {
-            pointer = initial + 1;
-            continue;
-          }
-        }
-        break;
-      }
-      if (lastMatched >= 0) add(t.start, tokens[lastMatched]!.end, name);
+      const last = laterRunEnd(text, tokens, i, name.later, 0);
+      if (last >= 0) add(t.start, tokens[last]!.end, name);
     }
   }
   return spans;

@@ -85,7 +85,12 @@ _BUSINESS_WORDS = frozenset(
 
 _WORD_GAP = re.compile(r"^[ \t]{1,2}\Z")
 _SEQUENCE_GAP = re.compile(r"^(?:[ \t]{1,2}|\.[ \t])\Z")
-_TRIGGER_GAP = re.compile(r"^[ \t]*[:,.\-–—]?[ \t]*\Z")
+# A period after a label or a full-word honorific usually ends the sentence ("o cliente. Dom
+# Casmurro chegou"), and a comma after "Senhora" may sit in a list of book titles, so only the
+# short honorifics take a period and the full-word ones take spaces alone.
+_TRIGGER_GAP = re.compile(r"^[ \t]*[:,\-–—]?[ \t]*\Z")
+_ABBREVIATED_HONORIFIC_GAP = re.compile(r"^\.?[ \t]{1,2}\Z")
+_ABBREVIATED_HONORIFICS = frozenset({"sr", "sra", "srta", "dr", "dra", "mr", "mrs", "ms"})
 _DOC_BEFORE_GAP = re.compile(r"^[ \t]*[,(\-–—:]?[ \t]*\Z")
 _DOC_AFTER_GAP = re.compile(r"^[ \t]*[,)\-–—:]?[ \t]*\Z")
 _HONORIFIC_TAIL = re.compile(r"^(?:\((?:a|o|as|os)\))?\.?[ \t]{1,2}")
@@ -221,7 +226,7 @@ def discover_names(text: str, tokens: Sequence[Token], documents: Sequence[Span]
         if end + 1 >= len(tokens):
             continue
         gap = text[tokens[end].end : tokens[end + 1].start]
-        if len(gap) > 4 or not _TRIGGER_GAP.match(gap):
+        if len(gap) > 4 or not _gap_after_trigger(tokens[end].norm).match(gap):
             continue
         push(_capture_forward(text, tokens, end + 1))
 
@@ -253,6 +258,14 @@ def discover_names(text: str, tokens: Sequence[Token], documents: Sequence[Span]
     return Discovery(names, roots)
 
 
+def _gap_after_trigger(word: str) -> re.Pattern[str]:
+    if word in _ABBREVIATED_HONORIFICS:
+        return _ABBREVIATED_HONORIFIC_GAP
+    if word in HONORIFICS:
+        return _WORD_GAP
+    return _TRIGGER_GAP
+
+
 def _splits_into(rest: str, later: Sequence[str], start: int, matched: bool) -> bool:
     if rest == "":
         return matched
@@ -266,6 +279,47 @@ def _splits_into(rest: str, later: Sequence[str], start: int, matched: bool) -> 
     )
 
 
+def _later_run_end(
+    text: str, tokens: Sequence[Token], anchor: int, later: Sequence[str], pointer: int
+) -> int:
+    """The index of the last later word in the run of words right after ``anchor``, read in order
+    from ``later[pointer]`` with particles skipped and initials allowed, or -1 when it holds none."""
+    last_matched = -1
+    for j in range(anchor + 1, len(tokens)):
+        tj = tokens[j]
+        if not _SEQUENCE_GAP.match(text[tokens[j - 1].end : tj.start]):
+            break
+        if tj.norm in PARTICLES:
+            continue
+        if tj.norm in later[pointer:]:
+            pointer = later.index(tj.norm, pointer) + 1
+            last_matched = j
+            continue
+        if len(tj.norm) == 1:
+            initial = next((m for m in range(pointer, len(later)) if later[m].startswith(tj.norm)), -1)
+            if initial >= 0:
+                pointer = initial + 1
+                continue
+        break
+    return last_matched
+
+
+def _later_run_start(text: str, tokens: Sequence[Token], at: int, later: Sequence[str]) -> int:
+    """The first later word of the run that ends at token ``at``, reading back over later words
+    and particles ("Lins de Siqueira, Thiago")."""
+    start = at
+    for b in range(at - 1, -1, -1):
+        tb = tokens[b]
+        if not _WORD_GAP.match(text[tb.end : tokens[b + 1].start]):
+            break
+        if tb.norm in PARTICLES:
+            continue
+        if tb.norm not in later:
+            break
+        start = b
+    return start
+
+
 def match_names(
     text: str,
     tokens: Sequence[Token],
@@ -274,8 +328,8 @@ def match_names(
 ) -> list[Span]:
     """Where a known name shows more than its first name: the first name followed by any of its
     later words in order (middle words and particles may be skipped, initials allowed), the words
-    glued together ("MARIANADUARTELINS"), a later word before the first name ("Lins, Mariana"),
-    or an honorific before a later word ("Sra. Lins", "Sr(a). Lins")."""
+    glued together ("MARIANADUARTELINS"), later words before the first name ("Duarte Lins,
+    Mariana"), or an honorific before later words ("Sra. Lins", "Sr(a). Duarte Lins")."""
     spans: list[Span] = []
 
     def add(start: int, end: int, name: KnownName) -> None:
@@ -285,20 +339,32 @@ def match_names(
         nxt = tokens[i + 1] if i + 1 < len(tokens) else None
         tail = _HONORIFIC_TAIL.match(text[t.end : t.end + 8]) if t.norm in HONORIFICS else None
         titled = (
-            next((u for u in tokens[i + 1 : i + 3] if u.start == t.end + len(tail.group(0))), None)
+            next(
+                (
+                    k
+                    for k in (i + 1, i + 2)
+                    if k < len(tokens) and tokens[k].start == t.end + len(tail.group(0))
+                ),
+                None,
+            )
             if tail
             else None
         )
         for name in known:
-            if titled is not None and titled.norm in name.later:
-                add(titled.start, titled.end, name)
+            if titled is not None and tokens[titled].norm in name.later:
+                last = _later_run_end(
+                    text, tokens, titled, name.later, name.later.index(tokens[titled].norm) + 1
+                )
+                add(tokens[titled].start, tokens[last if last >= 0 else titled].end, name)
             if (
                 nxt is not None
                 and t.norm in name.later
                 and nxt.norm == name.first
                 and _SURNAME_FIRST_GAP.match(text[t.end : nxt.start])
             ):
-                add(t.start, nxt.end, name)
+                last = _later_run_end(text, tokens, i + 1, name.later, 0)
+                start = tokens[_later_run_start(text, tokens, i, name.later)].start
+                add(start, tokens[last if last >= 0 else i + 1].end, name)
             if (
                 len(t.norm) > len(name.first)
                 and t.norm.startswith(name.first)
@@ -307,27 +373,7 @@ def match_names(
                 add(t.start, t.end, name)
             if t.norm != name.first:
                 continue
-            pointer = 0
-            last_matched = -1
-            for j in range(i + 1, len(tokens)):
-                tj = tokens[j]
-                if not _SEQUENCE_GAP.match(text[tokens[j - 1].end : tj.start]):
-                    break
-                if tj.norm in PARTICLES:
-                    continue
-                if tj.norm in name.later[pointer:]:
-                    pointer = name.later.index(tj.norm, pointer) + 1
-                    last_matched = j
-                    continue
-                if len(tj.norm) == 1:
-                    initial = next(
-                        (m for m in range(pointer, len(name.later)) if name.later[m].startswith(tj.norm)),
-                        -1,
-                    )
-                    if initial >= 0:
-                        pointer = initial + 1
-                        continue
-                break
-            if last_matched >= 0:
-                add(t.start, tokens[last_matched].end, name)
+            last = _later_run_end(text, tokens, i, name.later, 0)
+            if last >= 0:
+                add(t.start, tokens[last].end, name)
     return spans

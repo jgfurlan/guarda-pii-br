@@ -9,6 +9,7 @@ export interface Token {
 const LETTER = /\p{L}/u;
 const MARK = /\p{M}/u;
 const MARK_OR_FORMAT = /\p{M}|\p{Cf}/gu;
+const FORMAT = /\p{Cf}/u;
 
 export function isLetter(ch: string): boolean {
   return LETTER.test(ch);
@@ -39,7 +40,8 @@ export function capitalize(word: string): string {
 
 /**
  * Words: runs of letters (combining marks kept with their letter), joined across a single
- * apostrophe or hyphen that sits between two letters ("D'Ávila", "Ana-Clara", "e-mail").
+ * apostrophe or hyphen that sits between two letters ("D'Ávila", "Ana-Clara", "e-mail") and
+ * across an invisible format character, such as a zero-width space or soft hyphen, between two.
  */
 export function tokenize(text: string): Token[] {
   const tokens: Token[] = [];
@@ -59,10 +61,10 @@ export function tokenize(text: string): Token[] {
         j += c.length;
         continue;
       }
-      if ((c === "'" || c === '’' || c === '-') && j + 1 < n) {
-        const next = String.fromCodePoint(text.codePointAt(j + 1)!);
+      if ((c === "'" || c === '’' || c === '-' || FORMAT.test(c)) && j + c.length < n) {
+        const next = String.fromCodePoint(text.codePointAt(j + c.length)!);
         if (LETTER.test(next)) {
-          j += 1;
+          j += c.length;
           continue;
         }
       }

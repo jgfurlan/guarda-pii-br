@@ -40,7 +40,8 @@ def capitalize(word: str) -> str:
 
 def tokenize(text: str) -> list[Token]:
     """Words: runs of letters (combining marks kept with their letter), joined across a single
-    apostrophe or hyphen that sits between two letters ("D'Ávila", "Ana-Clara", "e-mail")."""
+    apostrophe or hyphen that sits between two letters ("D'Ávila", "Ana-Clara", "e-mail") and
+    across an invisible format character, such as a zero-width space or soft hyphen, between two."""
     tokens: list[Token] = []
     n = len(text)
     i = 0
@@ -55,7 +56,7 @@ def tokenize(text: str) -> list[Token]:
             if c.isalpha() or _is_mark(c):
                 j += 1
                 continue
-            if c in "'’-" and j + 1 < n and text[j + 1].isalpha():
+            if (c in "'’-" or unicodedata.category(c) == "Cf") and j + 1 < n and text[j + 1].isalpha():
                 j += 1
                 continue
             break
