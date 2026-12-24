@@ -296,6 +296,18 @@
       "expected": "Camila, CPF [CPF]"
     },
     {
+      "id": "name-beside-document-after-record-word",
+      "why": "requirement: mask names the caller did not list; the record word that opens the line is not part of the name",
+      "text": "Pagamento de Camila Nogueira, CPF 814.397.844-34",
+      "expected": "Pagamento de Camila, CPF [CPF]"
+    },
+    {
+      "id": "name-beside-document-after-greeting",
+      "why": "requirement: mask names the caller did not list; a greeting before the name is not part of it",
+      "text": "Olá Camila Nogueira, CPF 814.397.844-34",
+      "expected": "Olá Camila, CPF [CPF]"
+    },
+    {
       "id": "name-after-relationship-word",
       "why": "requirement: mask names the caller did not list; a relationship word gives a name away",
       "text": "pela esposa, Larissa Brandão da Sales",
