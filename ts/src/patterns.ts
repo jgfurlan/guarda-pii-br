@@ -14,7 +14,7 @@ export interface Span {
 // Every class below is ASCII on purpose: JavaScript's \d and \b are ASCII-only while
 // Python's are Unicode-aware, and both implementations must agree character for character.
 const L = '(?<![0-9A-Za-z])(?<![0-9][.,/-])';
-const R = '(?![0-9A-Za-z])(?![.,/-][0-9A-Za-z])';
+const R = '(?![0-9A-Za-z])(?![.,/-][0-9])';
 
 const EMAIL = /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
 const EVP = /(?<![0-9A-Za-z-])[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}(?![0-9A-Za-z-])/g;

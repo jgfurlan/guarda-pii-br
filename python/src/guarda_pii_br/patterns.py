@@ -22,7 +22,7 @@ class Span:
 # Every class below is ASCII on purpose: JavaScript's \d and \b are ASCII-only while Python's are
 # Unicode-aware, and both implementations must agree character for character.
 _L = r"(?<![0-9A-Za-z])(?<![0-9][.,/-])"
-_R = r"(?![0-9A-Za-z])(?![.,/-][0-9A-Za-z])"
+_R = r"(?![0-9A-Za-z])(?![.,/-][0-9])"
 
 _EMAIL = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 _EVP = re.compile(
