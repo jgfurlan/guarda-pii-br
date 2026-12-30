@@ -30,6 +30,19 @@ jobs:
       - run: npm test
       - run: node dist/cli.js demo --no-color
 
+  playground:
+    name: Playground (Node.js 26)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - run: npm ci
+        working-directory: ts
+      - run: node scripts/build-playground.mjs
+      - run: node --test --test-concurrency=1 playground/test/build.test.mjs
+
   python:
     name: Python ${{ matrix.python }}
     runs-on: ubuntu-latest
