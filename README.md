@@ -2,6 +2,8 @@
 
 Brazilian personal data protection for LLM agents, in TypeScript and Python.
 
+**[Try the browser playground](https://jgfurlan.github.io/guarda-pii-br/)** — runs the TypeScript package locally in your browser (no network, no analytics) with synthetic examples from `spec/cases.json` and `eval/`.
+
 An agent that reads support tickets, bank statements or order records sees CPFs, CNPJs, Pix keys,
 phone numbers, e-mail addresses and people's names. guarda-pii-br does two things around the model:
 
@@ -169,6 +171,8 @@ letter by letter, the Pix key in base64), which are blocked with their reasons.
 
 ```sh
 cd ts && npm ci && npm run typecheck && npm test
+node scripts/build-playground.mjs && node --test --test-concurrency=1 playground/test/build.test.mjs
+node scripts/serve-playground.mjs     # local static playground on http://127.0.0.1:4173/
 cd python && uv sync && uv run ruff check && uv run mypy && uv run pytest
 cd eval && uv sync && uv run pytest && uv run python -m guarda_eval.parity
 python scripts/privacy_sweep.py

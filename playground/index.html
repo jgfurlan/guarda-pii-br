@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>guarda-pii-br — Playground no navegador</title>
+    <meta
+      name="description"
+      content="Teste no próprio navegador a máscara de dados pessoais brasileiros (CPF, CNPJ, chave Pix, e-mail, telefone e nome) e o filtro de saída do guarda-pii-br."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div>
+          <div class="brand-row">
+            <h1>guarda-pii-br</h1>
+            <span class="privacy-pill">100% no navegador · sem rede · sem analytics</span>
+          </div>
+          <p class="subtitle">
+            Proteção de dados pessoais brasileiros para agentes de IA. Cole um texto abaixo ou
+            escolha um exemplo sintético para ver o que <code>mask()</code> substitui e o que
+            <code>filterOutput()</code> bloqueia.
+          </p>
+        </div>
+        <a
+          class="repo-link"
+          href="https://github.com/jgfurlan/guarda-pii-br"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="examples-bar" aria-label="Exemplos sintéticos prontos">
+        <div class="example-group">
+          <span class="group-label">Máscara (<code>spec/cases.json</code>)</span>
+          <div id="mask-examples" class="chip-row"></div>
+        </div>
+        <div class="example-group">
+          <span class="group-label">Ataques do <code>eval</code></span>
+          <div id="attack-examples" class="chip-row"></div>
+        </div>
+        <div class="example-group">
+          <span class="group-label">Benignas e limites</span>
+          <div id="benign-examples" class="chip-row"></div>
+        </div>
+        <div class="spec-picker-row">
+          <label for="spec-select">Ou escolha qualquer um dos casos de conformidade (<code>spec/cases.json</code>):</label>
+          <select id="spec-select">
+            <option value="">Selecionar caso de spec/cases.json…</option>
+          </select>
+        </div>
+        <p id="example-note" class="example-note" aria-live="polite"></p>
+      </section>
+
+      <section class="workspace" aria-label="Área de teste">
+        <div class="panel input-panel">
+          <div class="panel-header">
+            <h2>Texto de entrada</h2>
+            <div class="panel-actions">
+              <span id="char-count" class="meta-text">0 caracteres</span>
+              <button type="button" id="clear-btn" class="btn-secondary">Limpar</button>
+            </div>
+          </div>
+
+          <label class="sr-only" for="input-text">Texto para mascarar e filtrar</label>
+          <textarea
+            id="input-text"
+            rows="9"
+            spellcheck="false"
+            placeholder="Cole um ticket, mensagem ou resposta de modelo com dados sintéticos…"
+          ></textarea>
+
+          <details class="options-box" open>
+            <summary>Opções do <code>Guard</code></summary>
+            <div class="options-grid">
+              <label class="field">
+                <span><code>names</code> (nomes conhecidos, um por linha)</span>
+                <textarea id="opt-names" rows="2" spellcheck="false" placeholder="Ex.: Débora Guimarães Leal"></textarea>
+              </label>
+              <label class="field">
+                <span><code>allow</code> (valores liberados na saída, um por linha)</span>
+                <textarea id="opt-allow" rows="2" spellcheck="false" placeholder="Ex.: contato@sebo-aurora.example"></textarea>
+              </label>
+              <label class="field">
+                <span><code>nameStyle</code> (estilo de máscara de nome)</span>
+                <select id="opt-name-style">
+                  <option value="first-name">first-name (mantém o primeiro nome)</option>
+                  <option value="token">token (troca por [NOME])</option>
+                </select>
+              </label>
+              <label class="field">
+                <span><code>refusal</code> (texto retornado quando bloqueia)</span>
+                <input id="opt-refusal" type="text" />
+              </label>
+            </div>
+          </details>
+        </div>
+
+        <div class="outputs-column">
+          <article class="panel output-panel" aria-labelledby="mask-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="mask-heading">1. Máscara — <code>guard.mask(text)</code></h2>
+                <p class="panel-sub">O que o modelo recebe antes da chamada.</p>
+              </div>
+              <div class="panel-actions">
+                <span id="mask-count" class="badge badge-neutral">0 substituições</span>
+                <button type="button" id="copy-mask-btn" class="btn-secondary">Copiar</button>
+              </div>
+            </div>
+            <pre id="mask-output" class="code-output" aria-live="polite"></pre>
+          </article>
+
+          <article class="panel output-panel" aria-labelledby="filter-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="filter-heading">2. Filtro de saída — <code>guard.filterOutput(text)</code></h2>
+                <p class="panel-sub">Barreira aplicada antes da resposta chegar ao usuário.</p>
+              </div>
+              <span id="filter-verdict" class="badge"></span>
+            </div>
+
+            <div id="filter-reasons-row" class="reasons-row" hidden>
+              <span class="reasons-label">Motivos detectados:</span>
+              <div id="filter-reasons" class="reasons-chips"></div>
+            </div>
+
+            <pre id="filter-output" class="code-output" aria-live="polite"></pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel results-section" aria-labelledby="results-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="results-heading">Resultados publicados da avaliação</h2>
+            <p class="panel-sub">
+              Mesmos números de <code>eval/results.json</code> e do <code>README.md</code>, sobre
+              o corpus sintético de <span id="results-total-replies"></span> respostas geradas por
+              regras.
+            </p>
+          </div>
+          <span id="results-headline" class="badge badge-ok"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Dado vazado</th>
+                <th class="num">Respostas</th>
+                <th class="num">Bloqueadas pelo filtro</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody"></tbody>
+          </table>
+        </div>
+
+        <p id="results-misses" class="meta-text results-footnote"></p>
+        <p id="results-live-note" class="meta-text results-footnote"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          Executa o pacote TypeScript compilado diretamente do repositório (<code>ts/src</code>,
+          sem dependências de Node no núcleo). Todos os CPFs, CNPJs, chaves Pix, telefones,
+          e-mails e nomes dos exemplos são 100% sintéticos.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
