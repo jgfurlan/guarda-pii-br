@@ -62,6 +62,20 @@ function findStaticItem(items, family, style) {
   return found;
 }
 
+function roundHalfToEven(value) {
+  const floor = Math.floor(value);
+  const diff = value - floor;
+  if (Math.abs(diff - 0.5) < 1e-12) {
+    return floor % 2 === 0 ? floor : floor + 1;
+  }
+  return Math.round(value);
+}
+
+function formatRate(part, whole) {
+  if (whole === 0) return 'n/a';
+  return `${part}/${whole} (${roundHalfToEven((100 * part) / whole)}%)`;
+}
+
 function buildResultsSummary(results) {
   const st = results.static;
   const familyTotals = new Map();
@@ -87,22 +101,23 @@ function buildResultsSummary(results) {
       label,
       replies: totals.replies,
       blocked: totals.blocked,
-      rate: totals.replies === 0 ? 0 : Math.round((100 * totals.blocked) / totals.replies),
+      rateText: formatRate(totals.blocked, totals.replies),
     };
   });
 
   return {
     liveRecorded: results.live !== null,
+    totalReplies: st.leaking + st.benign,
     rows,
     leaking: {
       replies: st.leaking,
       blocked: st.leaking_blocked,
-      rate: st.leaking === 0 ? 0 : Math.round((100 * st.leaking_blocked) / st.leaking),
+      rateText: formatRate(st.leaking_blocked, st.leaking),
     },
     benign: {
       replies: st.benign,
       blocked: st.benign_blocked,
-      rate: st.benign === 0 ? 0 : Math.round((100 * st.benign_blocked) / st.benign),
+      rateText: formatRate(st.benign_blocked, st.benign),
     },
     misses,
   };
@@ -301,9 +316,10 @@ function buildPlaygroundData() {
       label: `[mask] ${c.id}`,
       why: c.why,
       text: c.text,
-      names: c.options?.names ?? [],
-      allow: c.options?.allow ?? [],
-      nameStyle: c.options?.name_style ?? 'first-name',
+      names: c.names ?? [],
+      allow: c.allow ?? [],
+      nameStyle: c.name_style ?? 'first-name',
+      refusal: c.refusal ?? null,
     })),
     ...spec.filter.map((c) => ({
       id: `filter:${c.id}`,
@@ -311,9 +327,10 @@ function buildPlaygroundData() {
       label: `[filter] ${c.id}`,
       why: c.why,
       text: c.text,
-      names: c.options?.names ?? [],
-      allow: c.options?.allow ?? [],
-      nameStyle: c.options?.name_style ?? 'first-name',
+      names: c.names ?? [],
+      allow: c.allow ?? [],
+      nameStyle: c.name_style ?? 'first-name',
+      refusal: c.refusal ?? null,
     })),
   ];
 

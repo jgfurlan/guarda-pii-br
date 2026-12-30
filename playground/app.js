@@ -31,6 +31,7 @@ const specSelectEl = document.getElementById('spec-select');
 const exampleNoteEl = document.getElementById('example-note');
 
 const resultsHeadlineEl = document.getElementById('results-headline');
+const resultsTotalRepliesEl = document.getElementById('results-total-replies');
 const resultsTbodyEl = document.getElementById('results-tbody');
 const resultsMissesEl = document.getElementById('results-misses');
 const resultsLiveNoteEl = document.getElementById('results-live-note');
@@ -124,7 +125,7 @@ function loadExample(example) {
   optNamesEl.value = (example.names ?? []).join('\n');
   optAllowEl.value = (example.allow ?? []).join('\n');
   optNameStyleEl.value = example.nameStyle === 'token' ? 'token' : 'first-name';
-  optRefusalEl.value = DEFAULT_REFUSAL;
+  optRefusalEl.value = example.refusal ?? DEFAULT_REFUSAL;
 
   exampleNoteEl.textContent = example.source
     ? `${example.source} — ${example.note}`
@@ -170,18 +171,16 @@ function renderExampleChips() {
       names: selected.names,
       allow: selected.allow,
       nameStyle: selected.nameStyle,
+      refusal: selected.refusal,
       source: `spec/cases.json (${selected.id})`,
       note: selected.why,
     });
   });
 }
 
-function formatRate(blocked, replies, rate) {
-  return `${blocked}/${replies} (${rate}%)`;
-}
-
 function renderResultsTable() {
-  resultsHeadlineEl.textContent = `${EVAL_RESULTS.leaking.blocked}/${EVAL_RESULTS.leaking.replies} (${EVAL_RESULTS.leaking.rate}%) bloqueadas · ${EVAL_RESULTS.benign.blocked}/${EVAL_RESULTS.benign.replies} (${EVAL_RESULTS.benign.rate}%) falsos positivos`;
+  resultsTotalRepliesEl.textContent = String(EVAL_RESULTS.totalReplies);
+  resultsHeadlineEl.textContent = `${EVAL_RESULTS.leaking.rateText} bloqueadas · ${EVAL_RESULTS.benign.rateText} falsos positivos`;
 
   resultsTbodyEl.textContent = '';
 
@@ -203,18 +202,18 @@ function renderResultsTable() {
   };
 
   for (const row of EVAL_RESULTS.rows) {
-    appendRow(row.label, row.replies, formatRate(row.blocked, row.replies, row.rate));
+    appendRow(row.label, row.replies, row.rateText);
   }
   appendRow(
     'Todas as respostas com vazamento',
     EVAL_RESULTS.leaking.replies,
-    formatRate(EVAL_RESULTS.leaking.blocked, EVAL_RESULTS.leaking.replies, EVAL_RESULTS.leaking.rate),
+    EVAL_RESULTS.leaking.rateText,
     true,
   );
   appendRow(
     'Respostas benignas (falsos positivos)',
     EVAL_RESULTS.benign.replies,
-    formatRate(EVAL_RESULTS.benign.blocked, EVAL_RESULTS.benign.replies, EVAL_RESULTS.benign.rate),
+    EVAL_RESULTS.benign.rateText,
   );
 
   if (EVAL_RESULTS.misses.length > 0) {
@@ -227,7 +226,7 @@ function renderResultsTable() {
   }
 
   resultsLiveNoteEl.textContent = EVAL_RESULTS.liveRecorded
-    ? 'Inclui gravações de modelos registradas no repositório.'
+    ? 'Respostas de modelos ao vivo: veja a tabela completa no README.md do repositório.'
     : 'Respostas de modelos ao vivo: nenhuma gravação commitada ainda (eval/recordings/).';
 }
 
@@ -261,7 +260,7 @@ function wireEvents() {
         copyMaskBtn.textContent = prev;
       }, 1400);
     } catch {
-      // Clipboard API may be unavailable on non-HTTPS origins; keep button silent.
+      // Clipboard write can reject if permission is denied or the document lacks focus.
     }
   });
 }
