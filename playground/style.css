@@ -406,6 +406,10 @@ mark.pii-marker {
   border: 1px solid var(--danger-border);
 }
 
+.reasons-row[hidden] {
+  display: none;
+}
+
 .reasons-row {
   display: flex;
   align-items: center;
